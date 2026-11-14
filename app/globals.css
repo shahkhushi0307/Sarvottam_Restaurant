@@ -681,6 +681,11 @@ h2.title {
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: -0.015em;
+  /* Devanagari matras (the anusvara above भ) sit above the line box. Expand the
+     gradient's paint area upward, then cancel the shift with a negative margin
+     so the wordmark stays exactly where it was. */
+  padding-top: 0.12em;
+  margin-top: -0.12em;
   background: linear-gradient(102deg, #fff7e6 8%, var(--marigold) 38%, var(--saffron) 64%, #ff8a3d 92%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1872,6 +1877,9 @@ h2.title {
   font-size: clamp(2rem, 1.2rem + 2.5vw, 3rem);
   font-weight: 700;
   line-height: 1;
+  /* Same anusvara clearance as the hero wordmark. */
+  padding-top: 0.12em;
+  margin-top: -0.12em;
   background: linear-gradient(100deg, var(--marigold), var(--saffron) 60%, #ff8a3d);
   -webkit-background-clip: text;
   background-clip: text;

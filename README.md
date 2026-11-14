@@ -1,205 +1,237 @@
 # Bhandara Restaurant — website
 
-A fast, mobile-first static website for **Bhandara Restaurant (Pure Veg)** in
-Hinjawadi Phase 1, Pune. Plain HTML, CSS and vanilla JavaScript. No build step.
+A premium, bilingual (English / Marathi) website for **Bhandara Restaurant (Pure
+Veg)** in Hinjawadi Phase 1, Pune — built with **Next.js 16 (App Router)** and
+plain JavaScript + custom CSS. No UI framework, no Tailwind, no TypeScript.
 
-- Single source of truth for content: `data/site.js`
-- English / Marathi toggle, remembered in `localStorage`
-- Live “Open now / Closed” badge using `Asia/Kolkata` time
-- Accessible menu tabs, keyboard focus styles, reduced-motion support
-- Light and dark themes via `prefers-color-scheme`
-- Restaurant JSON-LD, Open Graph/Twitter tags, sitemap and robots.txt
+Highlights:
+
+- Dark emerald + saffron design system, glass panels, scroll reveals, gallery
+  lightbox, mobile action bar — responsive from 320 px with no horizontal scroll.
+- Live **Open / Closed** badge calculated in `Asia/Kolkata`.
+- **AI thali concierge** and **smart menu search**, both grounded in the site's
+  own menu data. They never invent prices, links or hours.
+- Restaurant JSON-LD, Open Graph/Twitter tags, `sitemap.xml` and `robots.txt`.
+- Accessibility: WCAG AA target, keyboard-operable tabs/dialogs, visible focus,
+  reduced-motion support.
 
 ---
 
 ## Run locally
 
-Because the site loads `data/site.js` as a normal script, opening `index.html`
-directly works too. For an accurate test (and to allow the map iframe), use a
-simple static server:
+```bash
+npm install
+npm run dev        # http://localhost:4173
+```
+
+Production check:
 
 ```bash
-# Python 3
-python -m http.server 4173
-
-# or Node
-npx serve .
+npm run build
+npm start          # http://localhost:4173
 ```
 
-Then open <http://localhost:4173>.
+> Use `npm.cmd` on Windows PowerShell if script execution policy blocks
+> `npm.ps1`.
+
+### AI configuration
+
+The concierge works **without any key** using the deterministic on-site engine in
+`lib/ai-engine.js`. To enable the hosted model, create `.env.local`:
+
+```bash
+OPENAI_API_KEY=sk-...
+# optional, defaults to gpt-4o-mini
+OPENAI_MODEL=gpt-4o-mini
+```
+
+How it behaves:
+
+| Situation | Behaviour |
+| --- | --- |
+| `OPENAI_API_KEY` set, route reachable | `/api/ai` calls OpenAI with a menu-only system prompt |
+| No key, or OpenAI/API error | `/api/ai` returns the local engine's answer (same shape) |
+| Static hosting without server functions | Client falls back to `lib/ai-engine.js` in the browser |
+
+Both answers are built from `lib/data.js`; the model is instructed not to invent
+prices, hours, or links. Remaining uncertainty (prices, sample dishes) is stated
+explicitly in the reply.
 
 ---
 
-## Folder structure
+## Project structure
 
 ```
-index.html          Page shell, SEO meta, JSON-LD fallback
-css/styles.css      All styles, design tokens, dark mode, responsive rules
-js/app.js           Renders the page from data and handles interactions
-data/site.js        ALL editable content: facts, hours, menu, reviews, copy
-images/             Illustrated placeholders, favicon, social share image
-sitemap.xml         One-page sitemap (domain is a TODO)
-robots.txt          Crawl rules (domain is a TODO)
-README.md           This file
+app/
+  layout.js              Fonts (Fraunces, Mukta, Yatra One), metadata, OG/Twitter
+  page.js                Restaurant JSON-LD + <Site />
+  globals.css            Full design system and responsive rules
+  sitemap.js             /sitemap.xml (uses lib/data.js → seo.siteUrl)
+  robots.js              /robots.txt
+  api/ai/route.js        OpenAI proxy + local-engine fallback ("chat" / "search")
+components/
+  Site.jsx               Page composition
+  LanguageProvider.jsx   EN/MR state, localStorage ("bhandara.lang") in try/catch
+  Header.jsx             Sticky header, mobile nav, language toggle, live badge
+  Hero.jsx               Hero + facts strip
+  PlateArt.jsx           Hand-built SVG thali illustration
+  Ticker.jsx             Decorative dish marquee (aria-hidden)
+  MenuSection.jsx        Smart search, accessible tabs, sample/confirmed dishes
+  Story.jsx              About section
+  Reviews.jsx            Rating cards + three clearly-labelled sample reviews
+  Gallery.jsx            Gallery + accessible lightbox (focus trap/restore)
+  Visit.jsx              Address, hours table, map embed, directions
+  OrderSection.jsx       Zomato / Swiggy / District (placeholder links)
+  Footer.jsx             Sitemap, contact, socials
+  MobileBar.jsx          Call / WhatsApp / directions action bar
+  AiConcierge.jsx        AI drawer, quick prompts, local fallback
+  OpenBadge.jsx          Live status (refreshes every minute)
+  Reveal.jsx             IntersectionObserver reveal wrapper
+  Icons.jsx              Inline stroke icons (no icon library)
+lib/
+  data.js                SINGLE SOURCE OF TRUTH for all content and facts
+  hours.js               Asia/Kolkata opening-hours calculation
+  ai-engine.js           Menu search + deterministic grounded answers
+public/images/           Illustrated placeholders, favicon, OG image
 ```
 
 ---
 
-## How to edit the site
+## Editing the site
 
-Almost everything is in **`data/site.js`**. Open it in any text editor and change
-the values; the page re-renders from that file on reload.
+Almost everything lives in **`lib/data.js`**. Comments marked `TODO` /
+`TODO-VERIFY` identify facts that still need the owner's confirmation.
 
-### Business facts, phone and WhatsApp
+### Business facts and contact
 
 - `business` — name, pure-veg status, opening date, price range, ratings.
-- `contact.phone` — the primary phone number. Used by every `tel:` link and the
-  header/bottom-bar call buttons.
-- `contact.whatsapp.number` — WhatsApp number in international format, digits
-  only (no `+`, no spaces).
-- `contact.alternatePhones` — other numbers seen on listings. They are **not
-  displayed**; kept here for the owner to verify.
-- `location` — address lines and the Google Maps embed URL.
-- `hours` — opening/closing times and the daily hours table. The “Open now”
-  badge is calculated from `opens` and `closes` in `Asia/Kolkata`, so changing
-  these two values updates everything.
+- `contact.phone` — used by every `tel:` link and call button.
+- `contact.whatsapp.number` — digits only, international format (currently
+  assumed to be the same as the phone number, `verified: false`).
+- `location` — address lines, map embed URL, directions target.
+- `hours` — opening/closing times and the display table. The live badge is
+  calculated from `opens`/`closes` in `Asia/Kolkata`.
 
 ### Menu and prices
 
-`menu.categories` contains eight categories and their dishes. Each dish has a
-`name`, `desc` (both languages), `price: null`, and `sample: true/false`.
+`menu.categories` holds eight categories. Each dish has `name`, `desc` (EN + MR),
+`price` and `sample`.
 
-- Real dishes named in the brief: **Poha, Vada Pav, Mini Thali, Sev Bhaji,
-  Masala Tea, Full Thali**. They have `sample: false`.
-- Everything else is a **sample placeholder** (`sample: true`) and is marked
-  with `*` on the page.
-- Prices are deliberately `null` and display as `₹ —`. Set a number (e.g.
-  `180`) when the real price is confirmed. The site currently shows “Price to
-  be confirmed”; you may also want to remove the sample note once the menu is
-  real (`flags.menuIsSample = false` and update `copy.*.menu.sampleNote`).
+- Real dishes from the brief: **Poha, Vada Pav, Mini Thali, Sev Bhaji, Masala Tea,
+  Full Thali** — `sample: false`.
+- Every other dish is a **sample placeholder** (`sample: true`) and is visibly
+  marked with `*` and a “Sample item” pill.
+- Prices are `null` and render as `₹ —`. Set a number (e.g. `180`) once confirmed.
+- The “Sample menu, replace with real menu” note is always visible while samples
+  remain.
 
 ### Reviews
 
-`reviews` holds three **sample placeholders** with invented first names, clearly
-labelled in the data and on the page. Replace them with genuine paraphrased
-Google/Zomato reviews (first name only) that the restaurant has permission to
-use. Set `sample: false` and update `flags.reviewsAreSample` plus the visible
-sample note. Never publish a review that was not left by a real customer.
+`reviews` contains three **sample placeholders** with invented first names. They
+are labelled `sample: true` and marked on the page. Replace them with genuine,
+permission-checked quotes (first names only), then set `sample: false` and update
+the visible note.
 
 ### Ordering and social links
 
-`ordering` contains Zomato, Swiggy and District. `socials` contains Instagram
-and Facebook. All URLs are placeholders pointing at the platform homepages and
-marked `placeholder: true`. Replace them with the official restaurant URLs and
-set `placeholder: false`. When all ordering placeholders are gone, remove the
-“links are being confirmed” note in `copy.*.order.placeholderNote` or set
-`flags.orderingLinksArePlaceholders` as appropriate.
+`ordering` (Zomato, Swiggy, District) and `socials` (Instagram, Facebook) point at
+platform homepages with `placeholder: true`. Replace them with official
+restaurant URLs and set `placeholder: false`.
 
 ### Both languages
 
-All interface text lives in `copy.en` and `copy.mr`. Menu categories, dish names,
-descriptions, gallery alt text and reviews also carry `en`/`mr` values. If you
-edit an English string, update the Marathi one beside it. The language choice is
-stored in `localStorage` inside a `try/catch`, and falls back to English.
+Interface copy is in `copy.en` and `copy.mr`. Menu, gallery alt text, reviews and
+hours also carry `en`/`mr` values. If you edit one language, update the other.
+The chosen language is stored in `localStorage` inside `try/catch` and falls back
+to English.
 
-### SEO metadata
+### SEO
 
-The visible page title/description are updated from `data/site.js` at runtime.
-The crawler-friendly `<title>`, description, Open Graph/Twitter tags and the
-fallback JSON-LD are in `index.html`; keep those in sync if the name, phone,
-address or rating changes. Set `seo.siteUrl` to the live domain so the runtime
-Restaurant schema uses it.
+`layout.js` builds title, description, canonical, Open Graph and Twitter tags
+from `data.seo`. Set **`seo.siteUrl`** to the live domain before launch;
+`sitemap.xml`, `robots.txt` and canonical URLs all follow it. The Restaurant
+JSON-LD (opening hours, address, phone, rating, menu) is generated in `page.js`
+from the same data file.
 
 ---
 
-## How to replace the placeholder images
+## Replacing the placeholder images
 
-The current gallery and social image are **illustrations**, not photos of the
-restaurant. Replace them with real photography before launch.
+The gallery and social image are **illustrations**, not photographs.
 
-1. Export web-sized photos (JPG or WebP, roughly 1200–1600 px on the long edge).
-2. Put them in `images/`.
-3. Update the `gallery` array in `data/site.js`: `src`, `width`, `height`, and
-   descriptive `alt` text in both languages.
-4. Replace `images/og-image.png` (1200×630) with a real photo or branded image.
-5. Replace `images/apple-touch-icon.png` (180×180) if you have a logo.
-6. Keep `loading="lazy"` (already applied) and real `width`/`height` values to
-   prevent layout shift.
+1. Export web-sized photos (JPG/WebP, roughly 1200–1600 px on the long edge).
+2. Put them in `public/images/`.
+3. Update `gallery` in `lib/data.js`: `src` (without a leading `/`, e.g.
+   `images/plate.jpg`), `width`, `height`, and descriptive `alt` in both
+   languages.
+4. Replace `public/images/og-image.png` (1200×630) and
+   `public/images/apple-touch-icon.png` (180×180).
+5. Keep real `width`/`height` values to avoid layout shift.
 
-The site does not use professional photos yet, so do not claim they are real
-until they are.
+Do not describe the illustrations as real photographs.
 
 ---
 
 ## Deploy
 
+### Vercel (recommended — supports `/api/ai`)
+
+- Import the repository; the Next.js preset is detected automatically.
+- Add `OPENAI_API_KEY` / `OPENAI_MODEL` under Project → Settings → Environment
+  Variables.
+- Add the domain under Domains, then set `seo.siteUrl` and redeploy.
+
 ### Netlify
 
-- Drag the whole project folder onto <https://app.netlify.com/drop>, or
-- Connect the Git repo: build command **none**, publish directory **`/`**.
-- Add the custom domain in Site settings → Domain management.
+- Use the official Next.js runtime (`@netlify/plugin-nextjs`); build command
+  `npm run build`. API routes work as serverless functions.
 
-### Vercel
+### GitHub Pages / any static host
 
-- Import the Git repo.
-- Framework preset: **Other**. Build command: **none**. Output directory: **`.`**.
-- Deploy; add the domain under Project → Settings → Domains.
-
-### GitHub Pages
-
-- Push the project to a GitHub repo.
-- Settings → Pages → Source: **Deploy from a branch** → `main` / root.
-- Because all asset paths are relative, the site works from a project subpath
-  (e.g. `https://user.github.io/Bhandara_Restaurant/`) as well as a custom domain.
-
-No `npm install`, bundler or environment variables are required.
+- `next build` with `output: "export"` produces `out/`, but **serverless API
+  routes do not exist** on static hosting.
+- In that mode the AI concierge and menu search fall back to the bundled
+  `lib/ai-engine.js` in the browser, so they still answer (without the hosted
+  model). All other features work.
+- Project-subpath hosting (e.g. `https://user.github.io/Bhandara_Restaurant/`)
+  requires setting `basePath`/`assetPrefix`; the default config assumes a domain
+  root.
 
 ---
 
-## Before you go live (TODO checklist)
+## Before you go live (owner checklist)
 
-Every item below is still marked `TODO` / `TODO-VERIFY` in the code.
+Every item is still marked `TODO` / `TODO-VERIFY` in `lib/data.js`.
 
-- [ ] **Confirm the primary phone** `070285 72525` on the Google listing.
-- [ ] **Confirm the WhatsApp number.** Currently assumed to be the same as the
-      primary phone (`data/site.js` → `contact.whatsapp`, `verified: false`).
-- [ ] **Confirm the alternate numbers** `+91 86001 23278` and
-      `+91 8767 25 38 32`; keep only the correct ones.
-- [ ] **Confirm opening hours.** Google says **7:30 am – 11:30 pm daily**; other
-      listings say **7:00 am – 11:00 pm**. Update `hours.opens`, `hours.closes`
-      and `hours.display`.
-- [ ] **Replace the sample menu** with the real dishes and remove the
-      “Sample menu” note (`flags.menuIsSample`).
-- [ ] **Add real prices** (currently `null`, shown as `₹ —`).
-- [ ] **Replace the three sample reviews** with real, permission-checked quotes;
-      keep first names only. Do not publish negative reviews or invent reviews.
-- [ ] **Add the official Zomato URL** (`ordering` → Zomato).
-- [ ] **Add the official Swiggy URL** (`ordering` → Swiggy).
-- [ ] **Add the official District by Zomato table-booking URL** (`ordering` →
-      District).
-- [ ] **Replace the Google Maps embed URL** with the official place embed. The
-      current query embed is a placeholder and the pin may be approximate.
-- [ ] **Add the official Instagram and Facebook profiles** (`socials`).
-- [ ] **Replace all illustrated placeholders with real photos** and update alt
-      text (`gallery`).
-- [ ] **Replace `images/og-image.png`** with a real/branded 1200×630 image.
-- [ ] **Set `seo.siteUrl`** and replace `https://example.com/` in `sitemap.xml`
-      and `robots.txt` with the live domain.
-- [ ] **Update `index.html` fallback meta/JSON-LD** if any core fact changes.
-- [ ] **Re-check the Google review count** (currently 180+) and both 4.1 ratings.
-- [ ] Run Lighthouse and a screen-reader spot check after replacing content.
+- [ ] Confirm the primary phone `070285 72525` on the Google listing.
+- [ ] Confirm the **WhatsApp** number (currently assumed to be the phone,
+      `contact.whatsapp.verified: false`).
+- [ ] Confirm the alternate numbers `+91 86001 23278` / `+91 8767 25 38 32`;
+      keep only the correct ones.
+- [ ] Confirm **opening hours**. Google: 7:30 am – 11:30 pm daily; other
+      listings: 7:00 am – 11:00 pm. Update `hours` + `hours.display`.
+- [ ] Replace the sample menu with the real menu and clear the sample note.
+- [ ] Add real prices (currently `null`, displayed as `₹ —`).
+- [ ] Replace the three sample reviews with real, permission-checked quotes.
+- [ ] Add official **Zomato**, **Swiggy** and **District** URLs.
+- [ ] Replace the Google Maps embed with the official place embed.
+- [ ] Add official **Instagram** and **Facebook** profiles.
+- [ ] Replace illustrated placeholders with real photos and update alt text.
+- [ ] Replace the OG image and apple-touch-icon with brand assets.
+- [ ] Set `seo.siteUrl` to the live domain.
+- [ ] Re-check the Google review count (currently 180+) and both 4.1 ratings.
+- [ ] Re-run Lighthouse and a screen-reader spot check after content changes.
 
 ---
 
 ## Notes
 
-- **Page weight:** HTML + CSS + JS + data is well under 1 MB. Images are extra
-  and lazily loaded. Fonts are limited to Yatra One and Mukta with
-  `display=swap`. If you need a fully offline build, self-host the two fonts.
-- **Dark mode** follows the operating system. No separate toggle is needed.
-- **Motion** is a single hero page-load reveal, disabled automatically under
-  `prefers-reduced-motion: reduce`.
-- **The map iframe** is third-party content. If you use a cookie banner or a
-  privacy policy, add it before launch.
-- The brief says no existing website/logo/photos; the wordmark and thali
-  illustration were created for this site as placeholders for a future brand.
+- **Fonts** are loaded through `next/font/google` (self-hosted at build time):
+  Fraunces for Latin display and Mukta for body + Devanagari. The wordmark uses
+  Mukta 700 so its anusvara renders cleanly.
+- **Theme** is intentionally dark-only; colour tokens are in `app/globals.css`.
+- **Motion** respects `prefers-reduced-motion`; the ticker becomes a static wrap.
+- **The map iframe** is third-party content. Add a privacy/cookie notice if your
+  deployment requires one.
+- No existing logo or photography was supplied; the wordmark, thali illustration
+  and gallery art were created for this site as placeholders.

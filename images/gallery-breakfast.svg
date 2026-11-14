@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Illustration of poha, masala tea and vada pav">
+  <rect width="1200" height="800" fill="#f1f4e8"/>
+  <path d="M0 640q300-80 600-30t600-10v200H0Z" fill="#e1e8d5"/>
+  <circle cx="1050" cy="160" r="180" fill="#f4dfb2" opacity=".7"/>
+  <!-- poha bowl -->
+  <g transform="translate(380 420)">
+    <ellipse cy="108" rx="250" ry="58" fill="#2f5d3a" opacity=".14"/>
+    <path d="M-230 0h460c-18 110-106 172-230 172S-212 110-230 0Z" fill="#b7bfba"/>
+    <ellipse rx="230" ry="70" fill="#dfe3dc"/>
+    <ellipse rx="206" ry="58" fill="#f5e6a9"/>
+    <g fill="#e2bf4b">
+      <ellipse cx="-120" cy="-8" rx="20" ry="7" transform="rotate(16 -120 -8)"/>
+      <ellipse cx="-55" cy="-30" rx="22" ry="8" transform="rotate(-12 -55 -30)"/>
+      <ellipse cx="25" cy="-14" rx="20" ry="7" transform="rotate(22 25 -14)"/>
+      <ellipse cx="112" cy="-24" rx="22" ry="8" transform="rotate(-8 112 -24)"/>
+      <ellipse cx="150" cy="12" rx="18" ry="7" transform="rotate(18 150 12)"/>
+      <ellipse cx="-160" cy="24" rx="18" ry="7" transform="rotate(-16 -160 24)"/>
+    </g>
+    <g fill="#8b5e34"><circle cx="-90" cy="-24" r="6"/><circle cx="-18" cy="4" r="6"/><circle cx="55" cy="-28" r="6"/><circle cx="95" cy="8" r="6"/><circle cx="-140" cy="-2" r="5"/></g>
+    <g fill="#4f7b3a"><ellipse cx="-45" cy="-38" rx="17" ry="8" transform="rotate(20 -45 -38)"/><ellipse cx="55" cy="16" rx="15" ry="7" transform="rotate(-16 55 16)"/><ellipse cx="170" cy="-14" rx="14" ry="7" transform="rotate(30 170 -14)"/></g>
+    <path d="M-130 40q120-34 260 0" stroke="#e6c959" stroke-width="3" fill="none" opacity=".5"/>
+  </g>
+  <!-- chai glass -->
+  <g transform="translate(850 430)">
+    <ellipse cy="120" rx="110" ry="27" fill="#2f5d3a" opacity=".14"/>
+    <path d="M-70-20h140l-12 190h-116Z" fill="#dfe3dc" stroke="#aab3ad" stroke-width="5"/>
+    <path d="M-62 55h124l-6 105h-112Z" fill="#b4712e"/>
+    <ellipse cy="-20" rx="70" ry="20" fill="#c9cfc9"/>
+    <ellipse cy="-20" rx="60" ry="14" fill="#8c4f1f"/>
+    <path d="M-20-30q10-24 0-48M20-30q-10-22 0-44" stroke="#fffaf0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <rect x="-40" y="88" width="80" height="18" rx="3" fill="#fffaf0" opacity=".75"/>
+  </g>
+  <!-- vada pav -->
+  <g transform="translate(1020 600) rotate(-6)">
+    <ellipse cy="52" rx="112" ry="24" fill="#2f5d3a" opacity=".14"/>
+    <path d="M-105 20q20-66 100-66t106 62q-18 58-108 58T-105 20Z" fill="#e3b76c"/>
+    <path d="M-88 8q22-44 82-44t88 42q-16 36-88 36T-88 8Z" fill="#f0d49b"/>
+    <path d="M-66-8q18-18 46-16t54 14q-18 20-52 20T-66-8Z" fill="#7a4c27"/>
+    <path d="M-10-30q22 22 0 46" stroke="#f7f1df" stroke-width="6" fill="none" opacity=".75"/>
+    <g fill="#4f7b3a"><ellipse cx="-28" cy="-20" rx="15" ry="7" transform="rotate(18 -28 -20)"/><ellipse cx="36" cy="0" rx="12" ry="6" transform="rotate(-22 36 0)"/></g>
+  </g>
+  <!-- chilli -->
+  <g transform="translate(760 640) rotate(-22)">
+    <path d="M0 0q45 14 72 2" stroke="#3c7a35" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M-8-4q-14-6-22-18" stroke="#3c7a35" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

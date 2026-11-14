@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f1f4e8"/>
+  <g transform="rotate(-14 900 315)">
+    <ellipse cx="900" cy="325" rx="290" ry="250" fill="#3c6b45"/>
+    <ellipse cx="900" cy="325" rx="280" ry="240" fill="#4a7c52"/>
+    <g stroke="#7ba179" stroke-width="1.6" fill="none" opacity=".45">
+      <path d="M900 110c60-14 130-30 210-44"/><path d="M900 190c76-10 156-26 236-32"/>
+      <path d="M900 270c84-4 174-14 250-8"/><path d="M900 350c84 8 174 12 250 24"/>
+      <path d="M900 110c-60-14-130-30-210-44"/><path d="M900 190c-76-10-156-26-236-32"/>
+      <path d="M900 270c-84-4-174-14-250-8"/><path d="M900 350c-84 8-174 12-250 24"/>
+    </g>
+  </g>
+  <circle cx="900" cy="315" r="232" fill="#a3ada7"/>
+  <circle cx="900" cy="315" r="222" fill="#d5dad4"/>
+  <circle cx="900" cy="315" r="200" fill="#e6e9e3"/>
+  <g transform="translate(822 245)">
+    <circle r="54" fill="#e5be7f" stroke="#bf8f52" stroke-width="2"/>
+    <circle r="44" fill="#edcc91"/>
+  </g>
+  <path d="M850 315q8-44 70-46 70-4 80 38 10 44-50 56-70 14-94-24-6-10-6-24Z" fill="#fbf8ea" stroke="#e2dcc8" stroke-width="2"/>
+  <g transform="translate(1012 255)">
+    <circle r="45" fill="#aab3ad" stroke="#8e9992" stroke-width="3"/>
+    <circle r="37" fill="#d69a1d"/>
+  </g>
+  <g transform="translate(812 390)">
+    <circle r="44" fill="#aab3ad" stroke="#8e9992" stroke-width="3"/>
+    <circle r="36" fill="#4c7c3a"/>
+  </g>
+  <g transform="translate(990 400)">
+    <circle r="38" fill="#aab3ad" stroke="#8e9992" stroke-width="3"/>
+    <circle r="31" fill="#a52c24"/>
+  </g>
+  <!-- copy -->
+  <circle cx="96" cy="82" r="8" fill="#b3261e"/>
+  <text x="72" y="250" font-family="Nirmala UI, Mukta, sans-serif" font-size="150" font-weight="700" fill="#2f5d3a">भंडारा</text>
+  <text x="78" y="316" font-family="Georgia, serif" font-size="35" fill="#1d2a1f">Bhandara Restaurant</text>
+  <text x="78" y="362" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#4c5a4e">100% PURE VEG · HINJAWADI, PUNE</text>
+  <line x1="78" y1="400" x2="560" y2="400" stroke="#d3dbc9" stroke-width="2"/>
+  <text x="78" y="452" font-family="Georgia, serif" font-size="31" fill="#1d2a1f">Maharashtrian thali, served like a feast.</text>
+  <text x="78" y="497" font-family="Segoe UI, sans-serif" font-size="21" fill="#4c5a4e">Open daily 7:30 am – 11:30 pm · ₹200–400 per person</text>
+  <g transform="translate(78 535)">
+    <rect width="196" height="42" rx="21" fill="#2f5d3a"/>
+    <text x="98" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#fffaf0">4.1 · 180+ reviews</text>
+  </g>
+  <g transform="translate(288 535)">
+    <rect width="226" height="42" rx="21" fill="none" stroke="#b3261e" stroke-width="1.5"/>
+    <text x="113" y="27" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#b3261e">070285 72525</text>
+  </g>
+</svg>

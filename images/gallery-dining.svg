@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Illustration of a warm restaurant dining room">
+  <rect width="900" height="1200" fill="#f4dfb2"/>
+  <circle cx="800" cy="120" r="220" fill="#e8a317" opacity=".28"/>
+  <rect y="760" width="900" height="440" fill="#2f5d3a"/>
+  <path d="M0 760h900v16H0z" fill="#23472c"/>
+  <!-- arches -->
+  <g fill="#fffaf0">
+    <path d="M70 690V360q0-100 100-100t100 100v330Z"/>
+    <path d="M630 690V360q0-100 100-100t100 100v330Z"/>
+  </g>
+  <g fill="#8fb7a0">
+    <path d="M100 660V370q0-72 70-72t70 72v290Z"/>
+    <path d="M660 660V370q0-72 70-72t70 72v290Z"/>
+  </g>
+  <g fill="#3c6b45">
+    <path d="M120 660V380q0-50 50-50t50 50v280Z"/>
+    <path d="M680 660V380q0-50 50-50t50 50v280Z"/>
+  </g>
+  <g fill="#f1f4e8" opacity=".65">
+    <circle cx="145" cy="410" r="22"/><circle cx="190" cy="470" r="14"/><circle cx="132" cy="520" r="10"/>
+    <circle cx="705" cy="410" r="22"/><circle cx="750" cy="470" r="14"/><circle cx="692" cy="520" r="10"/>
+  </g>
+  <!-- pendant lamps -->
+  <g stroke="#1d2a1f" stroke-width="4" fill="none">
+    <path d="M310 0v220"/><path d="M450 0v160"/><path d="M590 0v220"/>
+  </g>
+  <g fill="#b3261e">
+    <path d="M250 220h120l-28 70H278Z"/>
+    <path d="M398 160h104l-24 62H422Z"/>
+    <path d="M530 220h120l-28 70H558Z"/>
+  </g>
+  <g fill="#e8a317">
+    <circle cx="310" cy="300" r="18"/><circle cx="450" cy="232" r="14"/><circle cx="590" cy="300" r="18"/>
+  </g>
+  <g fill="#f6e3b8" opacity=".55">
+    <path d="M310 300 210 690h200Z"/><path d="M450 232 370 690h160Z"/><path d="M590 300 490 690h200Z"/>
+  </g>
+  <!-- plants -->
+  <g>
+    <rect x="52" y="610" width="72" height="110" rx="8" fill="#b3261e"/>
+    <g fill="#4a7c52">
+      <ellipse cx="88" cy="560" rx="24" ry="52" transform="rotate(-24 88 560)"/>
+      <ellipse cx="70" cy="575" rx="18" ry="40" transform="rotate(-52 70 575)"/>
+      <ellipse cx="108" cy="580" rx="18" ry="44" transform="rotate(32 108 580)"/>
+    </g>
+  </g>
+  <g>
+    <rect x="786" y="610" width="72" height="110" rx="8" fill="#b3261e"/>
+    <g fill="#4a7c52">
+      <ellipse cx="822" cy="560" rx="24" ry="52" transform="rotate(24 822 560)"/>
+      <ellipse cx="840" cy="575" rx="18" ry="40" transform="rotate(52 840 575)"/>
+      <ellipse cx="802" cy="580" rx="18" ry="44" transform="rotate(-32 802 580)"/>
+    </g>
+  </g>
+  <!-- tables -->
+  <g>
+    <ellipse cx="450" cy="930" rx="300" ry="82" fill="#8f5d35"/>
+    <rect x="400" y="930" width="100" height="210" fill="#6f4526"/>
+    <ellipse cx="450" cy="930" rx="300" ry="70" fill="#b17a47"/>
+    <ellipse cx="450" cy="930" rx="270" ry="58" fill="#c08a55"/>
+  </g>
+  <g>
+    <ellipse cx="150" cy="870" rx="170" ry="48" fill="#8f5d35"/>
+    <rect x="126" y="870" width="48" height="120" fill="#6f4526"/>
+    <ellipse cx="150" cy="870" rx="170" ry="40" fill="#b17a47"/>
+  </g>
+  <g>
+    <ellipse cx="750" cy="870" rx="170" ry="48" fill="#8f5d35"/>
+    <rect x="726" y="870" width="48" height="120" fill="#6f4526"/>
+    <ellipse cx="750" cy="870" rx="170" ry="40" fill="#b17a47"/>
+  </g>
+  <!-- thali on centre table -->
+  <g transform="translate(450 908)">
+    <ellipse rx="92" ry="28" fill="#b7bfba"/>
+    <ellipse rx="82" ry="23" fill="#dfe3dc"/>
+    <circle cx="-26" cy="-4" r="17" fill="#d69a1d"/>
+    <circle cx="4" cy="-8" r="17" fill="#4c7c3a"/>
+    <circle cx="30" cy="2" r="15" fill="#e9dfbb"/>
+    <circle cx="2" cy="8" r="14" fill="#fbf8ea"/>
+  </g>
+  <!-- chairs -->
+  <g fill="#23472c">
+    <rect x="280" y="790" width="26" height="210" rx="10"/><rect x="594" y="790" width="26" height="210" rx="10"/>
+    <rect x="60" y="980" width="26" height="150" rx="10"/><rect x="814" y="980" width="26" height="150" rx="10"/>
+  </g>
+  <g fill="#2f5d3a">
+    <path d="M250 820h100v22H250z"/><path d="M550 820h100v22H550z"/>
+  </g>
+  <g fill="#f1f4e8" opacity=".12">
+    <circle cx="120" cy="1060" r="4"/><circle cx="200" cy="1120" r="4"/><circle cx="330" cy="1080" r="4"/>
+    <circle cx="580" cy="1120" r="4"/><circle cx="700" cy="1060" r="4"/><circle cx="800" cy="1130" r="4"/>
+  </g>
+</svg>

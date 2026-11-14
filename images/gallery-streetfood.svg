@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="Illustration of a vada pav with chutney">
+  <rect width="900" height="900" fill="#f4dfb2"/>
+  <circle cx="750" cy="140" r="230" fill="#e8a317" opacity=".25"/>
+  <circle cx="120" cy="760" r="180" fill="#e8a317" opacity=".18"/>
+  <ellipse cx="450" cy="740" rx="300" ry="60" fill="#2f5d3a" opacity=".15"/>
+  <!-- plate -->
+  <ellipse cx="450" cy="600" rx="300" ry="100" fill="#aab3ad"/>
+  <ellipse cx="450" cy="590" rx="288" ry="90" fill="#dfe3dc"/>
+  <ellipse cx="450" cy="585" rx="250" ry="74" fill="#eef0ea"/>
+  <!-- pav bottom -->
+  <path d="M230 500q30-110 220-110t220 110q-28 96-220 96t-220-96Z" fill="#e0b36b"/>
+  <path d="M258 492q26-82 192-82t192 82q-24 66-192 66t-192-66Z" fill="#efd19a"/>
+  <!-- vada -->
+  <path d="M300 470q22-74 150-74t150 74q-20 56-150 56t-150-56Z" fill="#c58a42"/>
+  <path d="M322 460q18-50 128-50t128 50q-18 38-128 38t-128-38Z" fill="#dfa955"/>
+  <g fill="#a96f2e"><circle cx="378" cy="432" r="5"/><circle cx="430" cy="416" r="4"/><circle cx="488" cy="428" r="5"/><circle cx="530" cy="448" r="4"/><circle cx="402" cy="460" r="4"/><circle cx="470" cy="458" r="4"/></g>
+  <!-- chutney -->
+  <path d="M390 508q60-26 120 0q-22 14-60 14t-60-14Z" fill="#4d7c3a"/>
+  <path d="M320 500q24-18 62-6" stroke="#b3261e" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- pav top -->
+  <path d="M250 480q34-100 200-100t200 100q-18 26-200 26t-200-26Z" fill="#f0d49b"/>
+  <g fill="#d8ae66"><circle cx="370" cy="430" r="4"/><circle cx="430" cy="412" r="3"/><circle cx="500" cy="420" r="4"/><circle cx="555" cy="442" r="3"/><circle cx="340" cy="455" r="3"/><circle cx="470" cy="450" r="3"/></g>
+  <!-- chilli and garnish -->
+  <g transform="translate(660 510) rotate(-24)">
+    <path d="M0 0q56 20 92 4" stroke="#3c7a35" stroke-width="15" fill="none" stroke-linecap="round"/>
+    <path d="M-10-6q-16-8-24-22" stroke="#3c7a35" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <g fill="#4f7b3a"><ellipse cx="210" cy="540" rx="20" ry="9" transform="rotate(26 210 540)"/><ellipse cx="230" cy="520" rx="17" ry="8" transform="rotate(-18 230 520)"/></g>
+  <g fill="#e8a317" opacity=".8"><circle cx="150" cy="180" r="7"/><circle cx="190" cy="230" r="5"/><circle cx="740" cy="660" r="6"/><circle cx="700" cy="710" r="4"/></g>
+</svg>

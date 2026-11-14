@@ -1,0 +1,840 @@
+/*
+  Bhandara Restaurant — single source of truth for the website.
+  ---------------------------------------------------------------
+  Edit business facts, links, menu items, reviews and both languages here.
+  TODO / TODO-VERIFY comments mark information that still needs the owner's
+  confirmation. See README.md → "Before you go live".
+
+  This file is loaded as a plain <script> (not fetch) so index.html also works
+  when opened directly from disk.
+*/
+window.SITE_DATA = {
+  business: {
+    name: "Bhandara Restaurant",
+    nameMr: "भंडारा रेस्टॉरंट",
+    wordmark: "भंडारा",
+    pureVeg: true,
+    openedISO: "2025-12-25",
+    cuisine: {
+      en: "Maharashtrian, South Indian, North Indian, veg Chinese, street food, desserts",
+      mr: "महाराष्ट्रीयन, दक्षिण भारतीय, उत्तर भारतीय, व्हेज चायनीज, स्ट्रीट फूड, गोड"
+    },
+    priceRange: "₹200–400", // per person, from the customer brief
+    priceRangeSchema: "₹₹",
+    rating: {
+      google: 4.1,
+      zomato: 4.1,
+      googleReviewCount: 180, // "180+" at the time of the brief
+      googleReviewCountLabel: "180+"
+    }
+  },
+
+  contact: {
+    // Primary number from the Google listing. Click-to-call and WhatsApp use this.
+    phone: {
+      display: "070285 72525",
+      e164: "+917028572525"
+    },
+    // TODO-VERIFY: the Google listing is the only confirmed number. The WhatsApp
+    // number is assumed to be the same until the owner confirms it.
+    whatsapp: {
+      display: "+91 70285 72525",
+      number: "917028572525",
+      verified: false
+    },
+    // TODO-VERIFY: these numbers appear on other listings. They are kept here for
+    // the owner to check but are deliberately not shown on the site.
+    alternatePhones: [
+      { display: "+91 86001 23278", e164: "+918600123278", verified: false },
+      { display: "+91 8767 25 38 32", e164: "+918767253832", verified: false }
+    ]
+  },
+
+  location: {
+    line1: "Gat No. 10/1/2, Ground/Mezzanine Floor",
+    line2: "PMRDA, near D-Mart (D-Mart Road, near Sujata Mastani)",
+    locality: "Hinjawadi, Mulshi",
+    region: "Maharashtra",
+    postalCode: "411057",
+    country: "India",
+    countryCode: "IN",
+    phase: "Hinjawadi Phase 1, Pune",
+    full: "Gat No. 10/1/2, Ground/Mezzanine Floor, PMRDA, near D-Mart (D-Mart Road, near Sujata Mastani), Hinjawadi, Mulshi, Maharashtra 411057",
+    // TODO: replace this query embed with the official Google Maps place embed/share link.
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Bhandara%20Restaurant%2C%20Gat%20No.%2010%2F1%2F2%2C%20PMRDA%2C%20Hinjawadi%2C%20Mulshi%2C%20Maharashtra%20411057&output=embed&z=16"
+  },
+
+  hours: {
+    timezone: "Asia/Kolkata",
+    opens: "07:30",
+    closes: "23:30",
+    display: {
+      en: "7:30 am – 11:30 pm",
+      mr: "सकाळी 7:30 – रात्री 11:30"
+    },
+    // TODO-VERIFY: the Google listing says 7:30 am – 11:30 pm daily; other
+    // listings say 7:00 am – 11:00 pm. Confirm before launch.
+    days: [
+      { key: "mon", schema: "Monday", en: "Monday", mr: "सोमवार", shortEn: "Mon", shortMr: "सोम" },
+      { key: "tue", schema: "Tuesday", en: "Tuesday", mr: "मंगळवार", shortEn: "Tue", shortMr: "मंगळ" },
+      { key: "wed", schema: "Wednesday", en: "Wednesday", mr: "बुधवार", shortEn: "Wed", shortMr: "बुध" },
+      { key: "thu", schema: "Thursday", en: "Thursday", mr: "गुरुवार", shortEn: "Thu", shortMr: "गुरु" },
+      { key: "fri", schema: "Friday", en: "Friday", mr: "शुक्रवार", shortEn: "Fri", shortMr: "शुक्र" },
+      { key: "sat", schema: "Saturday", en: "Saturday", mr: "शनिवार", shortEn: "Sat", shortMr: "शनि" },
+      { key: "sun", schema: "Sunday", en: "Sunday", mr: "रविवार", shortEn: "Sun", shortMr: "रवि" }
+    ]
+  },
+
+  // TODO: replace every placeholder:true URL with the restaurant's official page.
+  ordering: [
+    {
+      id: "zomato",
+      name: "Zomato",
+      url: "https://www.zomato.com/pune",
+      placeholder: true
+    },
+    {
+      id: "swiggy",
+      name: "Swiggy",
+      url: "https://www.swiggy.com/city/pune",
+      placeholder: true
+    },
+    {
+      id: "district",
+      name: "District",
+      url: "https://www.district.in/",
+      placeholder: true
+    }
+  ],
+
+  // TODO: replace with the restaurant's official social profiles.
+  socials: [
+    { id: "instagram", name: "Instagram", url: "https://www.instagram.com/", placeholder: true },
+    { id: "facebook", name: "Facebook", url: "https://www.facebook.com/", placeholder: true }
+  ],
+
+  flags: {
+    menuIsSample: true,
+    reviewsAreSample: true,
+    orderingLinksArePlaceholders: true,
+    mapIsPlaceholder: true
+  },
+
+  seo: {
+    // TODO: add the live domain before launch, e.g. "https://bhandarahinjawadi.in/".
+    // Leave blank to use the current page URL in the Restaurant schema.
+    siteUrl: "",
+    title: {
+      en: "Bhandara Restaurant | Pure Veg Maharashtrian Thali in Hinjawadi, Pune",
+      mr: "भंडारा रेस्टॉरंट | हिंजवडी, पुणे येथे शुद्ध शाकाहारी महाराष्ट्रीयन थाळी"
+    },
+    description: {
+      en: "100% pure veg restaurant in Hinjawadi (Hinjewadi), Pune. Maharashtrian thalis, South & North Indian, veg Chinese and street food. Open daily, 7:30 am–11:30 pm. Call 070285 72525.",
+      mr: "हिंजवडी, पुणे येथील 100% शुद्ध शाकाहारी रेस्टॉरंट. महाराष्ट्रीयन थाळी, दक्षिण व उत्तर भारतीय, व्हेज चायनीज आणि स्ट्रीट फूड. रोज 7:30 am–11:30 pm. फोन 070285 72525."
+    }
+  },
+
+  menu: {
+    categories: [
+      {
+        id: "breakfast",
+        name: { en: "Breakfast", mr: "नाश्ता" },
+        items: [
+          {
+            name: { en: "Poha", mr: "पोहे" },
+            desc: {
+              en: "A Maharashtrian breakfast favourite.",
+              mr: "महाराष्ट्रीयन नाश्त्यातील आवडता पदार्थ."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Masala Tea", mr: "मसाला चहा" },
+            desc: {
+              en: "Hot tea with warming spices.",
+              mr: "उबदार मसाल्यांचा गरम चहा."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Upma", mr: "उपमा" },
+            desc: {
+              en: "Semolina cooked with vegetables.",
+              mr: "भाज्यांसह केलेला रव्याचा उपमा."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Sabudana Khichdi", mr: "साबुदाणा खिचडी" },
+            desc: {
+              en: "Sago with peanuts and potato.",
+              mr: "शेंगदाणे आणि बटाट्यासह साबुदाणा."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "maharashtrian-thali",
+        name: { en: "Maharashtrian Thali", mr: "महाराष्ट्रीयन थाळी" },
+        items: [
+          {
+            name: { en: "Mini Thali", mr: "मिनी थाळी" },
+            desc: {
+              en: "A smaller thali for a lighter meal.",
+              mr: "हलक्या जेवणासाठी छोटी थाळी."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Full Thali", mr: "फुल थाळी" },
+            desc: {
+              en: "The full spread — rice, roti, dal and vegetables.",
+              mr: "भरपूर थाळी — भात, पोळी, वरण आणि भाज्या."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Sev Bhaji", mr: "सेव भाजी" },
+            desc: {
+              en: "A tangy Maharashtrian curry topped with sev.",
+              mr: "सेव घातलेली चटकदार महाराष्ट्रीयन भाजी."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Pithla Bhakri", mr: "पिठलं भाकरी" },
+            desc: {
+              en: "Gram flour pithla served with bhakri.",
+              mr: "पिठलं आणि भाकरी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Zunka Bhakri", mr: "झुणका भाकरी" },
+            desc: {
+              en: "Dry gram flour zunka with bhakri.",
+              mr: "झुणका आणि भाकरी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "north-indian",
+        name: { en: "North Indian", mr: "उत्तर भारतीय" },
+        items: [
+          {
+            name: { en: "Paneer Butter Masala", mr: "पनीर बटर मसाला" },
+            desc: {
+              en: "Paneer in a mild, buttery tomato gravy.",
+              mr: "बटरयुक्त टोमॅटो ग्रेव्हीत पनीर."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Dal Tadka", mr: "दाल तडका" },
+            desc: {
+              en: "Yellow dal with a tempered finish.",
+              mr: "फोडणी दिलेली पिवळी दाल."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Veg Biryani", mr: "व्हेज बिर्याणी" },
+            desc: {
+              en: "Fragrant rice with vegetables.",
+              mr: "भाज्यांसह सुगंधी भात."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Butter Naan", mr: "बटर नान" },
+            desc: {
+              en: "Soft naan brushed with butter.",
+              mr: "बटर लावलेली मऊ नान."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "south-indian",
+        name: { en: "South Indian", mr: "दक्षिण भारतीय" },
+        items: [
+          {
+            name: { en: "Masala Dosa", mr: "मसाला डोसा" },
+            desc: {
+              en: "Crisp dosa with a potato filling.",
+              mr: "बटाटा सारणीसह कुरकुरीत डोसा."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Idli Sambar", mr: "इडली सांबार" },
+            desc: {
+              en: "Steamed idli with sambar.",
+              mr: "सांबारसह वाफवलेली इडली."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Medu Vada", mr: "मेदू वडा" },
+            desc: {
+              en: "Crisp lentil fritters with sambar.",
+              mr: "सांबारसह कुरकुरीत मेदू वडा."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Onion Uttapam", mr: "कांदा उत्तपम" },
+            desc: {
+              en: "Thick rice pancake topped with onion.",
+              mr: "कांद्याचा उत्तपम."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "veg-chinese",
+        name: { en: "Veg Chinese", mr: "व्हेज चायनीज" },
+        items: [
+          {
+            name: { en: "Veg Manchurian", mr: "व्हेज मंचुरियन" },
+            desc: {
+              en: "Vegetable dumplings in a savoury sauce.",
+              mr: "व्हेज मंचुरियन."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Chilli Paneer", mr: "चिल्ली पनीर" },
+            desc: {
+              en: "Paneer tossed with peppers and chilli sauce.",
+              mr: "भोपळी मिरची आणि चिल्ली सॉसमधील पनीर."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Hakka Noodles", mr: "हक्का नूडल्स" },
+            desc: {
+              en: "Stir-fried noodles with vegetables.",
+              mr: "भाज्यांसह हक्का नूडल्स."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Crispy Corn", mr: "क्रिस्पी कॉर्न" },
+            desc: {
+              en: "Crisp fried corn with seasoning.",
+              mr: "मसाल्यासह कुरकुरीत कॉर्न."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "street-food",
+        name: { en: "Street Food", mr: "स्ट्रीट फूड" },
+        items: [
+          {
+            name: { en: "Vada Pav", mr: "वडा पाव" },
+            desc: {
+              en: "A potato vada in a pav, with chutney.",
+              mr: "चटणीसह पावमधला बटाटा वडा."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Misal Pav", mr: "मिसळ पाव" },
+            desc: {
+              en: "Sprouted beans misal with pav.",
+              mr: "पावसह मिसळ."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Pav Bhaji", mr: "पाव भाजी" },
+            desc: {
+              en: "Spiced vegetable mash with buttered pav.",
+              mr: "बटर पावसह पाव भाजी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Bhel Puri", mr: "भेळ पुरी" },
+            desc: {
+              en: "Puffed rice, sev and chutneys.",
+              mr: "पोहे, सेव आणि चटण्यांची भेळ."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Sev Puri", mr: "सेव पुरी" },
+            desc: {
+              en: "Crisp puris with chutney and sev.",
+              mr: "चटणी आणि सेवसह सेव पुरी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "desserts",
+        name: { en: "Desserts", mr: "गोड" },
+        items: [
+          {
+            name: { en: "Gulab Jamun", mr: "गुलाब जामुन" },
+            desc: {
+              en: "Warm syrup-soaked dumplings.",
+              mr: "गरम रस असलेले गुलाब जामुन."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Shrikhand", mr: "श्रीखंड" },
+            desc: {
+              en: "Sweet strained yoghurt.",
+              mr: "गोड श्रीखंड."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Puran Poli", mr: "पुरण पोळी" },
+            desc: {
+              en: "Sweet lentil-stuffed flatbread.",
+              mr: "गोड पुरणाची पोळी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      },
+      {
+        id: "beverages",
+        name: { en: "Beverages", mr: "पेय" },
+        items: [
+          {
+            name: { en: "Masala Tea", mr: "मसाला चहा" },
+            desc: {
+              en: "Hot tea with warming spices.",
+              mr: "उबदार मसाल्यांचा गरम चहा."
+            },
+            price: null, // TODO: confirm price
+            sample: false
+          },
+          {
+            name: { en: "Filter Coffee", mr: "फिल्टर कॉफी" },
+            desc: {
+              en: "South Indian filter coffee.",
+              mr: "दक्षिण भारतीय फिल्टर कॉफी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Fresh Lime Soda", mr: "फ्रेश लाइम सोडा" },
+            desc: {
+              en: "Sweet or salted lime soda.",
+              mr: "गोड किंवा मिठाचा लिंबू सोडा."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          },
+          {
+            name: { en: "Lassi", mr: "लस्सी" },
+            desc: {
+              en: "Chilled sweet yoghurt drink.",
+              mr: "थंड गोड लस्सी."
+            },
+            price: null, // TODO: confirm price
+            sample: true
+          }
+        ]
+      }
+    ]
+  },
+
+  // TODO: these are clearly-labelled SAMPLE placeholders, not real customer
+  // reviews. Replace with genuine, permission-checked Google/Zomato review
+  // paraphrases (first name only) before launch. Do not invent reviews.
+  reviews: [
+    {
+      name: { en: "Priya", mr: "प्रिया" },
+      quote: {
+        en: "The full thali is generous and the sev bhaji tastes like home. Good value for a family lunch.",
+        mr: "फुल थाळी भरपूर आहे आणि सेव भाजी घरच्यासारखी लागते. कुटुंबासोबतच्या जेवणासाठी उत्तम."
+      },
+      sample: true
+    },
+    {
+      name: { en: "Rahul", mr: "राहुल" },
+      quote: {
+        en: "Poha and masala chai in the morning, vada pav later — this has become my regular Hinjawadi stop.",
+        mr: "सकाळी पोहे आणि मसाला चहा, नंतर वडा पाव — हिंजवडीतला माझा नियमित थांबा झाला आहे."
+      },
+      sample: true
+    },
+    {
+      name: { en: "Sneha", mr: "स्नेहा" },
+      quote: {
+        en: "Everything is pure veg, and the Chinese starters make a nice change from the usual thali. Quick, friendly service.",
+        mr: "सगळं शुद्ध शाकाहारी आहे, आणि चायनीज स्टार्टर्स नेहमीच्या थाळीपेक्षा वेगळा बदल आहे. जलद आणि आपुलकीची सेवा."
+      },
+      sample: true
+    }
+  ],
+
+  gallery: [
+    {
+      src: "images/gallery-thali.svg",
+      width: 1200,
+      height: 900,
+      alt: {
+        en: "Illustration of a steel thali on a banana leaf, with bowls of dal, vegetables, rice, roti and salad.",
+        mr: "केळीच्या पानावर ठेवलेल्या स्टील थाळीचे चित्र — वरण, भाज्या, भात, पोळी आणि कोशिंबिरीच्या वाट्या."
+      },
+      caption: { en: "The full thali", mr: "फुल थाळी" }
+    },
+    {
+      src: "images/gallery-dining.svg",
+      width: 900,
+      height: 1200,
+      alt: {
+        en: "Illustration of a warm dining room with wooden tables, pendant lamps and plants.",
+        mr: "लाकडी टेबल, दिवे आणि रोपांनी सजलेल्या उबदार डायनिंग रूमचे चित्र."
+      },
+      caption: { en: "The dining room", mr: "डायनिंग रूम" }
+    },
+    {
+      src: "images/gallery-breakfast.svg",
+      width: 1200,
+      height: 800,
+      alt: {
+        en: "Illustration of poha in a steel bowl, a glass of masala tea and a vada pav.",
+        mr: "स्टीलच्या वाटीतले पोहे, मसाला चहाचा ग्लास आणि वडा पाव यांचे चित्र."
+      },
+      caption: { en: "Breakfast, ready", mr: "नाश्ता तयार" }
+    },
+    {
+      src: "images/gallery-streetfood.svg",
+      width: 900,
+      height: 900,
+      alt: {
+        en: "Illustration of a vada pav with green chutney and fried green chilli.",
+        mr: "हिरव्या चटणी आणि तळलेल्या हिरव्या मिरचीसह वडा पावचे चित्र."
+      },
+      caption: { en: "Vada pav", mr: "वडा पाव" }
+    }
+  ],
+
+  copy: {
+    en: {
+      metaTitle: "Bhandara Restaurant | Pure Veg Maharashtrian Thali in Hinjawadi, Pune",
+      metaDescription:
+        "100% pure veg restaurant in Hinjawadi (Hinjewadi), Pune. Maharashtrian thalis, South & North Indian, veg Chinese and street food. Open daily, 7:30 am–11:30 pm. Call 070285 72525.",
+      skipLink: "Skip to main content",
+      navLabel: "Primary navigation",
+      nav: {
+        menu: "Menu",
+        story: "Our story",
+        reviews: "Reviews",
+        gallery: "Gallery",
+        visit: "Visit",
+        order: "Order & book"
+      },
+      header: {
+        home: "Bhandara Restaurant — home",
+        call: "Call",
+        callLabel: "Call Bhandara Restaurant",
+        openMenu: "Open menu",
+        closeMenu: "Close menu",
+        language: "Language",
+        english: "EN",
+        marathi: "मराठी"
+      },
+      hero: {
+        badge: "100% pure veg",
+        h1: "Pure veg Maharashtrian thali in Hinjawadi, Pune",
+        sub: "Served like a feast — breakfast through dinner, every day. Poha, vada pav, thalis, chai and more.",
+        call: "Call to book a table",
+        order: "Order online",
+        since: "Opened 25 December 2025 · Hinjawadi Phase 1",
+        thaliTitle: "Illustration of a steel thali filled with rice, roti, dal, vegetables and salad on a banana leaf"
+      },
+      facts: {
+        label: "At a glance",
+        pureVeg: { value: "100% pure veg", label: "No meat or eggs" },
+        opened: { value: "Dec 2025", label: "Opened 25 December" },
+        price: { label: "per person" },
+        rating: { label: "Google & Zomato" },
+        hours: { label: "open every day" }
+      },
+      open: {
+        openNow: "Open now",
+        closed: "Closed",
+        closesAt: "closes {time}",
+        opensAt: "opens {time}",
+        openTime: "7:30 am",
+        closeTime: "11:30 pm",
+        statusLabel: "Opening status"
+      },
+      menu: {
+        title: "From the thali",
+        intro:
+          "Maharashtrian favourites, South and North Indian plates, veg Chinese, street food and something sweet.",
+        sampleNote:
+          "Sample menu, replace with real menu. Items marked * and all prices are placeholders (TODO).",
+        sampleBadge: "Sample item",
+        priceLabel: "Price to be confirmed",
+        priceShort: "₹ —",
+        tabsLabel: "Menu categories",
+        fullMenu: "Full menu and prices at the counter.",
+        dishCount: "{count} dishes"
+      },
+      story: {
+        title: "A bhandara is a meal for everyone",
+        p1: "In a village bhandara, the cooking is done for the whole community. Everyone sits down together, plates are filled without being asked, and no one leaves hungry.",
+        p2: "We brought that idea to Hinjawadi: a 100% pure veg kitchen serving Maharashtrian thalis and everyday favourites from breakfast to dinner. Come alone or bring the whole family — there is room at the table.",
+        quote: "Serve first. Ask names later.",
+        stamp: "Pure veg · since 25 Dec 2025",
+        link: "See the menu"
+      },
+      reviews: {
+        title: "Kind words from the table",
+        intro: "A 4.1 rating on Google and Zomato, from 180+ reviews.",
+        ratingLabel: "Rated 4.1 out of 5",
+        google: "Google",
+        zomato: "Zomato",
+        googleMeta: "180+ reviews",
+        zomatoMeta: "restaurant rating",
+        sampleNote:
+          "Sample review placeholders — replace with real, permission-checked customer reviews before launch.",
+        sampleBadge: "Sample review"
+      },
+      gallery: {
+        title: "A look around",
+        intro: "A few illustrations of the food and the room while we wait for real photographs.",
+        note: "Illustrations are placeholders. Replace with photographs of the restaurant and its food."
+      },
+      visit: {
+        title: "Come hungry, leave full",
+        intro: "Ground and mezzanine floor, near D-Mart on D-Mart Road, Hinjawadi Phase 1.",
+        addressLabel: "Address",
+        directions: "Get directions",
+        hoursTitle: "Opening hours",
+        hoursNote: "Open every day. Hours as listed on Google.",
+        phoneTitle: "Phone",
+        whatsapp: "Message on WhatsApp",
+        call: "Call us",
+        mapTitle: "Map showing Bhandara Restaurant in Hinjawadi, Pune",
+        mapNote: "Map pin is approximate. Call us if you have trouble finding the restaurant.",
+        today: "Today"
+      },
+      order: {
+        title: "Order in, or book a table",
+        intro: "Delivery through Zomato and Swiggy. Table booking through District by Zomato.",
+        zomato: "Order on Zomato",
+        swiggy: "Order on Swiggy",
+        district: "Book a table on District",
+        zomatoMeta: "Delivery",
+        swiggyMeta: "Delivery",
+        districtMeta: "Table booking",
+        placeholderNote:
+          "Official Zomato, Swiggy and District links are being confirmed. Please call to order or book in the meantime.",
+        callInstead: "Call instead"
+      },
+      footer: {
+        blurb:
+          "100% pure veg Maharashtrian thalis and everyday favourites in Hinjawadi, Pune.",
+        quickLinks: "Quick links",
+        contact: "Contact",
+        follow: "Follow",
+        socialPending: "Official social links coming soon.",
+        copyright: "© 2026 Bhandara Restaurant",
+        madeNote: "Pure veg · Hinjawadi, Pune",
+        backToTop: "Back to top"
+      },
+      bottomBar: {
+        label: "Quick actions",
+        call: "Call",
+        whatsapp: "WhatsApp",
+        directions: "Directions"
+      },
+      a11y: {
+        langChanged: "Language changed to English.",
+        menuChanged: "Showing {category} menu.",
+        placeholderLink: "Opens the platform website. Official restaurant link pending."
+      }
+    },
+
+    mr: {
+      metaTitle: "भंडारा रेस्टॉरंट | हिंजवडी, पुणे येथे शुद्ध शाकाहारी महाराष्ट्रीयन थाळी",
+      metaDescription:
+        "हिंजवडी, पुणे येथील 100% शुद्ध शाकाहारी रेस्टॉरंट. महाराष्ट्रीयन थाळी, दक्षिण व उत्तर भारतीय, व्हेज चायनीज आणि स्ट्रीट फूड. रोज 7:30 am–11:30 pm. फोन 070285 72525.",
+      skipLink: "मुख्य मजकुराकडे जा",
+      navLabel: "मुख्य नेव्हिगेशन",
+      nav: {
+        menu: "मेनू",
+        story: "आमची गोष्ट",
+        reviews: "अभिप्राय",
+        gallery: "फोटो",
+        visit: "भेट द्या",
+        order: "ऑर्डर व बुकिंग"
+      },
+      header: {
+        home: "भंडारा रेस्टॉरंट — मुख्यपृष्ठ",
+        call: "कॉल करा",
+        callLabel: "भंडारा रेस्टॉरंटला कॉल करा",
+        openMenu: "मेनू उघडा",
+        closeMenu: "मेनू बंद करा",
+        language: "भाषा",
+        english: "EN",
+        marathi: "मराठी"
+      },
+      hero: {
+        badge: "100% शुद्ध शाकाहारी",
+        h1: "हिंजवडी, पुणे येथील शुद्ध शाकाहारी महाराष्ट्रीयन थाळी",
+        sub: "भंडाऱ्यासारखी भरभरून मेजवानी — सकाळच्या नाश्त्यापासून रात्रीच्या जेवणापर्यंत, रोज. पोहे, वडा पाव, थाळी, चहा आणि बरेच काही.",
+        call: "टेबल बुक करण्यासाठी कॉल करा",
+        order: "ऑनलाइन ऑर्डर करा",
+        since: "२५ डिसेंबर २०२५ पासून · हिंजवडी फेज १",
+        thaliTitle: "केळीच्या पानावर भात, पोळी, वरण, भाज्या आणि कोशिंबिरीने भरलेल्या स्टील थाळीचे चित्र"
+      },
+      facts: {
+        label: "एका नजरेत",
+        pureVeg: { value: "100% शुद्ध शाकाहारी", label: "मांस किंवा अंडी नाही" },
+        opened: { value: "डिसेंबर २०२५", label: "२५ डिसेंबरला सुरुवात" },
+        price: { label: "प्रति व्यक्ती" },
+        rating: { label: "Google व Zomato" },
+        hours: { label: "रोज खुले" }
+      },
+      open: {
+        openNow: "आता खुले",
+        closed: "बंद",
+        closesAt: "{time} पर्यंत खुले",
+        opensAt: "{time} ला उघडेल",
+        openTime: "सकाळी 7:30",
+        closeTime: "रात्री 11:30",
+        statusLabel: "सुरु असल्याची स्थिती"
+      },
+      menu: {
+        title: "थाळीतून",
+        intro:
+          "महाराष्ट्रीयन आवडते, दक्षिण व उत्तर भारतीय, व्हेज चायनीज, स्ट्रीट फूड आणि काही गोड.",
+        sampleNote:
+          "हा नमुना मेनू आहे — खऱ्या मेनूने बदला. * चिन्हांकित पदार्थ व सर्व किमती नमुना आहेत (TODO).",
+        sampleBadge: "नमुना पदार्थ",
+        priceLabel: "किंमत नंतर कळेल",
+        priceShort: "₹ —",
+        tabsLabel: "मेनू विभाग",
+        fullMenu: "संपूर्ण मेनू व किमती काउंटरवर.",
+        dishCount: "{count} पदार्थ"
+      },
+      story: {
+        title: "भंडारा म्हणजे सगळ्यांसाठीचं जेवण",
+        p1: "गावातल्या भंडाऱ्यात संपूर्ण गावासाठी स्वयंपाक होतो. सगळे एकत्र बसतात, विचारल्याशिवाय वाढतात आणि कोणीही भूकेने उठत नाही.",
+        p2: "तीच भावना आम्ही हिंजवडीत आणली आहे: 100% शुद्ध शाकाहारी स्वयंपाकघर, जिथे सकाळच्या नाश्त्यापासून रात्रीच्या जेवणापर्यंत महाराष्ट्रीयन थाळी आणि रोजचे आवडते पदार्थ मिळतात. एकटे या किंवा संपूर्ण कुटुंबाला घेऊन या — टेबलवर सगळ्यांसाठी जागा आहे.",
+        quote: "आधी वाढा, मग नाव विचारा.",
+        stamp: "शुद्ध शाकाहारी · २५ डिसेंबर २०२५ पासून",
+        link: "मेनू पहा"
+      },
+      reviews: {
+        title: "टेबलवरून आलेले शब्द",
+        intro: "Google आणि Zomato वर 180+ अभिप्रायांतून 4.1 रेटिंग.",
+        ratingLabel: "५ पैकी ४.१ रेटिंग",
+        google: "Google",
+        zomato: "Zomato",
+        googleMeta: "180+ अभिप्राय",
+        zomatoMeta: "रेस्टॉरंट रेटिंग",
+        sampleNote:
+          "हे नमुना अभिप्राय आहेत — लाँचपूर्वी खऱ्या, परवानगीसह घेतलेल्या ग्राहक अभिप्रायांनी बदला.",
+        sampleBadge: "नमुना अभिप्राय"
+      },
+      gallery: {
+        title: "एक नजर",
+        intro: "खरी छायाचित्रे येईपर्यंत काही चित्रे.",
+        note: "ही चित्रे नमुन्यासाठी आहेत. रेस्टॉरंट व खाद्यपदार्थांच्या खऱ्या फोटोंनी बदला."
+      },
+      visit: {
+        title: "भूक घेऊन या, तृप्त होऊन जा",
+        intro: "डी-मार्टजवळ, डी-मार्ट रोडवर, हिंजवडी फेज १, ग्राउंड व मेझानिन फ्लोअर.",
+        addressLabel: "पत्ता",
+        directions: "दिशा मिळवा",
+        hoursTitle: "वेळ",
+        hoursNote: "रोज खुले. Google वर दिलेली वेळ.",
+        phoneTitle: "फोन",
+        whatsapp: "WhatsApp वर संदेश",
+        call: "कॉल करा",
+        mapTitle: "हिंजवडी, पुणे येथील भंडारा रेस्टॉरंटचा नकाशा",
+        mapNote: "नकाशावरील पिन अंदाजे आहे. रेस्टॉरंट शोधत नसल्यास कॉल करा.",
+        today: "आज"
+      },
+      order: {
+        title: "ऑर्डर करा, किंवा टेबल बुक करा",
+        intro: "Zomato आणि Swiggy वरून डिलिव्हरी. District by Zomato वरून टेबल बुकिंग.",
+        zomato: "Zomato वर ऑर्डर करा",
+        swiggy: "Swiggy वर ऑर्डर करा",
+        district: "District वर टेबल बुक करा",
+        zomatoMeta: "डिलिव्हरी",
+        swiggyMeta: "डिलिव्हरी",
+        districtMeta: "टेबल बुकिंग",
+        placeholderNote:
+          "Zomato, Swiggy आणि District च्या अधिकृत लिंक अजून निश्चित झाल्या नाहीत. तोपर्यंत ऑर्डर किंवा बुकिंगसाठी कृपया कॉल करा.",
+        callInstead: "त्याऐवजी कॉल करा"
+      },
+      footer: {
+        blurb:
+          "हिंजवडी, पुणे येथे 100% शुद्ध शाकाहारी महाराष्ट्रीयन थाळी आणि रोजचे आवडते पदार्थ.",
+        quickLinks: "जलद दुवे",
+        contact: "संपर्क",
+        follow: "फॉलो करा",
+        socialPending: "अधिकृत सोशल लिंक लवकरच.",
+        copyright: "© 2026 भंडारा रेस्टॉरंट",
+        madeNote: "शुद्ध शाकाहारी · हिंजवडी, पुणे",
+        backToTop: "वर जा"
+      },
+      bottomBar: {
+        label: "जलद कृती",
+        call: "कॉल",
+        whatsapp: "WhatsApp",
+        directions: "दिशा"
+      },
+      a11y: {
+        langChanged: "भाषा मराठीत बदलली.",
+        menuChanged: "{category} मेनू दाखवला जात आहे.",
+        placeholderLink: "प्लॅटफॉर्मची वेबसाइट उघडते. अधिकृत रेस्टॉरंट लिंक नंतर येईल."
+      }
+    }
+  }
+};

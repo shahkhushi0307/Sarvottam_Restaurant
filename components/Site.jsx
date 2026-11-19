@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import LanguageProvider, { useLang } from "./LanguageProvider";
 import Header from "./Header";
 import Hero, { Facts } from "./Hero";
@@ -16,11 +17,17 @@ import AiConcierge from "./AiConcierge";
 import { Preloader, MotionStyles, ThaliBuilder } from "./BhandaraLanding";
 import SunDaypartScroll from "./SunDaypartScroll";
 
+const ThreeParallaxBackground = dynamic(
+  () => import("./ThreeParallaxBackground"),
+  { ssr: false }
+);
+
 function Chrome() {
   const { t } = useLang();
 
   return (
     <>
+      <ThreeParallaxBackground />
       <MotionStyles />
       <Preloader />
       <a className="skip-link" href="#main">

@@ -275,7 +275,7 @@ export default function Thali3D({ className = "", style }) {
     const ro = new ResizeObserver(resize);
     ro.observe(mount);
 
-    // ---------- pointer tilt ----------
+    // ---------- pointer tilt & scroll parallax ----------
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const onMove = (e) => {
       pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -283,19 +283,25 @@ export default function Thali3D({ className = "", style }) {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
 
+    const scrollState = { target: 0, current: 0 };
+    const onScroll = () => {
+      scrollState.target = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     // ---------- loop ----------
     let raf = 0;
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.05 });
     io.observe(mount);
 
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
     let tOffset = reduceMotion ? 10 : 0; // skip the intro for reduced motion
 
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (!visible) return;
-      const t = clock.getElapsedTime() + tOffset;
+      const t = (performance.now() - startTime) / 1000 + tOffset;
 
       // 1) plate: drops from above, spins 1.5 turns, settles with a little bounce
       const p = easeOutBack(prog(t, 0.15, 1.5));
@@ -328,13 +334,22 @@ export default function Thali3D({ className = "", style }) {
       rim.position.set(-6 + sweep * 12, 3 + Math.sin(sweep * Math.PI) * 1.5, 1.5);
       rim.intensity = 60 * (1 - Math.abs(sweep - 0.5) * 0.6);
 
-      // 4) idle float + pointer tilt
+      // 4) idle float + pointer tilt + 3D SCROLL PARALLAX
       const idle = prog(t, 2.2, 1.0);
       pointer.x += (pointer.tx - pointer.x) * 0.05;
       pointer.y += (pointer.ty - pointer.y) * 0.05;
-      root.position.y = Math.sin(t * 1.1) * 0.12 * idle;
-      root.rotation.y = pointer.x * 0.35 * idle + Math.sin(t * 0.4) * 0.06 * idle;
-      root.rotation.x = pointer.y * 0.12 * idle;
+
+      scrollState.current += (scrollState.target - scrollState.current) * 0.08;
+      const heroH = mount.clientHeight || 500;
+      const scrollFactor = Math.min(1.8, scrollState.current / heroH);
+
+      // As user scrolls, the thali tilts into depth, pulls back and rotates gracefully
+      root.position.y = (Math.sin(t * 1.1) * 0.12 - scrollFactor * 1.6) * idle;
+      root.position.z = (-scrollFactor * 2.4) * idle;
+      root.position.x = (scrollFactor * 0.85) * idle;
+      root.rotation.y = (pointer.x * 0.35 + Math.sin(t * 0.4) * 0.06 + scrollFactor * 0.9) * idle;
+      root.rotation.x = (pointer.y * 0.12 - scrollFactor * 0.38) * idle;
+      root.rotation.z = (-scrollFactor * 0.15) * idle;
       if (idle > 0) plateGroup.rotation.y += 0; // settled; root handles the sway
 
       // 5) steam
@@ -363,6 +378,7 @@ export default function Thali3D({ className = "", style }) {
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       scene.traverse((o) => {
         if (o.geometry) o.geometry.dispose();
         if (o.material) {

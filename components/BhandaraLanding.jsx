@@ -15,10 +15,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 const MOTION_CSS = `
 /* Bhandara motion pack. Tweak the tokens to match your theme. */
 :root {
-  --bh-bg: #09170a;
+  --bh-bg: #ffffff;
   --bh-green: #1e5f1f;
-  --bh-gold: #f5b041;
-  --bh-cream: #ffffff;
+  --bh-gold: #1e5f1f;
+  --bh-cream: #0c260d;
   --bh-ease: cubic-bezier(0.7, 0, 0.2, 1);
   --bh-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -56,7 +56,7 @@ const MOTION_CSS = `
 .bh-pre__line small { font-size: 0.85rem; opacity: 0.6; letter-spacing: 0.02em; }
 .bh-pre__bar { width: min(260px, 60vw); height: 2px; background: #ffffff1f; overflow: hidden; border-radius: 2px; }
 .bh-pre__bar i {
-  display: block; height: 100%; background: linear-gradient(90deg, #f29a2e, var(--bh-gold));
+  display: block; height: 100%; background: linear-gradient(90deg, #1e5f1f, var(--bh-gold));
   transform-origin: left; transition: transform 0.42s linear;
 }
 @keyframes bhLine { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

@@ -185,7 +185,7 @@ export default function MenuSection() {
                                 loading="lazy"
                                 onError={(e) => {
                                   e.currentTarget.onerror = null;
-                                  e.currentTarget.src = "/images/menu/placeholder.svg";
+                                  e.currentTarget.src = "/images/menu/thali.jpg";
                                 }}
                               />
                             </div>
@@ -337,14 +337,14 @@ export default function MenuSection() {
                         <article className="dish hover-lift" key={`${dishTitle}-${index}`}>
                           <div className="dish__image image-reveal">
                             <img
-                              src={item.image || "/images/menu/placeholder.svg"}
+                              src={item.image || "/images/menu/thali.jpg"}
                               alt={dishTitle}
                               loading="lazy"
                               width="400"
                               height="300"
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
-                                e.currentTarget.src = "/images/menu/placeholder.svg";
+                                e.currentTarget.src = "/images/menu/thali.jpg";
                               }}
                             />
                             <div className="dish__image-overlay" />

@@ -13,12 +13,15 @@ import OrderSection from "./OrderSection";
 import Footer from "./Footer";
 import MobileBar from "./MobileBar";
 import AiConcierge from "./AiConcierge";
+import { Preloader, MotionStyles, ThaliBuilder, DaypartSwitcher } from "./BhandaraLanding";
 
 function Chrome() {
   const { t } = useLang();
 
   return (
     <>
+      <MotionStyles />
+      <Preloader />
       <a className="skip-link" href="#main">
         {t.skipLink}
       </a>
@@ -28,7 +31,13 @@ function Chrome() {
         <Hero />
         <Facts />
         <Ticker />
+        <ThaliBuilder />
         <MenuSection />
+        <section className="section" style={{ paddingBottom: 0 }}>
+          <div className="shell">
+            <DaypartSwitcher />
+          </div>
+        </section>
         <Story />
         <Reviews />
         <Gallery />

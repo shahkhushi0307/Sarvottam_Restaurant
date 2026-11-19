@@ -69,15 +69,31 @@ export default function Header() {
   return (
     <header className={`header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="shell header__inner">
-        <a className="brand" href="#top" onClick={close}>
-          <span className="brand__mark" aria-hidden="true">
-            भं
-          </span>
+        <a
+          className="brand"
+          href="#top"
+          onClick={close}
+          aria-label={lang === "mr" ? data.business.nameMr : data.business.name}
+        >
+          <div className="brand__logo-frame">
+            <img
+              src="/images/logo.png"
+              alt="Bhandara Pure Veg Logo"
+              className="brand__logo-img"
+              width={46}
+              height={46}
+            />
+          </div>
           <span className="brand__text">
             <span className="brand__name">
               {lang === "mr" ? data.business.nameMr : data.business.name}
             </span>
-            <span className="brand__sub">Hinjawadi · Pune</span>
+            <span className="brand__sub">
+              <span className="veg-indicator-tiny" aria-hidden="true">
+                <span className="veg-indicator-dot" />
+              </span>
+              100% Pure Veg · Hinjawadi
+            </span>
           </span>
         </a>
 

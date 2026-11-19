@@ -1,24 +1,58 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import data from "@/lib/data";
 import { useLang } from "./LanguageProvider";
 import PlateArt from "./PlateArt";
 import { ArrowRight, Calendar, Leaf, Phone, Star } from "./Icons";
+import { MarigoldPetals } from "./BhandaraLanding";
+
+const Thali3D = dynamic(() => import("./Thali3D"), {
+  ssr: false
+});
 
 export default function Hero() {
   const { lang, t } = useLang();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
+      <MarigoldPetals />
       <div className="hero__glow hero__glow--one" aria-hidden="true" />
       <div className="hero__glow hero__glow--two" aria-hidden="true" />
 
       <div className="shell hero__shell">
         <div className="hero__copy">
-          <p className="eyebrow">
-            <span className="eyebrow__dot" aria-hidden="true" />
-            {t.hero.badge} · Hinjawadi
-          </p>
+          <div className="hero__crest">
+            <div className="hero__crest-logo">
+              <img
+                src="/images/logo.png"
+                alt="Bhandara Pure Veg Restaurant"
+                className="hero__crest-img"
+                width={68}
+                height={68}
+              />
+            </div>
+            <div className="hero__crest-meta">
+              <div className="eyebrow" style={{ margin: 0 }}>
+                <span className="eyebrow__dot" aria-hidden="true" />
+                {t.hero.badge} · Hinjawadi Phase 1
+              </div>
+              <div className="hero__crest-sub">
+                <span className="veg-indicator-tiny" aria-hidden="true">
+                  <span className="veg-indicator-dot" />
+                </span>
+                <span>{lang === "mr" ? "प्युअर व्हेज रेस्टॉरंट" : "Pure Veg Restaurant"}</span>
+                <span className="hero__crest-bullet">✦</span>
+                <span className="hero__crest-rating">4.1 ★ Google (180+ Reviews)</span>
+              </div>
+            </div>
+          </div>
 
           <h1 className="hero__title" id="hero-title">
             <span className="hero__brand" lang="mr">
@@ -51,19 +85,25 @@ export default function Hero() {
 
         <div className="hero__art">
           <div className="hero__ring" aria-hidden="true" />
-          <PlateArt label={t.hero.thaliTitle} />
+          {mounted ? <Thali3D className="thali-stage" /> : <PlateArt label={t.hero.thaliTitle} />}
 
-          <div className="hero__chip hero__chip--rating">
+          <a
+            className="hero__chip hero__chip--rating"
+            href={data.location.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Read 180+ Google reviews"
+          >
             <span className="hero__chip__icon">
               <Star size={17} />
             </span>
             <span>
               {data.business.rating.google} / 5
               <small>
-                {data.business.rating.googleReviewCountLabel} Google · {t.facts.rating.label}
+                {data.business.rating.googleReviewCountLabel} Google Reviews · Hinjawadi
               </small>
             </span>
-          </div>
+          </a>
 
           <div className="hero__chip hero__chip--veg">
             <span className="hero__chip__icon">

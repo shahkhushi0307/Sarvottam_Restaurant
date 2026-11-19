@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "./LanguageProvider";
 import { Close, Send, Sparkle } from "./Icons";
+import { usePublicMenu } from "./BhandaraAdmin";
 
 function Bubble({ message, labels }) {
   const isUser = message.role === "user";
@@ -33,6 +34,7 @@ function Bubble({ message, labels }) {
 
 export default function AiConcierge() {
   const { lang, t } = useLang();
+  const { dishes, offer } = usePublicMenu();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
@@ -79,7 +81,7 @@ export default function AiConcierge() {
       const response = await fetch("/api/ai", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: text, lang, history })
+        body: JSON.stringify({ query: text, lang, history, dishes, offer })
       });
       if (!response.ok) throw new Error("AI route unavailable");
       const payload = await response.json();
@@ -97,7 +99,7 @@ export default function AiConcierge() {
       // Works even on a static host with no server route.
       try {
         const { localAnswer } = await import("@/lib/ai-engine");
-        const local = localAnswer({ query: text, lang, history });
+        const local = localAnswer({ query: text, lang, history, dishes, offer });
         setMessages((current) => [
           ...current,
           {
@@ -149,9 +151,13 @@ export default function AiConcierge() {
         hidden={!open}
       >
         <div className="ai-panel__head">
-          <span className="ai-panel__avatar" aria-hidden="true">
-            <Sparkle size={19} />
-          </span>
+          <img
+            src="/images/logo.png"
+            alt="Bhandara"
+            width={36}
+            height={36}
+            style={{ borderRadius: "8px", objectFit: "cover", flex: "none", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }}
+          />
           <span className="ai-panel__titles">
             <span className="ai-panel__title">{t.ai.title}</span>
             <span className="ai-panel__sub">{t.ai.subtitle}</span>

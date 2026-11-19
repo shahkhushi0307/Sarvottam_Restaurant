@@ -35,9 +35,26 @@ export default function Footer() {
       <div className="shell">
         <div className="footer__inner">
           <div className="footer__brand">
-            <p className="footer__wordmark" lang="mr">
-              {data.business.wordmark}
-            </p>
+            <div className="footer__brand-head">
+              <img
+                src="/images/logo.png"
+                alt="Bhandara Pure Veg Logo"
+                className="footer__logo-img"
+                width={56}
+                height={56}
+              />
+              <div>
+                <p className="footer__wordmark" lang="mr">
+                  {data.business.nameMr}
+                </p>
+                <div className="footer__badge-row">
+                  <span className="veg-indicator-tiny" aria-hidden="true">
+                    <span className="veg-indicator-dot" />
+                  </span>
+                  <span className="footer__pureveg-text">100% Pure Veg · Hinjawadi</span>
+                </div>
+              </div>
+            </div>
             <p>{t.footer.blurb}</p>
             <OpenBadge />
           </div>

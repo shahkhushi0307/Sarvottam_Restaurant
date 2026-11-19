@@ -12,9 +12,11 @@ export default function Page() {
     alternateName: data.business.nameMr,
     description: data.copy.en.metaDescription,
     url: siteUrl,
-    image: `${siteUrl}/images/og-image.png`,
+    logo: `${siteUrl}/images/logo.png`,
+    image: `${siteUrl}/images/logo.png`,
     telephone: data.contact.phone.e164,
-    servesCuisine: ["Maharashtrian", "Indian", "South Indian", "Chinese"],
+    hasMap: data.location.googleMapsUrl,
+    servesCuisine: ["Maharashtrian", "Pure Vegetarian", "Indian", "South Indian", "Chinese"],
     priceRange: data.business.priceRangeSchema,
     address: {
       "@type": "PostalAddress",

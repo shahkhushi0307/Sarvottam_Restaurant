@@ -4,8 +4,9 @@ import {
   menuForPrompt
 } from "@/lib/ai-engine";
 import data from "@/lib/data";
+import { getSupabase } from "@/components/BhandaraAdmin";
 
-function systemPrompt(lang) {
+function systemPrompt(lang, dishes = null, offer = null) {
   const language = lang === "mr" ? "Marathi (Devanagari)" : "English";
   return `You are the "Thali Concierge" for ${data.business.name}, a 100% pure veg restaurant in Hinjawadi Phase 1, Pune.
 
@@ -20,21 +21,21 @@ FACTS (never contradict these):
 RULES:
 - Answer in ${language}.
 - Only talk about this restaurant, its food, hours, location and booking.
-- NEVER invent prices, menu items, links or opening hours. Prices are "to be confirmed".
-- The menu is currently a SAMPLE menu. When recommending a sample dish, say so briefly.
+- NEVER invent prices, menu items, links or opening hours. Quote prices and discounts accurately from the live menu.
+- If a dish has a discount active, mention it enthusiastically.
 - Be warm, concise (2–4 short sentences) and practical. Suggest 2–3 dishes when relevant.
 - Do not claim to be human and do not invent reviews.
 
-MENU (sample = placeholder dish):
-${menuForPrompt()}`;
+LIVE MENU:
+${menuForPrompt(dishes, offer)}`;
 }
 
-async function askOpenAI({ query, lang, history }) {
+async function askOpenAI({ query, lang, history, dishes, offer }) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
 
   const messages = [
-    { role: "system", content: systemPrompt(lang) },
+    { role: "system", content: systemPrompt(lang, dishes, offer) },
     ...history.slice(-6).map((message) => ({
       role: message.role === "assistant" ? "assistant" : "user",
       content: String(message.content || "").slice(0, 600)
@@ -75,15 +76,34 @@ export async function POST(request) {
   const mode = body.mode === "search" ? "search" : "chat";
   const query = String(body.query || "").slice(0, 400);
   const history = Array.isArray(body.history) ? body.history : [];
+  let dishes = Array.isArray(body.dishes) ? body.dishes : null;
+  let offer = body.offer || null;
+
+  // If not provided in body, attempt to fetch live from Supabase
+  if (!dishes) {
+    const supabase = getSupabase();
+    if (supabase) {
+      try {
+        const [itemsRes, offerRes] = await Promise.all([
+          supabase.from("menu_items").select("*").eq("is_available", true),
+          supabase.from("site_offer").select("*").eq("id", 1).single()
+        ]);
+        if (itemsRes.data && itemsRes.data.length > 0) dishes = itemsRes.data;
+        if (offerRes.data) offer = offerRes.data;
+      } catch {
+        // Fallback to default
+      }
+    }
+  }
 
   if (mode === "search") {
-    const local = localAnswer({ query, lang, mode });
+    const local = localAnswer({ query, lang, mode, dishes, offer });
     return NextResponse.json({ ...local, source: "local" });
   }
 
-  const openai = await askOpenAI({ query, lang, history });
+  const openai = await askOpenAI({ query, lang, history, dishes, offer });
   if (openai) {
-    const local = localAnswer({ query, lang, mode: "chat" });
+    const local = localAnswer({ query, lang, mode: "chat", dishes, offer });
     return NextResponse.json({
       reply: openai.reply,
       picks: local.picks,
@@ -91,6 +111,6 @@ export async function POST(request) {
     });
   }
 
-  const local = localAnswer({ query, lang, mode: "chat" });
+  const local = localAnswer({ query, lang, mode: "chat", dishes, offer });
   return NextResponse.json({ ...local, source: "local" });
 }

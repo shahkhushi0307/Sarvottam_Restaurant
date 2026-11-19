@@ -3,11 +3,17 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Fades content in when it scrolls into view.
+ * Premium scroll-reveal component — pier88coast / bar-topas.ch inspired.
  *
- * Uses one shared IntersectionObserver and toggles a class directly instead of
- * React state, so scrolling never re-renders a subtree. Falls back to visible
- * immediately when the observer is missing or motion is reduced.
+ * Variants:
+ *   - fade-up   : fades in while sliding up (default)
+ *   - fade-down : fades in while sliding down
+ *   - fade-left : fades in while sliding from left
+ *   - fade-right: fades in while sliding from right
+ *   - scale     : fades in while scaling up
+ *   - parallax  : subtle parallax movement on scroll
+ *
+ * Supports staggered children via `stagger` prop.
  */
 let sharedObserver = null;
 
@@ -21,7 +27,7 @@ function getObserver() {
         sharedObserver.unobserve(entry.target);
       }
     },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.06 }
   );
   return sharedObserver;
 }
@@ -30,6 +36,8 @@ export default function Reveal({
   as: Tag = "div",
   delay = 0,
   className = "",
+  stagger = 0,
+  variant = "fade-up",
   children,
   ref: forwardedRef,
   style,
@@ -64,8 +72,16 @@ export default function Reveal({
   return (
     <Tag
       ref={setRef}
-      className={`reveal${className ? ` ${className}` : ""}`}
-      style={delay ? { transitionDelay: `${delay}ms`, ...style } : style}
+      className={`reveal reveal--${variant}${stagger ? " reveal-stagger" : ""}${className ? ` ${className}` : ""}`}
+      style={
+        delay || stagger
+          ? {
+              transitionDelay: `${delay}ms`,
+              "--stagger": `${stagger}ms`,
+              ...style,
+            }
+          : style
+      }
       {...props}
     >
       {children}

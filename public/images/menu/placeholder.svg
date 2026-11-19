@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200" fill="none">
+  <rect width="300" height="200" fill="#0a110c"/>
+  <path d="M75 60Q75 30 150 30Q225 30 225 60Q225 90 150 90Q75 90 75 60Z" stroke="rgba(255,178,63,0.3)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M90 80Q90 110 150 110Q210 110 210 80" stroke="rgba(255,178,63,0.2)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="110" cy="130" r="8" fill="rgba(255,178,63,0.2)"/>
+  <circle cx="150" cy="135" r="8" fill="rgba(58,215,156,0.2)"/>
+  <circle cx="190" cy="130" r="8" fill="rgba(255,178,63,0.2)"/>
+  <text x="150" y="170" font-family="Mukta, sans-serif" font-size="11" fill="rgba(247,240,227,0.35)" text-anchor="middle">Image placeholder</text>
+</svg>

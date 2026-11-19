@@ -1,39 +1,65 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState, useCallback, useEffect } from "react";
 import data from "@/lib/data";
+import MENU_CATEGORIES_DEFAULT from "@/lib/menu-data";
 import { useLang } from "./LanguageProvider";
 import Reveal from "./Reveal";
-import { ArrowRight, Check, Info, Sparkle } from "./Icons";
+import { ArrowRight, Check, Sparkle, Star } from "./Icons";
+import { usePublicMenu, pricing, OfferBanner } from "./BhandaraAdmin";
 
-function normalizeResults(entries) {
-  return entries.map((entry) =>
-    entry.dish
-      ? {
-          name: entry.dish.name,
-          category: entry.dish.categoryName,
-          desc: entry.dish.desc,
-          sample: Boolean(entry.dish.sample)
-        }
-      : entry
-  );
+function filterItems(categories, query, lang, offer) {
+  const term = String(query ?? "").trim().toLowerCase();
+  if (!term) return null;
+
+  const haystack = (text) => String(text ?? "").toLowerCase();
+
+  return categories
+    .map((category) => {
+      const matched = category.items.filter((item) => {
+        const nameEn = item.name?.en || item.name || "";
+        const nameMr = item.marathiName || item.name?.mr || item.name_mr || nameEn;
+        const name = lang === "mr" ? nameMr : nameEn;
+        const desc = lang === "mr" ? (item.desc?.mr ?? item.description_mr ?? "") : (item.desc?.en ?? item.description ?? "");
+        const cat = lang === "mr" ? (category.name?.mr || category.name) : (category.name?.en || category.name);
+        return haystack(name).includes(term) || haystack(desc).includes(term) || haystack(cat).includes(term);
+      });
+      if (matched.length > 0) {
+        return { ...category, items: matched };
+      }
+      return null;
+    })
+    .filter(Boolean);
 }
 
 export default function MenuSection() {
   const { lang, t, dishCount } = useLang();
-  const categories = data.menu.categories;
-  const [active, setActive] = useState(categories[0].id);
-  const [announce, setAnnounce] = useState("");
+  const { categories: liveCategories, offer, loading, isLive } = usePublicMenu();
+
+  const categories = useMemo(() => {
+    return liveCategories && liveCategories.length > 0 ? liveCategories : MENU_CATEGORIES_DEFAULT;
+  }, [liveCategories]);
+
+  const [active, setActive] = useState(categories[0]?.id || "thali-limited");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null);
-  const [status, setStatus] = useState("idle");
+  const [searchStatus, setSearchStatus] = useState("idle");
   const tabRefs = useRef([]);
 
-  const category = categories.find((item) => item.id === active) ?? categories[0];
+  // Ensure active category is valid when categories update
+  useEffect(() => {
+    if (!categories.some((c) => c.id === active)) {
+      setActive(categories[0]?.id || "thali-limited");
+    }
+  }, [categories, active]);
+
+  const category = categories.find((item) => item.id === active) ?? categories[0] ?? { id: "all", name: { en: "Menu", mr: "मेनू" }, items: [] };
 
   const selectCategory = (next) => {
     setActive(next.id);
-    setAnnounce(t.a11y.menuChanged.replace("{category}", next.name[lang]));
+    setQuery("");
+    setResults(null);
+    setSearchStatus("idle");
   };
 
   const onTabKeyDown = (event, index) => {
@@ -49,64 +75,47 @@ export default function MenuSection() {
     selectCategory(categories[nextIndex]);
   };
 
-  const runSearch = async (term) => {
+  const handleSearch = useCallback((term) => {
     const value = String(term ?? query).trim();
-    if (!value) return;
-    setQuery(value);
-    setStatus("loading");
-    try {
-      const response = await fetch("/api/ai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode: "search", query: value, lang })
-      });
-      if (!response.ok) throw new Error("AI route unavailable");
-      const payload = await response.json();
-      setResults(Array.isArray(payload.results) ? payload.results : []);
-      setStatus("done");
-    } catch {
-      // The on-device engine is the guaranteed fallback. Load it on demand so it
-      // never weighs down first paint.
-      const { searchDishes } = await import("@/lib/ai-engine");
-      setResults(normalizeResults(searchDishes(value, lang, 6)));
-      setStatus("done");
+    if (!value) {
+      setResults(null);
+      setSearchStatus("idle");
+      return;
     }
-  };
-
-  const onSubmit = (event) => {
-    event.preventDefault();
-    runSearch();
-  };
+    setQuery(value);
+    setSearchStatus("searching");
+    const matched = filterItems(categories, value, lang, offer);
+    setResults(matched);
+    setSearchStatus(matched && matched.length > 0 ? "done" : "empty");
+  }, [query, lang, categories, offer]);
 
   const clearSearch = () => {
     setQuery("");
     setResults(null);
-    setStatus("idle");
+    setSearchStatus("idle");
   };
 
   return (
     <section className="section menu" id="menu" aria-labelledby="menu-title">
       <div className="shell">
-        <Reveal className="section__head section__head--split">
+        <Reveal variant="fade-up" className="section__head section__head--split">
           <div className="section__head" style={{ marginBottom: 0 }}>
             <p className="eyebrow">
               <span className="eyebrow__dot" aria-hidden="true" />
-              {lang === "mr" ? "मेनू" : "The menu"}
+              {lang === "mr" ? "मेनू" : "The Menu"}
             </p>
-            <h2 className="title" id="menu-title">
+            <h2 className="title heading-underline" id="menu-title">
               {t.menu.title}
             </h2>
           </div>
           <p className="lede">{t.menu.intro}</p>
         </Reveal>
 
-        <Reveal className="note" role="note">
-          <Info size={17} />
-          <span>{t.menu.sampleNote}</span>
-        </Reveal>
+        {/* Site-wide promotion banner */}
+        <OfferBanner offer={offer} lang={lang} />
 
-        <Reveal className="ask" as="div" style={{ marginTop: "1.25rem" }}>
-          <form className="ask__form" onSubmit={onSubmit} role="search">
+        <Reveal variant="fade-up" delay={150} className="ask" as="div" style={{ marginTop: "1.25rem" }}>
+          <form className="ask__form" onSubmit={(e) => { e.preventDefault(); handleSearch(query); }} role="search">
             <Sparkle className="ask__icon" size={19} />
             <label className="sr-only" htmlFor="menu-search">
               {t.menu.searchLabel}
@@ -116,61 +125,120 @@ export default function MenuSection() {
               className="ask__input"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                handleSearch(e.target.value);
+              }}
               placeholder={t.menu.searchPlaceholder}
               autoComplete="off"
             />
-            <button className="btn btn--primary btn--sm" type="submit">
+            <button
+              type="button"
+              className="btn btn--primary btn--sm"
+              onClick={() => handleSearch(query)}
+            >
               {t.menu.ask}
               <ArrowRight size={15} />
+            </button>
+            <button
+              type="button"
+              className="ask__clear"
+              onClick={clearSearch}
+              aria-label={t.menu.clear}
+            >
+              ✕
             </button>
           </form>
 
           <div className="ask__chips">
-            {t.menu.chips.map((chip) => (
+            {categories.map((cat) => (
               <button
                 type="button"
-                className="chip"
-                key={chip}
-                onClick={() => runSearch(chip)}
+                className={`chip magnetic ${cat.id === active ? "chip--active" : ""}`}
+                key={cat.id}
+                onClick={() => selectCategory(cat)}
               >
-                {chip}
+                {lang === "mr" ? (cat.name?.mr || cat.name) : (cat.name?.en || cat.name)}
               </button>
             ))}
           </div>
 
-          <div className="ask__results" aria-live="polite" aria-busy={status === "loading"}>
-            {status === "idle" && <p className="ask__status">{t.menu.searchHint}</p>}
-            {status === "loading" && <p className="ask__status">{t.menu.searching}</p>}
-            {status === "done" && results?.length === 0 && (
-              <p className="ask__status">{t.menu.noResults}</p>
-            )}
-            {status === "done" &&
-              results?.map((result, index) => (
-                <div className="ask__result" key={`${result.name}-${index}`}>
-                  <div className="ask__result-name">
-                    {typeof result.name === "string" ? result.name : result.name[lang]}
-                    <span aria-hidden="true"> ·</span>{" "}
-                    <span className="ask__result-meta">
-                      {typeof result.category === "string" ? result.category : result.category[lang]}
-                    </span>
+          <div className="ask__results" aria-live="polite" aria-busy={searchStatus === "searching"}>
+            {searchStatus === "idle" && <p className="ask__status">{t.menu.searchHint}</p>}
+            {searchStatus === "searching" && <p className="ask__status">{t.menu.searching}</p>}
+            {searchStatus === "empty" && <p className="ask__status">{t.menu.noResults}</p>}
+            {searchStatus === "done" && results?.length > 0 && (
+              <>
+                {results.map((cat) => (
+                  <div className="ask__result-group" key={cat.id}>
+                    <p className="ask__result-cat">{lang === "mr" ? (cat.name?.mr || cat.name) : (cat.name?.en || cat.name)}</p>
+                    {cat.items.map((item, i) => {
+                      const priceInfo = pricing(item, offer);
+                      const dishTitle = lang === "mr" ? (item.marathiName || item.name?.mr || item.name_mr) : (item.name?.en || item.name);
+                      return (
+                        <div className="ask__result" key={`${dishTitle}-${i}`}>
+                          {item.image && (
+                            <div className="ask__result-thumb">
+                              <img
+                                src={item.image}
+                                alt={dishTitle}
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.onerror = null;
+                                  e.currentTarget.src = "/images/menu/placeholder.svg";
+                                }}
+                              />
+                            </div>
+                          )}
+                          <div className="ask__result-details">
+                            <div className="ask__result-header">
+                              <div className="ask__result-name">
+                                {dishTitle}
+                                <span aria-hidden="true"> · </span>
+                                <span className="ask__result-meta">
+                                  {lang === "mr" ? (cat.name?.mr || cat.name) : (cat.name?.en || cat.name)}
+                                </span>
+                              </div>
+                              <span className="ask__result-price">
+                                {priceInfo.isNull ? (
+                                  <small style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
+                                    {lang === "mr" ? "काउंटीवर किंमत" : "Price at counter"}
+                                  </small>
+                                ) : priceInfo.hasDiscount ? (
+                                  <>
+                                    <del style={{ opacity: 0.6, fontSize: "0.85em", marginRight: "0.35rem" }}>
+                                      ₹{priceInfo.originalPrice}
+                                    </del>
+                                    <strong style={{ color: "var(--marigold)" }}>₹{priceInfo.price}</strong>
+                                    <span style={{ fontSize: "0.68rem", background: "#e2762a", color: "#fff", padding: "0.1rem 0.35rem", borderRadius: "4px", marginLeft: "0.3rem" }}>
+                                      {priceInfo.discountPercent}% OFF
+                                    </span>
+                                  </>
+                                ) : (
+                                  `₹${priceInfo.price}`
+                                )}
+                              </span>
+                            </div>
+                            <p className="ask__result-desc">
+                              {lang === "mr" ? (item.desc?.mr ?? item.description_mr ?? "") : (item.desc?.en ?? item.description ?? "")}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-                  {result.sample && <span className="pill-sample">* {t.menu.sampleBadge}</span>}
-                  <p className="ask__result-desc">
-                    {typeof result.desc === "string" ? result.desc : result.desc[lang]}
-                  </p>
+                ))}
+                <div>
+                  <button type="button" className="chip" onClick={clearSearch}>
+                    {t.menu.clear}
+                  </button>
                 </div>
-              ))}
-            {status === "done" && results?.length > 0 && (
-              <div>
-                <button type="button" className="chip" onClick={clearSearch}>
-                  {t.menu.clear}
-                </button>
-              </div>
+              </>
             )}
           </div>
         </Reveal>
 
+        {/* Category Tabs */}
         <div className="tabs" role="tablist" aria-label={t.menu.tabsLabel}>
           {categories.map((item, index) => (
             <button
@@ -188,7 +256,7 @@ export default function MenuSection() {
               onClick={() => selectCategory(item)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
             >
-              {item.name[lang]}
+              {lang === "mr" ? (item.name?.mr || item.name) : (item.name?.en || item.name)}
               <span className="tab__count" aria-hidden="true">
                 {item.items.length}
               </span>
@@ -196,60 +264,165 @@ export default function MenuSection() {
           ))}
         </div>
 
-        <div
-          className="menu__panel"
-          role="tabpanel"
-          id={`menu-panel-${category.id}`}
-          aria-labelledby={`menu-tab-${category.id}`}
-          tabIndex={0}
-        >
-          <div className="dishes">
-            {category.items.map((item, index) => (
-              <article className="dish" key={item.name.en}>
-                <span className="dish__index" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="dish__body">
-                  <div className="dish__top">
-                    <h3 className="dish__name">
-                      {item.name[lang]}
-                      {item.sample && (
-                        <span className="dish__star" aria-hidden="true">
-                          {" "}
-                          *
-                        </span>
-                      )}
-                    </h3>
-                  </div>
-                  <p className="dish__desc">{item.desc[lang]}</p>
-                  <div className="dish__foot">
-                    <span className="dish__price">
-                      <span aria-hidden="true">{t.menu.priceShort}</span>
-                      <span className="sr-only">{t.menu.priceLabel}</span>
-                    </span>
-                    {item.sample ? (
-                      <span className="pill-sample">* {t.menu.sampleBadge}</span>
-                    ) : (
-                      <span className="dish__house">
-                        <Check size={12} />
-                        {t.menu.confirmedBadge}
-                      </span>
-                    )}
-                  </div>
+        {/* Loading Skeleton */}
+        {loading && (
+          <div className="dishes-grid" style={{ marginTop: "2rem" }}>
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <div
+                key={n}
+                className="dish"
+                style={{
+                  minHeight: "310px",
+                  background: "var(--panel)",
+                  borderRadius: "var(--radius-md)",
+                  border: "1px solid rgba(255,178,63,0.12)",
+                  opacity: 0.65,
+                  animation: "bhPulse 1.6s ease-in-out infinite"
+                }}
+              >
+                <div style={{ aspectRatio: "4/3", background: "rgba(255,255,255,0.03)" }} />
+                <div style={{ padding: "1.25rem", display: "grid", gap: "0.6rem" }}>
+                  <div style={{ height: "18px", width: "65%", background: "rgba(255,255,255,0.08)", borderRadius: "4px" }} />
+                  <div style={{ height: "13px", width: "90%", background: "rgba(255,255,255,0.04)", borderRadius: "4px" }} />
                 </div>
-              </article>
+              </div>
             ))}
           </div>
-        </div>
+        )}
+
+        {/* Menu Cards */}
+        {!loading && (
+          <div className="menu__categories">
+            {categories.map((cat) => (
+              <div
+                key={cat.id}
+                className={`menu__panel ${cat.id === active ? "menu__panel--active" : ""}`}
+                id={`menu-panel-${cat.id}`}
+                role="tabpanel"
+                aria-labelledby={`menu-tab-${cat.id}`}
+                tabIndex={0}
+                style={{
+                  transition: "opacity 0.25s ease-out, transform 0.25s ease-out",
+                  display: cat.id === active ? "block" : "none"
+                }}
+              >
+                <Reveal variant="fade-up" delay={100} className="menu__category-header">
+                  <div className="menu__category-wrapper">
+                    <div className="menu__category-badge">
+                      <span className="menu__badge-dot" aria-hidden="true" />
+                      {lang === "mr" ? (cat.name?.mr || cat.name) : (cat.name?.en || cat.name)}
+                    </div>
+                    <h3 className="menu__category-title">
+                      {lang === "mr" ? (cat.name?.mr || cat.name) : (cat.name?.en || cat.name)}
+                      <span className="menu__category-count">({cat.items.length})</span>
+                    </h3>
+                    <div className="menu__category-divider" />
+                  </div>
+                </Reveal>
+
+                {cat.items.length === 0 ? (
+                  <div className="menu__empty-state" style={{ padding: "4rem 1rem", textAlign: "center", color: "var(--muted)" }}>
+                    <p style={{ fontSize: "1.1rem" }}>
+                      {lang === "mr" ? "या श्रेणीत सध्या कोणतेही पदार्थ उपलब्ध नाहीत." : "No dishes currently listed in this category."}
+                    </p>
+                  </div>
+                ) : (
+                  <Reveal stagger={80} className="dishes-grid">
+                    {cat.items.map((item, index) => {
+                      const priceInfo = pricing(item, offer);
+                      const dishTitle = lang === "mr" ? (item.marathiName || item.name?.mr || item.name_mr) : (item.name?.en || item.name);
+                      const subtitle = lang === "mr" ? (item.name?.en || item.name) : (item.marathiName || item.name?.mr || item.name_mr);
+
+                      return (
+                        <article className="dish hover-lift" key={`${dishTitle}-${index}`}>
+                          <div className="dish__image image-reveal">
+                            <img
+                              src={item.image || "/images/menu/placeholder.svg"}
+                              alt={dishTitle}
+                              loading="lazy"
+                              width="400"
+                              height="300"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = "/images/menu/placeholder.svg";
+                              }}
+                            />
+                            <div className="dish__image-overlay" />
+                            <div className="dish__veg-badge" aria-label="100% Pure Veg" title="100% Pure Veg">
+                              <span className="dish__veg-dot" />
+                            </div>
+
+                            {/* Price tag with discount */}
+                            <div className="dish__price-tag price-tag">
+                              {priceInfo.isNull ? (
+                                <span>{lang === "mr" ? "काउंटीवर किंमत" : "Price at counter"}</span>
+                              ) : priceInfo.hasDiscount ? (
+                                <div className="dish__price-discounted">
+                                  <span className="dish__price-current">₹{priceInfo.price}</span>
+                                  <del className="dish__price-old">₹{priceInfo.originalPrice}</del>
+                                  <span className="dish__price-badge">
+                                    {priceInfo.discountPercent}% OFF
+                                  </span>
+                                </div>
+                              ) : (
+                                <span>₹{priceInfo.price}</span>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="dish__body">
+                            <div className="dish__top">
+                              <h3 className="dish__name">{dishTitle}</h3>
+                              <span className="dish__price">
+                                {priceInfo.isNull ? (
+                                  <small style={{ fontSize: "0.82rem", color: "var(--muted)" }}>
+                                    {lang === "mr" ? "काउंटीवर किंमत" : "Price at counter"}
+                                  </small>
+                                ) : priceInfo.hasDiscount ? (
+                                  <>
+                                    <del className="dish__price-strike">₹{priceInfo.originalPrice}</del>{" "}
+                                    <strong className="dish__price-gold">₹{priceInfo.price}</strong>
+                                  </>
+                                ) : (
+                                  `₹${priceInfo.price}`
+                                )}
+                              </span>
+                            </div>
+
+                            {subtitle && (
+                              <div className="dish__marathi">{subtitle}</div>
+                            )}
+
+                            <p className="dish__desc">
+                              {lang === "mr" ? (item.desc?.mr ?? item.description_mr ?? "") : (item.desc?.en ?? item.description ?? "")}
+                            </p>
+
+                            <div className="dish__foot">
+                              {item.sample && !isLive ? (
+                                <span className="pill-sample">* {t.menu.sampleBadge}</span>
+                              ) : (
+                                <span className="dish__house">
+                                  <Check size={12} />
+                                  {lang === "mr" ? "खास रेसिपी" : "Confirmed Recipe"}
+                                </span>
+                              )}
+                              <Star size={14} filled className="dish__star" aria-hidden="true" />
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </Reveal>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="menu__foot">
           <p className="menu__count">{dishCount(category.items.length)}</p>
           <p className="menu__count">{t.menu.fullMenu}</p>
         </div>
-
-        <span className="sr-only" role="status" aria-live="polite">
-          {announce}
-        </span>
       </div>
     </section>
   );

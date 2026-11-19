@@ -5,7 +5,13 @@ const nextConfig = {
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   images: {
     // The gallery ships with SVG illustrations until real photos are added.
-    dangerouslyAllowSVG: true
+    dangerouslyAllowSVG: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com"
+      }
+    ]
   }
 };
 

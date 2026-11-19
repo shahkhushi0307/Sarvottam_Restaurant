@@ -44,6 +44,7 @@ export default function MenuSection() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null);
   const [searchStatus, setSearchStatus] = useState("idle");
+  const [sortBy, setSortBy] = useState("default");
   const tabRefs = useRef([]);
 
   // Ensure active category is valid when categories update
@@ -88,6 +89,19 @@ export default function MenuSection() {
     setResults(matched);
     setSearchStatus(matched && matched.length > 0 ? "done" : "empty");
   }, [query, lang, categories, offer]);
+
+  
+  // Sort items helper
+  const sortItems = useCallback((items) => {
+    if (!items || sortBy === "default") return items;
+    return [...items].sort((a, b) => {
+      const pA = Number(pricing(a, offer).price) || 0;
+      const pB = Number(pricing(b, offer).price) || 0;
+      if (sortBy === "low-to-high") return pA - pB;
+      if (sortBy === "high-to-low") return pB - pA;
+      return 0;
+    });
+  }, [sortBy, offer]);
 
   const clearSearch = () => {
     setQuery("");
@@ -238,30 +252,53 @@ export default function MenuSection() {
           </div>
         </Reveal>
 
-        {/* Category Tabs */}
-        <div className="tabs" role="tablist" aria-label={t.menu.tabsLabel}>
-          {categories.map((item, index) => (
+        
+        {/* Category Tabs & Price Sort Controls */}
+        <div className="menu__controls-bar">
+          <div className="tabs" role="tablist" aria-label={t.menu.tabsLabel}>
+            {categories.map((item, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`menu-tab-${item.id}`}
+                key={item.id}
+                ref={(node) => {
+                  tabRefs.current[index] = node;
+                }}
+                className="tab"
+                aria-selected={item.id === category.id}
+                aria-controls={`menu-panel-${item.id}`}
+                tabIndex={item.id === category.id ? 0 : -1}
+                onClick={() => selectCategory(item)}
+                onKeyDown={(event) => onTabKeyDown(event, index)}
+              >
+                {lang === "mr" ? (item.name?.mr || item.name) : (item.name?.en || item.name)}
+                <span className="tab__count" aria-hidden="true">
+                  {item.items.length}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="menu__sort-group">
+            <span className="menu__sort-label">{lang === "mr" ? "किंमत:" : "Price:"}</span>
             <button
               type="button"
-              role="tab"
-              id={`menu-tab-${item.id}`}
-              key={item.id}
-              ref={(node) => {
-                tabRefs.current[index] = node;
-              }}
-              className="tab"
-              aria-selected={item.id === category.id}
-              aria-controls={`menu-panel-${item.id}`}
-              tabIndex={item.id === category.id ? 0 : -1}
-              onClick={() => selectCategory(item)}
-              onKeyDown={(event) => onTabKeyDown(event, index)}
+              className={`menu__sort-btn ${sortBy === "low-to-high" ? "is-active" : ""}`}
+              onClick={() => setSortBy(sortBy === "low-to-high" ? "default" : "low-to-high")}
+              title="Sort Price: Low to High"
             >
-              {lang === "mr" ? (item.name?.mr || item.name) : (item.name?.en || item.name)}
-              <span className="tab__count" aria-hidden="true">
-                {item.items.length}
-              </span>
+              ↓ {lang === "mr" ? "कमी ते जास्त" : "Low to High"}
             </button>
-          ))}
+            <button
+              type="button"
+              className={`menu__sort-btn ${sortBy === "high-to-low" ? "is-active" : ""}`}
+              onClick={() => setSortBy(sortBy === "high-to-low" ? "default" : "high-to-low")}
+              title="Sort Price: High to Low"
+            >
+              ↑ {lang === "mr" ? "जास्त ते कमी" : "High to Low"}
+            </button>
+          </div>
         </div>
 
         {/* Loading Skeleton */}

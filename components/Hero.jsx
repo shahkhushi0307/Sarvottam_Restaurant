@@ -7,6 +7,7 @@ import { useLang } from "./LanguageProvider";
 import PlateArt from "./PlateArt";
 import { ArrowRight, Calendar, Leaf, Phone, Star } from "./Icons";
 import { MarigoldPetals } from "./BhandaraLanding";
+import InteractiveThali from "./InteractiveThali";
 
 const Thali3D = dynamic(() => import("./Thali3D"), {
   ssr: false
@@ -84,36 +85,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__art">
-          <div className="hero__ring" aria-hidden="true" />
-          {mounted ? <Thali3D className="thali-stage" /> : <PlateArt label={t.hero.thaliTitle} />}
-
-          <a
-            className="hero__chip hero__chip--rating"
-            href={data.location.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Read 180+ Google reviews"
-          >
-            <span className="hero__chip__icon">
-              <Star size={17} />
-            </span>
-            <span>
-              {data.business.rating.google} / 5
-              <small>
-                {data.business.rating.googleReviewCountLabel} Google Reviews · Hinjawadi
-              </small>
-            </span>
-          </a>
-
-          <div className="hero__chip hero__chip--veg">
-            <span className="hero__chip__icon">
-              <Leaf size={18} />
-            </span>
-            <span>
-              {t.facts.pureVeg.value}
-              <small>{t.facts.pureVeg.label}</small>
-            </span>
-          </div>
+          <InteractiveThali />
         </div>
       </div>
     </section>

@@ -15,10 +15,10 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 const MOTION_CSS = `
 /* Bhandara motion pack. Tweak the tokens to match your theme. */
 :root {
-  --bh-bg: #09170a;
+  --bh-bg: #ffffff;
   --bh-green: #1e5f1f;
-  --bh-gold: #f5b041;
-  --bh-cream: #ffffff;
+  --bh-gold: #1e5f1f;
+  --bh-cream: #142a17;
   --bh-ease: cubic-bezier(0.7, 0, 0.2, 1);
   --bh-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -813,7 +813,7 @@ export function MarigoldPetals({ count = 26 }) {
     const canvas = cv.current;
     if (!canvas || prefersReduced()) return;
     const ctx = canvas.getContext("2d");
-    const palette = ["#f6be5a", "#f29a2e", "#e8741c", "#ffd98a"];
+    const palette = ["#22c55e", "#16a34a", "#4ade80", "#86efac"];
     let w = 0, h = 0, raf, visible = true;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const resize = () => {
@@ -909,10 +909,10 @@ export function OpensIn({ open = [7, 30], close = [23, 30] }) {
    8. DaypartSwitcher
    ========================================================= */
 const DAYPARTS = [
-  { key: "morning", time: "7:30 am", title: "Breakfast", mr: "न्याहारी", note: "Poha, upma and hot masala chai to start the day.", items: ["Poha", "Upma", "Sabudana khichdi", "Masala tea"], sky: ["#2a1a08", "#6b3b12"], orb: "#ffd98a" },
-  { key: "noon", time: "12:00 pm", title: "Thali lunch", mr: "जेवण", note: "The full Maharashtrian thali, refilled until you say stop.", items: ["Maharashtrian thali", "North Indian", "South Indian"], sky: ["#0f1d17", "#3a5a2c"], orb: "#fff1c4" },
-  { key: "evening", time: "5:00 pm", title: "Chai & street food", mr: "चहा आणि चाट", note: "Vada pav, snacks and chai while the light turns gold.", items: ["Vada pav", "Street food", "Masala tea"], sky: ["#241006", "#7a2e12"], orb: "#f29a2e" },
-  { key: "night", time: "9:00 pm", title: "Dinner", mr: "रात्रीचे जेवण", note: "Veg Chinese, thalis and something sweet to finish.", items: ["Veg Chinese", "Thali", "Desserts"], sky: ["#04070a", "#10182a"], orb: "#c8d6f0" },
+  { key: "morning", time: "7:30 am", title: "Breakfast", mr: "न्याहारी", note: "Poha, upma and hot masala chai to start the day.", items: ["Poha", "Upma", "Sabudana khichdi", "Masala tea"], sky: ["#0e2d14", "#1e5f29"], orb: "#fef08a" },
+  { key: "noon", time: "12:00 pm", title: "Thali lunch", mr: "जेवण", note: "The full Maharashtrian thali, refilled until you say stop.", items: ["Maharashtrian thali", "North Indian", "South Indian"], sky: ["#14421b", "#2e7d38"], orb: "#ffffff" },
+  { key: "evening", time: "5:00 pm", title: "Chai & street food", mr: "चहा आणि चाट", note: "Vada pav, snacks and chai while the light turns gold.", items: ["Vada pav", "Street food", "Masala tea"], sky: ["#223a18", "#4d7c22"], orb: "#facc15" },
+  { key: "night", time: "9:00 pm", title: "Dinner", mr: "रात्रीचे जेवण", note: "Veg Chinese, thalis and something sweet to finish.", items: ["Veg Chinese", "Thali", "Desserts"], sky: ["#08170c", "#112f17"], orb: "#a7f3d0" },
 ];
 
 export function DaypartSwitcher() {
@@ -923,8 +923,9 @@ export function DaypartSwitcher() {
   }, []);
   const p = DAYPARTS[i];
   const t = i / (DAYPARTS.length - 1);
-  const orbX = 8 + t * 84;
-  const orbY = 70 - Math.sin(Math.min(t * 1.15, 1) * Math.PI) * 52;
+  const orbX = 10 + t * 80;
+  const orbY = 74 - Math.sin(Math.min(t * 1.15, 1) * Math.PI) * 56;
+
   return (
     <section className="bh-day" aria-label="Through the day at Bhandara">
       {DAYPARTS.map((d, n) => (
@@ -934,10 +935,18 @@ export function DaypartSwitcher() {
           style={{ opacity: n === i ? 1 : 0, background: `radial-gradient(120% 90% at 50% 100%, ${d.sky[1]}, ${d.sky[0]} 70%)` }}
         />
       ))}
-      <div className="bh-day__orb" style={{ left: `${orbX}%`, top: `${orbY}%`, background: p.orb, boxShadow: `0 0 90px 30px ${p.orb}55` }} />
+      <div
+        className="bh-day__orb"
+        style={{
+          left: `${orbX}%`,
+          top: `${orbY}%`,
+          background: p.orb,
+          boxShadow: `0 0 100px 35px ${p.orb}88`,
+        }}
+      />
       <div className="bh-day__body">
         <div key={p.key} className="bh-day__copy">
-          <span className="bh-day__time">{p.time}</span>
+          <span className="bh-day__time">⏰ {p.time}</span>
           <h3>{p.title}</h3>
           <p lang="mr" className="bh-day__mr">{p.mr}</p>
           <p>{p.note}</p>

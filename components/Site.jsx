@@ -13,7 +13,8 @@ import OrderSection from "./OrderSection";
 import Footer from "./Footer";
 import MobileBar from "./MobileBar";
 import AiConcierge from "./AiConcierge";
-import { Preloader, MotionStyles, ThaliBuilder, DaypartSwitcher } from "./BhandaraLanding";
+import { Preloader, MotionStyles, ThaliBuilder } from "./BhandaraLanding";
+import SunDaypartScroll from "./SunDaypartScroll";
 
 function Chrome() {
   const { t } = useLang();
@@ -35,7 +36,7 @@ function Chrome() {
         <MenuSection />
         <section className="section" style={{ paddingBottom: 0 }}>
           <div className="shell">
-            <DaypartSwitcher />
+            <SunDaypartScroll />
           </div>
         </section>
         <Story />

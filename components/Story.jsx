@@ -21,7 +21,7 @@ export default function Story() {
         <Reveal className="story__visual">
           <div className="story__frame">
             <img
-              src={`/${visual.src}`}
+              src="/images/bhandara-storefront-hd.png"
               alt={visual.alt[lang]}
               width={visual.width}
               height={visual.height}
@@ -29,10 +29,7 @@ export default function Story() {
               decoding="async"
             />
           </div>
-          <div className="story__stamp">
-            <span className="story__stamp-label">{data.business.name}</span>
-            <span className="story__stamp-value">{t.story.stamp}</span>
-          </div>
+          
         </Reveal>
 
         <Reveal className="story__copy" delay={80}>

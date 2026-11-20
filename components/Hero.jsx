@@ -39,20 +39,6 @@ export default function Hero() {
                 height={68}
               />
             </div>
-            <div className="hero__crest-meta">
-              <div className="eyebrow" style={{ margin: 0 }}>
-                <span className="eyebrow__dot" aria-hidden="true" />
-                {t.hero.badge} · Hinjawadi Phase 1
-              </div>
-              <div className="hero__crest-sub">
-                <span className="veg-indicator-tiny" aria-hidden="true">
-                  <span className="veg-indicator-dot" />
-                </span>
-                <span>{lang === "mr" ? "प्युअर व्हेज रेस्टॉरंट" : "Pure Veg Restaurant"}</span>
-                <span className="hero__crest-bullet">✦</span>
-                <span className="hero__crest-rating">4.1 ★ Google (180+ Reviews)</span>
-              </div>
-            </div>
           </div>
 
           <h1 className="hero__title" id="hero-title">

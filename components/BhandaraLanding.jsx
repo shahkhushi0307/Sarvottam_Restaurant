@@ -1052,17 +1052,22 @@ export function ThaliBuilder() {
 
               return (
                 <g key={s.name} className="bh-build__dish" style={{ "--k": k }} filter="url(#katoriShadow)">
-                  {/* Brass Katori outer rim (or rice bed) */}
-                  {!isRice && (
+                  {isRice ? (
+                    <image
+                      href="/images/steamed-rice-bowl.png"
+                      x={-s.r - 8}
+                      y={-s.r - 8}
+                      width={(s.r + 8) * 2}
+                      height={(s.r + 8) * 2}
+                    />
+                  ) : (
                     <>
                       <circle cx={cx} cy={cy} r={s.r + 5} fill="url(#brassRim)" />
                       <circle cx={cx} cy={cy} r={s.r + 1} fill="#5c3a09" />
+                      <circle cx={cx} cy={cy} r={s.r} fill={s.color} />
+                      <circle cx={cx - s.r * 0.28} cy={cy - s.r * 0.32} r={s.r * 0.26} fill="#ffffff" opacity=".35" />
                     </>
                   )}
-                  {/* Dish food content */}
-                  <circle cx={cx} cy={cy} r={s.r} fill={s.color} />
-                  {/* Realistic food texture / specular shine */}
-                  <circle cx={cx - s.r * 0.28} cy={cy - s.r * 0.32} r={s.r * 0.26} fill="#ffffff" opacity=".35" />
                 </g>
               );
             })}

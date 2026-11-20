@@ -1053,6 +1053,7 @@ export function ThaliBuilder() {
               const isVaran = s.name === "Varan";
               const isBhaji = s.name === "Bhaji";
               const isAamti = s.name === "Aamti";
+              const isKoshimbir = s.name === "Koshimbir";
 
               return (
                 <g key={s.name} className="bh-build__dish" style={{ "--k": k }} filter="url(#katoriShadow)">
@@ -1083,6 +1084,14 @@ export function ThaliBuilder() {
                   ) : isAamti ? (
                     <image
                       href="/images/spicy-aamti-bowl.png"
+                      x={cx - s.r - 5}
+                      y={cy - s.r - 5}
+                      width={(s.r + 5) * 2}
+                      height={(s.r + 5) * 2}
+                    />
+                  ) : isKoshimbir ? (
+                    <image
+                      href="/images/fresh-koshimbir-bowl.png"
                       x={cx - s.r - 5}
                       y={cy - s.r - 5}
                       width={(s.r + 5) * 2}

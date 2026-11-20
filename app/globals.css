@@ -4791,3 +4791,24 @@ p, span, li {
 .gallery__item img[src*="gallery-authentic-thali"] {
   object-position: center 50%;
 }
+
+
+.hero__art::after,
+.hero__art::before,
+.thali-floor-shadow,
+.thali-glow-ambient {
+  display: none !important;
+  content: none !important;
+}
+
+.thali-interactive-stage {
+  background: transparent !important;
+}
+
+.thali-float-container {
+  background: transparent !important;
+}
+
+.thali-spin-wheel {
+  background: transparent !important;
+}

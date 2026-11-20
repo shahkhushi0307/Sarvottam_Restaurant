@@ -8,7 +8,7 @@ export default function InteractiveThali() {
     tiltX: 0,
     tiltY: 0,
     scrollY: 0,
-    mouseOffsetZ: 0,
+    lift: 0,
   });
 
   useEffect(() => {
@@ -48,7 +48,6 @@ export default function InteractiveThali() {
     // Scroll effect: move up and down based on page scroll
     const handleScroll = () => {
       const scrollPos = window.scrollY;
-      // Gently translate vertically with scroll parallax
       targetScrollY = scrollPos * 0.22;
     };
 
@@ -85,16 +84,6 @@ export default function InteractiveThali() {
 
   return (
     <div className="thali-interactive-stage" ref={containerRef}>
-      {/* Responsive Dynamic Floor Shadow */}
-      <div
-        className="thali-floor-shadow"
-        style={{
-          transform: `translateX(-50%) scale(${Math.max(0.65, 1 - totalY * 0.003)})`,
-          opacity: Math.max(0.2, 0.6 - totalY * 0.002),
-        }}
-        aria-hidden="true"
-      />
-
       {/* Interactive Floating & Parallax Tilting Container */}
       <div
         className="thali-float-container"
@@ -102,10 +91,7 @@ export default function InteractiveThali() {
           transform: `perspective(1000px) translateY(${totalY}px) rotateX(${transformState.tiltX}deg) rotateY(${transformState.tiltY}deg)`,
         }}
       >
-        {/* Soft Golden/Warm Ambient Glow behind the brass thali */}
-        <div className="thali-glow-ambient" aria-hidden="true" />
-
-        {/* Circular Spinning Plate with Uploaded Photo */}
+        {/* Clean Rotating Plate with Uploaded Photo - No background circles or shadows */}
         <div className="thali-spin-wheel">
           <img
             src="/images/thali-royal-gold.png"

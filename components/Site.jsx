@@ -41,11 +41,7 @@ function Chrome() {
         <Ticker />
         <ThaliBuilder />
         <MenuSection />
-        <section className="section" style={{ paddingBottom: 0 }}>
-          <div className="shell">
-            <SunDaypartScroll />
-          </div>
-        </section>
+        <SunDaypartScroll />
         <Story />
         <Reviews />
         <Gallery />

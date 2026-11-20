@@ -2036,6 +2036,34 @@ h2.title {
   border-color: var(--line-gold);
 }
 
+.order__brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.order__platform-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease;
+}
+
+.order__platform-logo {
+  height: 28px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.order__card:hover .order__platform-icon {
+  transform: scale(1.08);
+}
+
 .order__logo {
   display: grid;
   place-items: center;

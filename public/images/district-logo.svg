@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <rect width="120" height="40" rx="8" fill="#1C1C1E"/>
+  <text x="60" y="22" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-size="14" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">DISTRICT</text>
+  <text x="60" y="32" font-family="'Inter', Arial, sans-serif" font-weight="600" font-size="7" fill="#E23744" text-anchor="middle" letter-spacing="0.8">BY ZOMATO</text>
+</svg>

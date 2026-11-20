@@ -6,15 +6,13 @@ import * as THREE from "three";
 /**
  * ThreeParallaxBackground
  * Full-page 3D WebGL Parallax Scene using Three.js with Real High-Definition Spice & Herb Textures:
- * - Real 3D Green Herbal Leaves (Fresh curved texture)
- * - Real 3D Saffron & Golden Flower Petals (Marigold & Palash flower curve)
- * - Real 3D Star Anise (Chakra Phool with authentic 8-point wooden spice texture)
- * - Real 3D Green Cardamom Pods (Hari Elaichi authentic ribbed texture)
- * - Real 3D Whole Coriander & Mustard Seeds (Dhania & Rai)
+ * - Real 3D Green Herbal Leaves with Dew Drops
+ * - Real 3D Saffron / Palash Flower Petal
+ * - Real 3D Fresh Coriander Leaf (Kothimbir)
+ * - Real 3D Whole Star Anise (Chakra Phool)
+ * - Real 3D Green Cardamom Pod (Hari Elaichi)
+ * - Real 3D Whole Black Mustard / Pepper Seed (Rai / Miri)
  * - Floating golden spice aroma motes & stardust
- *
- * All elements react smoothly to scroll depth and mouse movement,
- * providing a rich culinary floating atmosphere across the site.
  */
 
 export default function ThreeParallaxBackground() {
@@ -47,7 +45,7 @@ export default function ThreeParallaxBackground() {
     canvas.style.height = "100vh";
     canvas.style.pointerEvents = "none";
     canvas.style.zIndex = "0";
-    canvas.style.opacity = "0.85";
+    canvas.style.opacity = "0.88";
 
     // 2. Scene & Camera
     const scene = new THREE.Scene();
@@ -57,14 +55,14 @@ export default function ThreeParallaxBackground() {
     camera.position.set(0, 0, 24);
 
     // 3. Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
     keyLight.position.set(12, 18, 15);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x4ade80, 1.2);
+    const fillLight = new THREE.DirectionalLight(0x4ade80, 1.4);
     fillLight.position.set(-10, -10, 10);
     scene.add(fillLight);
 
@@ -72,11 +70,12 @@ export default function ThreeParallaxBackground() {
     const loader = new THREE.TextureLoader();
     const texLeaf = loader.load("/images/spice-green-leaf.png");
     const texPetal = loader.load("/images/spice-orange-petal.png");
+    const texCorianderLeaf = loader.load("/images/spice-coriander-leaf.png");
     const texStar = loader.load("/images/spice-star-anise.png");
     const texCardamom = loader.load("/images/spice-cardamom.png");
-    const texSeed = loader.load("/images/spice-coriander-seed.png");
+    const texSeed = loader.load("/images/spice-mustard-seed.png");
 
-    [texLeaf, texPetal, texStar, texCardamom, texSeed].forEach((tex) => {
+    [texLeaf, texPetal, texCorianderLeaf, texStar, texCardamom, texSeed].forEach((tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.generateMipmaps = true;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -91,7 +90,7 @@ export default function ThreeParallaxBackground() {
       roughness: 0.35,
       metalness: 0.05,
       side: THREE.DoubleSide,
-      alphaTest: 0.05,
+      alphaTest: 0.02,
     });
 
     const matPetal = new THREE.MeshStandardMaterial({
@@ -100,7 +99,16 @@ export default function ThreeParallaxBackground() {
       roughness: 0.3,
       metalness: 0.05,
       side: THREE.DoubleSide,
-      alphaTest: 0.05,
+      alphaTest: 0.02,
+    });
+
+    const matCorianderLeaf = new THREE.MeshStandardMaterial({
+      map: texCorianderLeaf,
+      transparent: true,
+      roughness: 0.35,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+      alphaTest: 0.02,
     });
 
     const matStar = new THREE.MeshStandardMaterial({
@@ -109,7 +117,7 @@ export default function ThreeParallaxBackground() {
       roughness: 0.5,
       metalness: 0.08,
       side: THREE.DoubleSide,
-      alphaTest: 0.05,
+      alphaTest: 0.02,
     });
 
     const matCardamom = new THREE.MeshStandardMaterial({
@@ -118,7 +126,7 @@ export default function ThreeParallaxBackground() {
       roughness: 0.45,
       metalness: 0.05,
       side: THREE.DoubleSide,
-      alphaTest: 0.05,
+      alphaTest: 0.02,
     });
 
     const matSeed = new THREE.MeshStandardMaterial({
@@ -127,7 +135,7 @@ export default function ThreeParallaxBackground() {
       roughness: 0.4,
       metalness: 0.1,
       side: THREE.DoubleSide,
-      alphaTest: 0.05,
+      alphaTest: 0.02,
     });
 
     // 6. Build Spatially Distributed Items collection for 3D parallax depth
@@ -166,22 +174,25 @@ export default function ThreeParallaxBackground() {
       }
     };
 
-    // A. Real Green Leaves (16 items)
-    spawnItems(matLeaf, 16, [1.8, 3.2], 400 / 300, 1.0);
+    // A. Real Green Leaves with Dew Drops (14 items)
+    spawnItems(matLeaf, 14, [2.0, 3.4], 1003 / 653, 1.0);
 
-    // B. Real Orange / Palash Petals (18 items)
-    spawnItems(matPetal, 18, [1.6, 2.8], 380 / 320, 1.1);
+    // B. Real Orange / Palash Petals (16 items)
+    spawnItems(matPetal, 16, [1.8, 3.0], 1006 / 655, 1.1);
 
-    // C. Real Star Anise (10 items)
-    spawnItems(matStar, 10, [2.2, 3.4], 1.0, 0.7);
+    // C. Real Fresh Coriander Leaves (14 items)
+    spawnItems(matCorianderLeaf, 14, [1.8, 2.8], 665 / 662, 1.2);
 
-    // D. Real Cardamom Pods (14 items)
-    spawnItems(matCardamom, 14, [1.4, 2.4], 400 / 240, 0.9);
+    // D. Real Star Anise (10 items)
+    spawnItems(matStar, 10, [2.4, 3.6], 949 / 667, 0.7);
 
-    // E. Real Coriander Seeds (28 items)
-    spawnItems(matSeed, 28, [0.7, 1.3], 1.0, 1.4);
+    // E. Real Green Cardamom Pods (14 items)
+    spawnItems(matCardamom, 14, [1.6, 2.6], 996 / 665, 0.9);
 
-    // F. Golden Aroma & Stardust Motes (Particle Cloud)
+    // F. Real Mustard / Pepper Seeds (24 items)
+    spawnItems(matSeed, 24, [0.8, 1.4], 335 / 622, 1.4);
+
+    // G. Golden Aroma & Stardust Motes (Particle Cloud)
     const particleCount = 180;
     const particleGeom = new THREE.BufferGeometry();
     const particlePositions = new Float32Array(particleCount * 3);
@@ -319,11 +330,12 @@ export default function ThreeParallaxBackground() {
       particleGeom.dispose();
       matLeaf.dispose();
       matPetal.dispose();
+      matCorianderLeaf.dispose();
       matStar.dispose();
       matCardamom.dispose();
       matSeed.dispose();
       particleMat.dispose();
-      [texLeaf, texPetal, texStar, texCardamom, texSeed].forEach((t) => t.dispose());
+      [texLeaf, texPetal, texCorianderLeaf, texStar, texCardamom, texSeed].forEach((t) => t.dispose());
       renderer.dispose();
 
       if (container && canvas && container.contains(canvas)) {

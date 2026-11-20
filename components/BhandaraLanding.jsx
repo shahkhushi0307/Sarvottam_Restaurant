@@ -805,77 +805,10 @@ export function VelocityMarquee({ items, base = 36, separator = "✦" }) {
 }
 
 /* =========================================================
-   6. MarigoldPetals
+   6. MarigoldPetals (Removed old AI generated canvas petals in favor of real 3D HD spice & leaf textures)
    ========================================================= */
-export function MarigoldPetals({ count = 26 }) {
-  const cv = useRef(null);
-  useEffect(() => {
-    const canvas = cv.current;
-    if (!canvas || prefersReduced()) return;
-    const ctx = canvas.getContext("2d");
-    const palette = ["#22c55e", "#16a34a", "#4ade80", "#86efac"];
-    let w = 0, h = 0, raf, visible = true;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const resize = () => {
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-    const mk = (fresh) => ({
-      x: Math.random() * w,
-      y: fresh ? Math.random() * h : -20,
-      s: 5 + Math.random() * 9,
-      vy: 14 + Math.random() * 22,
-      sway: 14 + Math.random() * 30,
-      ph: Math.random() * 6.28,
-      rot: Math.random() * 6.28,
-      vr: (Math.random() - 0.5) * 1.4,
-      c: palette[(Math.random() * palette.length) | 0],
-      a: 0.25 + Math.random() * 0.4,
-    });
-    const petals = Array.from({ length: count }, () => mk(true));
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    io.observe(canvas);
-    let last = performance.now(), fade = 0;
-    const loop = (now) => {
-      raf = requestAnimationFrame(loop);
-      if (!visible || (typeof document !== "undefined" && document.documentElement.dataset.preloading === "1")) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      fade = Math.min(1, fade + dt * 0.5);
-      ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < petals.length; i++) {
-        const p = petals[i];
-        p.y += p.vy * dt;
-        p.ph += dt;
-        p.rot += p.vr * dt;
-        const x = p.x + Math.sin(p.ph) * p.sway;
-        if (p.y > h + 20) petals[i] = mk(false);
-        ctx.save();
-        ctx.translate(x, p.y);
-        ctx.rotate(p.rot);
-        ctx.scale(1, 0.55 + 0.45 * Math.abs(Math.sin(p.ph * 1.3)));
-        ctx.globalAlpha = p.a * fade;
-        ctx.fillStyle = p.c;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.s, p.s * 0.45, 0, 0, 6.283);
-        ctx.fill();
-        ctx.restore();
-      }
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-    };
-  }, [count]);
-  return <canvas ref={cv} className="bh-petals" aria-hidden="true" />;
+export function MarigoldPetals() {
+  return null;
 }
 
 /* =========================================================

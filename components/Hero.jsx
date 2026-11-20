@@ -23,7 +23,6 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <MarigoldPetals />
       <div className="hero__glow hero__glow--one" aria-hidden="true" />
       <div className="hero__glow hero__glow--two" aria-hidden="true" />
 

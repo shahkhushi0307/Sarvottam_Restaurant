@@ -4812,3 +4812,60 @@ p, span, li {
 .thali-spin-wheel {
   background: transparent !important;
 }
+
+
+/* ---------- ThaliBuilder: Real Brass Thali & Bowl Drops ---------- */
+.bh-build__stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  filter: drop-shadow(0 25px 45px rgba(20, 66, 21, 0.22));
+}
+
+.bh-build__base-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bh-build__plate {
+  position: relative;
+  width: 86%;
+  height: 86%;
+  z-index: 2;
+  overflow: visible;
+}
+
+.bh-build__dish {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: var(--k);
+  transform: translateY(calc((1 - var(--k)) * -110px)) scale(calc(0.4 + 0.6 * var(--k)));
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bh-build__list {
+  text-align: left;
+}
+
+.bh-build__list h3 {
+  color: var(--cream);
+  font-family: var(--font-display);
+}
+
+.bh-build__list li.is-active {
+  color: var(--brand-green);
+  font-weight: 700;
+}
+
+.bh-build__list li.is-active p {
+  color: var(--cream-dim);
+}

@@ -1020,29 +1020,54 @@ export function ThaliBuilder() {
           </ol>
           <div className="bh-build__bar"><i style={{ transform: `scaleX(${p})` }} /></div>
         </div>
-        <svg className="bh-build__plate" viewBox="-130 -130 260 260" role="img" aria-label="A thali filling up with dishes">
-          <defs>
-            <radialGradient id="bhSteel" cx="40%" cy="35%">
-              <stop offset="0" stopColor="#f2f4f5" />
-              <stop offset="1" stopColor="#8f989d" />
-            </radialGradient>
-          </defs>
-          <circle r="124" fill="url(#bhSteel)" />
-          <circle r="104" fill="none" stroke="#ffffff55" strokeWidth="2" />
-          {STEPS.map((s, n) => {
-            const k = clamp01(p * N - n);
-            const rad = ((s.ang ?? 0) * Math.PI) / 180;
-            const cx = s.x ?? Math.cos(rad) * 70;
-            const cy = s.y ?? Math.sin(rad) * 70;
-            return (
-              <g key={s.name} className="bh-build__dish" style={{ "--k": k }}>
-                <circle cx={cx} cy={cy} r={s.r + 6} fill="#b9c0c4" />
-                <circle cx={cx} cy={cy} r={s.r} fill={s.color} />
-                <circle cx={cx - s.r * 0.3} cy={cy - s.r * 0.35} r={s.r * 0.25} fill="#ffffff" opacity=".28" />
-              </g>
-            );
-          })}
-        </svg>
+        <div className="bh-build__stage">
+          {/* Real Uploaded Empty Brass Plate */}
+          <img
+            src="/images/empty-brass-thali.png"
+            alt="Real Golden Brass Thali Base"
+            className="bh-build__base-plate"
+            draggable="false"
+          />
+
+          {/* SVG Overlay for realistic katoris and food bowl drop animations */}
+          <svg className="bh-build__plate" viewBox="-130 -130 260 260" role="img" aria-label="A brass thali filling up with fresh dishes">
+            <defs>
+              <filter id="katoriShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="4" stdDeviation="3" floodColor="#3d2806" floodOpacity="0.45" />
+              </filter>
+              <linearGradient id="brassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#fff1a8" />
+                <stop offset="40%" stopColor="#d4af37" />
+                <stop offset="70%" stopColor="#996515" />
+                <stop offset="100%" stopColor="#e5c158" />
+              </linearGradient>
+            </defs>
+
+            {STEPS.map((s, n) => {
+              const k = clamp01(p * N - n);
+              const rad = ((s.ang ?? 0) * Math.PI) / 180;
+              const cx = s.x ?? Math.cos(rad) * 74;
+              const cy = s.y ?? Math.sin(rad) * 74;
+              const isRice = s.x === 0 && s.y === 0;
+
+              return (
+                <g key={s.name} className="bh-build__dish" style={{ "--k": k }} filter="url(#katoriShadow)">
+                  {/* Brass Katori outer rim (or rice bed) */}
+                  {!isRice && (
+                    <>
+                      <circle cx={cx} cy={cy} r={s.r + 5} fill="url(#brassRim)" />
+                      <circle cx={cx} cy={cy} r={s.r + 1} fill="#5c3a09" />
+                    </>
+                  )}
+                  {/* Dish food content */}
+                  <circle cx={cx} cy={cy} r={s.r} fill={s.color} />
+                  {/* Realistic food texture / specular shine */}
+                  <circle cx={cx - s.r * 0.28} cy={cy - s.r * 0.32} r={s.r * 0.26} fill="#ffffff" opacity=".35" />
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
     </section>
   );

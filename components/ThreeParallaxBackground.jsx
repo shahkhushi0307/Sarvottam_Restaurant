@@ -5,100 +5,17 @@ import * as THREE from "three";
 
 /**
  * ThreeParallaxBackground
- * Full-page 3D WebGL Parallax Scene using Three.js
+ * Full-page 3D WebGL Parallax Scene using Three.js with Real High-Definition Spice & Herb Textures:
+ * - Real 3D Green Herbal Leaves (Fresh curved texture)
+ * - Real 3D Saffron & Golden Flower Petals (Marigold & Palash flower curve)
+ * - Real 3D Star Anise (Chakra Phool with authentic 8-point wooden spice texture)
+ * - Real 3D Green Cardamom Pods (Hari Elaichi authentic ribbed texture)
+ * - Real 3D Whole Coriander & Mustard Seeds (Dhania & Rai)
+ * - Floating golden spice aroma motes & stardust
  *
- * Renders floating 3D authentic culinary elements:
- * - 3D Marigold petals (saffron & gold)
- * - 3D Star Anise (carved 8-point wooden spice)
- * - 3D Green Cardamom pods (ribbed herbal green)
- * - 3D Coriander & mustard seeds
- * - Floating golden aroma & spice dust
- *
- * All objects and the camera react dynamically to scroll depth and mouse movement,
- * creating a multi-layered cinematic 3D parallax scroll throughout the entire site.
+ * All elements react smoothly to scroll depth and mouse movement,
+ * providing a rich culinary floating atmosphere across the site.
  */
-
-// Helper to create a realistic curved 3D petal geometry
-function createPetalGeometry() {
-  const geom = new THREE.BufferGeometry();
-  const segments = 12;
-  const vertices = [];
-  const normals = [];
-  const uvs = [];
-  const indices = [];
-
-  for (let i = 0; i <= segments; i++) {
-    const v = i / segments;
-    const y = (v - 0.5) * 1.6;
-    // Tear-drop width profile
-    const width = Math.sin(v * Math.PI) * 0.55;
-    // Organic curl along length and width
-    const curlZ = Math.sin(v * Math.PI * 0.9) * 0.22;
-
-    // Left vertex
-    vertices.push(-width, y, curlZ);
-    normals.push(0, 0, 1);
-    uvs.push(0, v);
-
-    // Right vertex
-    vertices.push(width, y, curlZ);
-    normals.push(0, 0, 1);
-    uvs.push(1, v);
-  }
-
-  for (let i = 0; i < segments; i++) {
-    const a = i * 2;
-    const b = i * 2 + 1;
-    const c = (i + 1) * 2;
-    const d = (i + 1) * 2 + 1;
-    indices.push(a, b, c);
-    indices.push(b, d, c);
-  }
-
-  geom.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
-  geom.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-  geom.setIndex(indices);
-  geom.computeVertexNormals();
-  return geom;
-}
-
-// Helper to create a 3D Cardamom pod (ribbed spindle)
-function createCardamomGeometry() {
-  const curve = new THREE.SplineCurve([
-    new THREE.Vector2(0, -0.6),
-    new THREE.Vector2(0.24, -0.2),
-    new THREE.Vector2(0.28, 0.1),
-    new THREE.Vector2(0.18, 0.45),
-    new THREE.Vector2(0.04, 0.65),
-    new THREE.Vector2(0, 0.7),
-  ]);
-  const points = curve.getPoints(24);
-  return new THREE.LatheGeometry(points, 16);
-}
-
-// Helper to create a 3D Star Anise mesh group
-function createStarAniseGroup(material) {
-  const group = new THREE.Group();
-  const armGeom = new THREE.ConeGeometry(0.2, 0.75, 5);
-  armGeom.rotateX(Math.PI / 2);
-  armGeom.translate(0, 0, 0.35);
-
-  const centreGeom = new THREE.SphereGeometry(0.25, 8, 8);
-  const centre = new THREE.Mesh(centreGeom, material);
-  group.add(centre);
-
-  const count = 7;
-  for (let i = 0; i < count; i++) {
-    const angle = (i / count) * Math.PI * 2;
-    const arm = new THREE.Mesh(armGeom, material);
-    arm.rotation.z = angle + (Math.random() - 0.5) * 0.15;
-    arm.rotation.x = (Math.random() - 0.5) * 0.2;
-    arm.scale.set(0.9 + Math.random() * 0.2, 0.9 + Math.random() * 0.2, 0.9 + Math.random() * 0.2);
-    group.add(arm);
-  }
-  return group;
-}
 
 export default function ThreeParallaxBackground() {
   const containerRef = useRef(null);
@@ -130,7 +47,7 @@ export default function ThreeParallaxBackground() {
     canvas.style.height = "100vh";
     canvas.style.pointerEvents = "none";
     canvas.style.zIndex = "0";
-    canvas.style.opacity = "0.75";
+    canvas.style.opacity = "0.85";
 
     // 2. Scene & Camera
     const scene = new THREE.Scene();
@@ -139,173 +56,132 @@ export default function ThreeParallaxBackground() {
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 120);
     camera.position.set(0, 0, 24);
 
-    // 3. Lighting (Green & Crisp White palette)
-    const ambientLight = new THREE.AmbientLight(0x1e5f1f, 1.6);
+    // 3. Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 2.0);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(12, 18, 15);
     scene.add(keyLight);
 
-    const whiteLight = new THREE.PointLight(0xffffff, 45, 55, 1.8);
-    whiteLight.position.set(-10, 5, 8);
-    scene.add(whiteLight);
+    const fillLight = new THREE.DirectionalLight(0x4ade80, 1.2);
+    fillLight.position.set(-10, -10, 10);
+    scene.add(fillLight);
 
-    const emeraldLight = new THREE.PointLight(0x22c55e, 40, 50, 1.6);
-    emeraldLight.position.set(10, -8, 6);
-    scene.add(emeraldLight);
+    // 4. Texture Loader for Real Uploaded Spices & Leaves
+    const loader = new THREE.TextureLoader();
+    const texLeaf = loader.load("/images/spice-green-leaf.png");
+    const texPetal = loader.load("/images/spice-orange-petal.png");
+    const texStar = loader.load("/images/spice-star-anise.png");
+    const texCardamom = loader.load("/images/spice-cardamom.png");
+    const texSeed = loader.load("/images/spice-coriander-seed.png");
 
-    // 4. Materials (Crisp White & Emerald Green)
-    const petalMaterialWhite = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      roughness: 0.25,
-      metalness: 0.05,
-      side: THREE.DoubleSide,
+    [texLeaf, texPetal, texStar, texCardamom, texSeed].forEach((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = true;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
     });
 
-    const petalMaterialEmerald = new THREE.MeshStandardMaterial({
-      color: 0x22c55e,
+    // 5. Plane Geometries with subtle organic double-sided materials
+    const geomPlane = new THREE.PlaneGeometry(1, 1, 1, 1);
+
+    const matLeaf = new THREE.MeshStandardMaterial({
+      map: texLeaf,
+      transparent: true,
       roughness: 0.35,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+      alphaTest: 0.05,
+    });
+
+    const matPetal = new THREE.MeshStandardMaterial({
+      map: texPetal,
+      transparent: true,
+      roughness: 0.3,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+      alphaTest: 0.05,
+    });
+
+    const matStar = new THREE.MeshStandardMaterial({
+      map: texStar,
+      transparent: true,
+      roughness: 0.5,
       metalness: 0.08,
       side: THREE.DoubleSide,
+      alphaTest: 0.05,
     });
 
-    const cardamomMaterial = new THREE.MeshStandardMaterial({
-      color: 0x4e8538,
-      roughness: 0.55,
+    const matCardamom = new THREE.MeshStandardMaterial({
+      map: texCardamom,
+      transparent: true,
+      roughness: 0.45,
       metalness: 0.05,
+      side: THREE.DoubleSide,
+      alphaTest: 0.05,
     });
 
-    const starAniseMaterial = new THREE.MeshStandardMaterial({
-      color: 0x6e3c1b,
-      roughness: 0.65,
-      metalness: 0.05,
+    const matSeed = new THREE.MeshStandardMaterial({
+      map: texSeed,
+      transparent: true,
+      roughness: 0.4,
+      metalness: 0.1,
+      side: THREE.DoubleSide,
+      alphaTest: 0.05,
     });
 
-    const seedMaterial = new THREE.MeshStandardMaterial({
-      color: 0xd4ac0d,
-      roughness: 0.3,
-      metalness: 0.15,
-    });
-
-    // 5. Build 3D Items collection for parallax depth
+    // 6. Build Spatially Distributed Items collection for 3D parallax depth
     const items = [];
-    const petalGeom = createPetalGeometry();
-    const cardamomGeom = createCardamomGeometry();
-    const seedGeom = new THREE.SphereGeometry(0.12, 8, 8);
 
-    // A. Floating Pure Veg Petals (28 items spread across the entire height of page)
-    for (let i = 0; i < 28; i++) {
-      const mat = i % 2 === 0 ? petalMaterialWhite : petalMaterialEmerald;
-      const mesh = new THREE.Mesh(petalGeom, mat);
+    // Helper to spawn 3D floating spice/leaf objects
+    const spawnItems = (mat, count, scaleRange, aspect, speedMult = 1) => {
+      for (let i = 0; i < count; i++) {
+        const mesh = new THREE.Mesh(geomPlane, mat);
+        const x = (Math.random() - 0.5) * 36;
+        const y = (Math.random() - 0.5) * 85;
+        const z = (Math.random() - 0.5) * 22;
 
-      // Position in 3D column
-      const x = (Math.random() - 0.5) * 36;
-      const y = (Math.random() - 0.5) * 80;
-      const z = (Math.random() - 0.5) * 22;
+        const baseScale = scaleRange[0] + Math.random() * (scaleRange[1] - scaleRange[0]);
+        mesh.scale.set(baseScale * aspect, baseScale, 1);
+        mesh.position.set(x, y, z);
+        mesh.rotation.set(
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2
+        );
 
-      mesh.position.set(x, y, z);
-      const scale = 0.55 + Math.random() * 0.65;
-      mesh.scale.set(scale, scale, scale);
+        scene.add(mesh);
+        items.push({
+          mesh,
+          baseX: x,
+          baseY: y,
+          baseZ: z,
+          rotSpeedX: (Math.random() - 0.5) * 0.012 * speedMult,
+          rotSpeedY: (Math.random() - 0.5) * 0.015 * speedMult,
+          rotSpeedZ: (Math.random() - 0.5) * 0.01 * speedMult,
+          swaySpeed: 0.5 + Math.random() * 0.8,
+          swayAmp: 0.35 + Math.random() * 0.4,
+          parallaxFactor: 0.6 + ((z + 11) / 22) * 1.4,
+        });
+      }
+    };
 
-      mesh.rotation.set(Math.random() * Math.PI * 2, Math.random() * Math.PI * 2, Math.random() * Math.PI * 2);
+    // A. Real Green Leaves (16 items)
+    spawnItems(matLeaf, 16, [1.8, 3.2], 400 / 300, 1.0);
 
-      scene.add(mesh);
-      items.push({
-        mesh,
-        baseX: x,
-        baseY: y,
-        baseZ: z,
-        rotSpeedX: (Math.random() - 0.5) * 0.015,
-        rotSpeedY: (Math.random() - 0.5) * 0.018,
-        rotSpeedZ: (Math.random() - 0.5) * 0.012,
-        swaySpeed: 0.6 + Math.random() * 0.8,
-        swayAmp: 0.3 + Math.random() * 0.5,
-        parallaxFactor: 0.6 + ((z + 11) / 22) * 1.4, // closer items move faster
-      });
-    }
+    // B. Real Orange / Palash Petals (18 items)
+    spawnItems(matPetal, 18, [1.6, 2.8], 380 / 320, 1.1);
 
-    // B. Floating Cardamom Pods (12 items)
-    for (let i = 0; i < 12; i++) {
-      const mesh = new THREE.Mesh(cardamomGeom, cardamomMaterial);
-      const x = (Math.random() - 0.5) * 32;
-      const y = (Math.random() - 0.5) * 75;
-      const z = (Math.random() - 0.5) * 18;
+    // C. Real Star Anise (10 items)
+    spawnItems(matStar, 10, [2.2, 3.4], 1.0, 0.7);
 
-      mesh.position.set(x, y, z);
-      const scale = 0.85 + Math.random() * 0.6;
-      mesh.scale.set(scale, scale, scale);
-      mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+    // D. Real Cardamom Pods (14 items)
+    spawnItems(matCardamom, 14, [1.4, 2.4], 400 / 240, 0.9);
 
-      scene.add(mesh);
-      items.push({
-        mesh,
-        baseX: x,
-        baseY: y,
-        baseZ: z,
-        rotSpeedX: (Math.random() - 0.5) * 0.009,
-        rotSpeedY: (Math.random() - 0.5) * 0.012,
-        rotSpeedZ: (Math.random() - 0.5) * 0.008,
-        swaySpeed: 0.4 + Math.random() * 0.6,
-        swayAmp: 0.25,
-        parallaxFactor: 0.7 + ((z + 9) / 18) * 1.2,
-      });
-    }
+    // E. Real Coriander Seeds (28 items)
+    spawnItems(matSeed, 28, [0.7, 1.3], 1.0, 1.4);
 
-    // C. Floating Star Anise Spices (7 items)
-    for (let i = 0; i < 7; i++) {
-      const group = createStarAniseGroup(starAniseMaterial);
-      const x = (Math.random() - 0.5) * 30;
-      const y = (Math.random() - 0.5) * 70;
-      const z = (Math.random() - 0.5) * 16 - 2;
-
-      group.position.set(x, y, z);
-      const scale = 0.9 + Math.random() * 0.5;
-      group.scale.set(scale, scale, scale);
-      group.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-
-      scene.add(group);
-      items.push({
-        mesh: group,
-        baseX: x,
-        baseY: y,
-        baseZ: z,
-        rotSpeedX: (Math.random() - 0.5) * 0.007,
-        rotSpeedY: (Math.random() - 0.5) * 0.008,
-        rotSpeedZ: (Math.random() - 0.5) * 0.006,
-        swaySpeed: 0.35 + Math.random() * 0.4,
-        swayAmp: 0.2,
-        parallaxFactor: 0.8 + ((z + 8) / 16) * 1.1,
-      });
-    }
-
-    // D. Golden Coriander & Mustard Seeds (40 items)
-    for (let i = 0; i < 40; i++) {
-      const mesh = new THREE.Mesh(seedGeom, seedMaterial);
-      const x = (Math.random() - 0.5) * 36;
-      const y = (Math.random() - 0.5) * 85;
-      const z = (Math.random() - 0.5) * 24;
-
-      mesh.position.set(x, y, z);
-      const scale = 0.5 + Math.random() * 0.9;
-      mesh.scale.set(scale, scale * (0.8 + Math.random() * 0.4), scale);
-
-      scene.add(mesh);
-      items.push({
-        mesh,
-        baseX: x,
-        baseY: y,
-        baseZ: z,
-        rotSpeedX: (Math.random() - 0.5) * 0.02,
-        rotSpeedY: (Math.random() - 0.5) * 0.02,
-        rotSpeedZ: (Math.random() - 0.5) * 0.02,
-        swaySpeed: 0.8 + Math.random() * 1.2,
-        swayAmp: 0.15,
-        parallaxFactor: 0.5 + ((z + 12) / 24) * 1.5,
-      });
-    }
-
-    // E. Golden Stardust / Aroma Motes (Particle Cloud)
+    // F. Golden Aroma & Stardust Motes (Particle Cloud)
     const particleCount = 180;
     const particleGeom = new THREE.BufferGeometry();
     const particlePositions = new Float32Array(particleCount * 3);
@@ -317,16 +193,16 @@ export default function ThreeParallaxBackground() {
     particleGeom.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
 
     const particleMat = new THREE.PointsMaterial({
-      color: 0xffffff,
+      color: 0x4ade80,
       size: 0.22,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.5,
       blending: THREE.AdditiveBlending,
     });
     const particleSystem = new THREE.Points(particleGeom, particleMat);
     scene.add(particleSystem);
 
-    // 6. Scroll & Mouse tracking state
+    // 7. Scroll & Mouse tracking state
     const state = {
       scrollTarget: 0,
       scrollCurrent: 0,
@@ -338,12 +214,9 @@ export default function ThreeParallaxBackground() {
     };
 
     const updateMaxScroll = () => {
-      const docH = Math.max(
-        document.body.scrollHeight,
-        document.documentElement.scrollHeight,
-        window.innerHeight * 2
-      );
-      state.maxScroll = Math.max(1, docH - window.innerHeight);
+      if (typeof document !== "undefined") {
+        state.maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
     };
     updateMaxScroll();
 
@@ -352,28 +225,27 @@ export default function ThreeParallaxBackground() {
     };
 
     const onMouseMove = (e) => {
-      state.targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-      state.targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      const halfW = window.innerWidth / 2;
+      const halfH = window.innerHeight / 2;
+      state.targetMouseX = (e.clientX - halfW) / halfW;
+      state.targetMouseY = (e.clientY - halfH) / halfH;
     };
 
     const onResize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.fov = w < 768 ? 55 : 45;
-      camera.updateProjectionMatrix();
       updateMaxScroll();
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("mousemove", onMouseMove, { passive: true });
-    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("resize", onResize);
 
-    // 7. Animation Loop with Parallax Physics
-    let animId = 0;
+    // 8. Animation Loop
+    let animId = null;
+    let lastTime = performance.now();
     const startTime = performance.now();
-    let lastTime = startTime;
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
@@ -391,7 +263,6 @@ export default function ThreeParallaxBackground() {
       const progress = Math.min(1, Math.max(0, state.scrollCurrent / state.maxScroll));
 
       // Camera parallax navigation through 3D space:
-      // Glides downward and subtly sways with scroll
       if (!reduceMotion) {
         camera.position.y = -progress * 50;
         camera.position.x = Math.sin(progress * Math.PI * 1.5) * 3 + state.mouseX * 1.2;
@@ -413,9 +284,8 @@ export default function ThreeParallaxBackground() {
         const sway = Math.sin(time * item.swaySpeed) * item.swayAmp;
         const drift = Math.cos(time * item.swaySpeed * 0.7) * (item.swayAmp * 0.5);
 
-        // Scroll parallax displacement:
-        // Objects at different depth move at different speeds, creating true 3D parallax!
-        const scrollOffset = (state.scrollCurrent * 0.018) * item.parallaxFactor;
+        // Scroll parallax displacement
+        const scrollOffset = state.scrollCurrent * 0.018 * item.parallaxFactor;
 
         mesh.position.y = item.baseY + scrollOffset + sway;
         mesh.position.x = item.baseX + drift + state.mouseX * (item.parallaxFactor * 0.6);
@@ -438,24 +308,22 @@ export default function ThreeParallaxBackground() {
 
     animate();
 
-    // 8. Cleanup
+    // 9. Cleanup
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", onResize);
 
-      // Clean up geometries and materials
-      petalGeom.dispose();
-      cardamomGeom.dispose();
-      seedGeom.dispose();
+      geomPlane.dispose();
       particleGeom.dispose();
-      petalMaterialWhite.dispose();
-      petalMaterialEmerald.dispose();
-      cardamomMaterial.dispose();
-      starAniseMaterial.dispose();
-      seedMaterial.dispose();
+      matLeaf.dispose();
+      matPetal.dispose();
+      matStar.dispose();
+      matCardamom.dispose();
+      matSeed.dispose();
       particleMat.dispose();
+      [texLeaf, texPetal, texStar, texCardamom, texSeed].forEach((t) => t.dispose());
       renderer.dispose();
 
       if (container && canvas && container.contains(canvas)) {

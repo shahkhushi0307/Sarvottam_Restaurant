@@ -95,7 +95,7 @@ export default function InteractiveThali() {
         {/* Clean Rotating Plate with Uploaded Photo - No background circles or shadows */}
         <div className="thali-spin-wheel">
           <img
-            src="/images/thali-royal-gold.png"
+            src="/images/thali-royal-gold.png?v=2"
             alt="Authentic Maharashtrian Pure Veg Thali"
             className="thali-brass-img"
             draggable="false"

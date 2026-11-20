@@ -7,6 +7,7 @@ import { useLang } from "./LanguageProvider";
 import Reveal from "./Reveal";
 import { ArrowRight, Check, Sparkle, Star } from "./Icons";
 import { usePublicMenu, pricing, OfferBanner } from "./BhandaraAdmin";
+import BhandaraExpress from "./BhandaraExpress";
 
 function filterItems(categories, query, lang, offer) {
   const term = String(query ?? "").trim().toLowerCase();
@@ -41,6 +42,7 @@ export default function MenuSection() {
   }, [liveCategories]);
 
   const [active, setActive] = useState(categories[0]?.id || "thali-limited");
+  const [viewMode, setViewMode] = useState("express"); // "express" | "grid"
   const [query, setQuery] = useState("");
   const [results, setResults] = useState(null);
   const [searchStatus, setSearchStatus] = useState("idle");
@@ -83,6 +85,7 @@ export default function MenuSection() {
       setSearchStatus("idle");
       return;
     }
+    setViewMode("grid");
     setQuery(value);
     setSearchStatus("searching");
     const matched = filterItems(categories, value, lang, offer);
@@ -128,7 +131,41 @@ export default function MenuSection() {
         {/* Site-wide promotion banner */}
         <OfferBanner offer={offer} lang={lang} />
 
-        <Reveal variant="fade-up" delay={150} className="ask" as="div" style={{ marginTop: "1.25rem" }}>
+        {/* View Switcher: Bhandara Express Train vs Classic Photo Grid */}
+        <div className="menu__view-switch" role="tablist" aria-label="Menu presentation style">
+          <button
+            type="button"
+            className={`menu__view-btn ${viewMode === "express" ? "is-active" : ""}`}
+            onClick={() => setViewMode("express")}
+            role="tab"
+            aria-selected={viewMode === "express"}
+          >
+            🚂 {lang === "mr" ? "भंडारा एक्सप्रेस" : "Bhandara Express"}
+          </button>
+          <button
+            type="button"
+            className={`menu__view-btn ${viewMode === "grid" ? "is-active" : ""}`}
+            onClick={() => setViewMode("grid")}
+            role="tab"
+            aria-selected={viewMode === "grid"}
+          >
+            🍱 {lang === "mr" ? "फोटो मेनू आणि शोध" : "Photo Grid & Search"}
+          </button>
+        </div>
+
+        {viewMode === "express" ? (
+          <BhandaraExpress
+            categories={categories}
+            offer={offer}
+            lang={lang}
+            onSwitchToGrid={(cat) => {
+              setActive(cat.id);
+              setViewMode("grid");
+            }}
+          />
+        ) : (
+          <>
+            <Reveal variant="fade-up" delay={150} className="ask" as="div" style={{ marginTop: "1.25rem" }}>
           <form className="ask__form" onSubmit={(e) => { e.preventDefault(); handleSearch(query); }} role="search">
             <Sparkle className="ask__icon" size={19} />
             <label className="sr-only" htmlFor="menu-search">
@@ -460,6 +497,8 @@ export default function MenuSection() {
           <p className="menu__count">{dishCount(category.items.length)}</p>
           <p className="menu__count">{t.menu.fullMenu}</p>
         </div>
+      </>
+    )}
       </div>
     </section>
   );

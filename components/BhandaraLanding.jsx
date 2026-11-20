@@ -1054,6 +1054,7 @@ export function ThaliBuilder() {
               const isBhaji = s.name === "Bhaji";
               const isAamti = s.name === "Aamti";
               const isKoshimbir = s.name === "Koshimbir";
+              const isGod = s.name === "God";
 
               return (
                 <g key={s.name} className="bh-build__dish" style={{ "--k": k }} filter="url(#katoriShadow)">
@@ -1092,6 +1093,14 @@ export function ThaliBuilder() {
                   ) : isKoshimbir ? (
                     <image
                       href="/images/fresh-koshimbir-bowl.png"
+                      x={cx - s.r - 5}
+                      y={cy - s.r - 5}
+                      width={(s.r + 5) * 2}
+                      height={(s.r + 5) * 2}
+                    />
+                  ) : isGod ? (
+                    <image
+                      href="/images/gulab-jamun-god-bowl.png"
                       x={cx - s.r - 5}
                       y={cy - s.r - 5}
                       width={(s.r + 5) * 2}

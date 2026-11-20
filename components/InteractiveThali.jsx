@@ -108,7 +108,7 @@ export default function InteractiveThali() {
         {/* Circular Spinning Plate with Uploaded Photo */}
         <div className="thali-spin-wheel">
           <img
-            src="/images/thali-brass-plate.png"
+            src="/images/thali-royal-gold.png"
             alt="Authentic Maharashtrian Pure Veg Thali"
             className="thali-brass-img"
             draggable="false"

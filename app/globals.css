@@ -4170,7 +4170,6 @@ p, span, li {
   height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 50%;
   filter: drop-shadow(0 25px 35px rgba(10, 30, 12, 0.35)) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
   pointer-events: none;
 }

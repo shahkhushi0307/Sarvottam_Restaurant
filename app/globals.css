@@ -4159,12 +4159,13 @@ p, span, li {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  animation: thaliContinuousSpin 60s linear infinite;
+  /* Removed 360-degree continuous spin as requested */
+  animation: none !important;
   transform-style: preserve-3d;
 }
 
 .thali-interactive-stage:hover .thali-spin-wheel {
-  animation-play-state: paused;
+  animation: none !important;
 }
 
 .thali-brass-img {

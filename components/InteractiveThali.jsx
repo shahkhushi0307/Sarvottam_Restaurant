@@ -28,15 +28,16 @@ export default function InteractiveThali() {
 
     let rafId = null;
 
-    // Mouse move: tilt angle and subtle upward lift
+    // Mouse move: natural 3D tilt, slight translation and subtle upward lift
     const handlePointerMove = (e) => {
       const rect = el.getBoundingClientRect();
       const x = e.clientX - (rect.left + rect.width / 2);
       const y = e.clientY - (rect.top + rect.height / 2);
 
-      targetTiltY = (x / (rect.width / 2)) * 16;
-      targetTiltX = -(y / (rect.height / 2)) * 16;
-      targetLift = -18; // Lift up when mouse interacts
+      // Smooth interactive perspective tilt (without 360 spin)
+      targetTiltY = (x / (rect.width / 2)) * 18;
+      targetTiltX = -(y / (rect.height / 2)) * 18;
+      targetLift = -15; // Gentle interactive float towards user
     };
 
     const handlePointerLeave = () => {

@@ -29,18 +29,6 @@ export default function Hero() {
 
       <div className="shell hero__shell">
         <div className="hero__copy">
-          <div className="hero__crest">
-            <div className="hero__crest-logo">
-              <img
-                src="/images/logo.png"
-                alt="Bhandara Pure Veg Restaurant"
-                className="hero__crest-img"
-                width={68}
-                height={68}
-              />
-            </div>
-          </div>
-
           <h1 className="hero__title" id="hero-title">
             <span className="hero__brand" lang="mr">
               {data.business.wordmark}

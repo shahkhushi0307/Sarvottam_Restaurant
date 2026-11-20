@@ -95,11 +95,23 @@ export default function SunDaypartScroll() {
   );
   const currentPart = DAYPARTS[activeIndex];
 
-  // Sun travels across the sky:
-  // X: 10% to 86%
-  // Y: Starts low at horizon (68%), reaches peak high sky at noon (18%), descends towards sunset (72%)
-  const sunX = 10 + scrollProgress * 76;
-  const sunY = 68 - Math.sin(scrollProgress * Math.PI) * 52;
+  // Sun & Moon celestial progression:
+  // Daytime (Breakfast, Lunch, Evening Snacks: progress 0.00 to 0.75): Sun rises from 10% to 75%, arches high at noon, sets in evening.
+  // Nighttime (Feast Dinner: progress 0.75 to 1.00): Sun sets below the horizon and the glowing silver Moon rises high into the night sky!
+  const isNight = activeIndex === 3 || scrollProgress >= 0.72;
+
+  // Daytime Sun trajectory:
+  const dayProgress = Math.min(1, scrollProgress / 0.75);
+  const sunX = 10 + dayProgress * 76;
+  const sunY = dayProgress < 0.95 ? 68 - Math.sin(dayProgress * Math.PI) * 52 : 72 + (dayProgress - 0.95) * 60; // dips below horizon at dusk
+  const sunOpacity = Math.max(0, Math.min(1, (0.76 - scrollProgress) / 0.08));
+
+  // Nighttime Moon trajectory:
+  // Moon rises from horizon and shines bright in the Hinjawadi midnight sky
+  const nightFraction = Math.max(0, Math.min(1, (scrollProgress - 0.70) / 0.30));
+  const moonX = 52 + nightFraction * 26;
+  const moonY = 75 - Math.sin(nightFraction * Math.PI * 0.75) * 50;
+  const moonOpacity = Math.max(0, Math.min(1, (scrollProgress - 0.70) / 0.08));
 
   const scrollToSegment = (index) => {
     const track = pinTrackRef.current;
@@ -118,7 +130,7 @@ export default function SunDaypartScroll() {
         className="sun-sticky-stage"
         style={{ background: currentPart.skyGrad }}
       >
-        {/* Dynamic Celestial 3D Sun */}
+        {/* Dynamic Celestial 3D Sun (Active during Day: Breakfast -> Lunch -> Sunset Snacks) */}
         <div
           className="sun-golden-orb"
           style={{
@@ -126,12 +138,35 @@ export default function SunDaypartScroll() {
             top: `${sunY}%`,
             transform: `scale(${currentPart.sunScale})`,
             filter: `drop-shadow(0 0 45px ${currentPart.sunGlow})`,
+            opacity: sunOpacity,
+            visibility: sunOpacity > 0 ? "visible" : "hidden",
+            transition: "opacity 0.6s ease",
           }}
         >
           <img
             src="/images/realistic-sun-clean.png"
             alt="Golden 3D Sun"
             className="sun-golden-img"
+            draggable="false"
+          />
+        </div>
+
+        {/* Dynamic Glowing 3D Moon (Rises after Sunset during Feast Dinner 9:00 PM) */}
+        <div
+          className="moon-silver-orb"
+          style={{
+            left: `${moonX}%`,
+            top: `${moonY}%`,
+            opacity: moonOpacity,
+            visibility: moonOpacity > 0 ? "visible" : "hidden",
+            filter: "drop-shadow(0 0 50px rgba(186, 230, 253, 0.65))",
+            transition: "opacity 0.7s ease, filter 0.8s ease",
+          }}
+        >
+          <img
+            src="/images/realistic-moon-clean.png"
+            alt="Glowing 3D Moon"
+            className="moon-silver-img"
             draggable="false"
           />
         </div>

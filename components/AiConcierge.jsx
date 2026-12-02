@@ -152,7 +152,7 @@ export default function AiConcierge() {
       >
         <div className="ai-panel__head">
           <img
-            src="/images/sarvottam-logo.svg"
+            src="/images/logo.png"
             alt="The Sarvottam Restaurant"
             width={36}
             height={36}

@@ -410,14 +410,14 @@ export default function MenuSection() {
                 tabIndex={0}
               >
                 <div className="sr-menu-sheet__crest">
-                  <div className="sr-menu-sheet__brand">
-                    <img
-                      src="/images/sarvottam-logo.svg"
-                      alt=""
-                      width={42}
-                      height={42}
-                      aria-hidden="true"
-                    />
+                <div className="sr-menu-sheet__brand">
+                  <img
+                    src="/images/logo.png"
+                    alt=""
+                    width={42}
+                    height={42}
+                    aria-hidden="true"
+                  />
                     <div>
                       <strong>
                         {lang === "gu" ? data.business.nameGu : data.business.name}

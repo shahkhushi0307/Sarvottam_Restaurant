@@ -711,7 +711,7 @@ export function AdminPanel() {
       <header className="sr-admin-header">
         <div className="sr-admin-header__brand">
           <img
-            src="/images/sarvottam-logo.svg"
+            src="/images/logo.png"
             alt="The Sarvottam Restaurant Pure Veg"
             className="sr-admin-logo-mark"
             style={{ width: "36px", height: "36px", borderRadius: "8px", objectFit: "cover" }}

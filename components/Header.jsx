@@ -77,7 +77,7 @@ export default function Header() {
         >
           <div className="brand__logo-frame">
             <img
-              src="/images/sarvottam-logo.svg"
+              src="/images/logo.png"
               alt="The Sarvottam Restaurant Pure Veg Logo"
               className="brand__logo-img"
               width={46}

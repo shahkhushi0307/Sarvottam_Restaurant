@@ -12,8 +12,8 @@ const MOTION_CSS = `
 :root {
   --sr-bg: #ffffff;
   --sr-green: #1e5f1f;
-  --sr-gold: #1e5f1f;
-  --sr-cream: #142a17;
+  --sr-gold: #d4a843;
+  --sr-cream: #fefce8;
   --sr-ease: cubic-bezier(0.7, 0, 0.2, 1);
   --sr-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -633,7 +633,7 @@ export function Preloader({ stepMs = 420 }) {
       <div className="sr-pre__center">
         <div className="sr-pre__logo-wrap">
           <img
-            src="/images/sarvottam-logo.svg"
+            src="/images/logo.png"
             alt="The Sarvottam Restaurant Pure Veg"
             className="sr-pre__logo-img"
             width={80}

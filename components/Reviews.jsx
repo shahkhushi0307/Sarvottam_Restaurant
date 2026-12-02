@@ -15,7 +15,7 @@ export default function Reviews() {
           <div className="section__head" style={{ marginBottom: 0 }}>
             <p className="eyebrow">
               <span className="eyebrow__dot" aria-hidden="true" />
-              {lang === "mr" ? "Google अभिप्राय" : "Google Reviews"}
+              {lang === "gu" ? "Google રિવ્યુ" : "Google Reviews"}
             </p>
             <h2 className="title" id="reviews-title">
               {t.reviews.title}
@@ -52,7 +52,13 @@ export default function Reviews() {
               <ArrowUpRight size={16} className="rating-card__arrow" />
             </a>
 
-            <div className="rating-card">
+            <a
+              className="rating-card rating-card--interactive"
+              href={data.ordering[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="View on Zomato"
+            >
               <div className="rating-card__content">
                 <div className="rating-card__top">
                   <span className="rating-card__score">{data.business.rating.zomato}</span>
@@ -68,7 +74,8 @@ export default function Reviews() {
                   <span>{t.reviews.zomatoMeta}</span>
                 </span>
               </div>
-            </div>
+              <ArrowUpRight size={16} className="rating-card__arrow" />
+            </a>
           </div>
         </Reveal>
 
@@ -96,7 +103,7 @@ export default function Reviews() {
                   <span>
                     <b>{review.name[lang]}</b>
                     <small className="review__verified">
-                      <Check size={11} /> {lang === "mr" ? "सत्यापित ग्राहक" : "Verified Customer"}
+                      <Check size={11} /> {lang === "gu" ? "સत्याપિત ગ્રાહક" : "Verified Google Guest"}
                     </small>
                   </span>
                 </span>

@@ -3,73 +3,73 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useLang } from "./LanguageProvider";
 
-/* ---- Content & Time Periods ---- */
+/* ---- Content & Time Periods for The Sarvottam Restaurant, Surat ---- */
 const PERIODS = [
   {
-    at: 8.4,
-    name: "Breakfast",
-    mr: "न्याहारी",
-    time: "7:30 am",
-    tag: { en: "Hinjawadi Morning Dawn", mr: "हिंजवडी सकाळची पहाट" },
+    at: 11.5,
+    name: "Fix Lunch",
+    gu: "બપોરનું ફિક્સ લંચ",
+    time: "11:00 am – 3:00 pm",
+    tag: { en: "Godadara Afternoon Thali", gu: "ગોડાદરા બપોરનું ભોજન" },
     copy: {
-      en: "Piping hot kanda poha, soft upma and aromatic masala chai as Pune wakes up to fresh mountain air.",
-      mr: "सकाळच्या कोवळ्या उन्हात गरमागरम कांदा पोहे, मऊ उपमा आणि वाफाळलेला सुगंधी मसाला चहा."
+      en: "Golden (₹210) and Silver (₹180) Fix Lunch thalis served fresh with paneer sabji, veg sabji, dal fry, rice, roasted papad, roti, sweet and buttermilk.",
+      gu: "બપોરે ૧૧ થી ૩ સુધી ગોલ્ડન (₹210) અને સિલ્વર (₹180) ફિક્સ લંચ થાળી — પનીર, વેજ સબ્જી, દાલ ફ્રાય, રાઈસ, રોટી, પાપડ, મીઠાઈ અને છાશ સાથે."
     },
-    dishes: ["Kanda Poha", "Upma", "Sabudana Khichdi", "Masala Chai"],
-    image: "/images/daypart/daypart-breakfast.jpg",
-    landmark: { en: "Sinhagad Fort Sunrise · Poha & Chai", mr: "सिंहगड किल्ला · कांदा पोहे व चहा" }
-  },
-  {
-    at: 13,
-    name: "Thali Lunch",
-    mr: "दुपारचे जेवण",
-    time: "12:00 pm",
-    tag: { en: "Clear Sunny Afternoon", mr: "भरदुपारची अस्सल थाळी" },
-    copy: {
-      en: "Unlimited authentic Maharashtrian thali with puran poli, varan bhat and seasonal bhaji.",
-      mr: "अमर्यादित अस्सल महाराष्ट्रीयन थाळी, गरमागरम पुरणपोळी, वरण-भात आणि ताज्या भाज्या."
-    },
-    dishes: ["Maharashtrian Thali", "Puran Poli", "North Indian", "South Indian"],
+    dishes: ["Golden Lunch ₹210", "Silver Lunch ₹180", "Butter Milk ₹30", "Dal Tadka ₹100"],
     image: "/images/daypart/daypart-lunch.jpg",
-    landmark: { en: "Shaniwar Wada · Royal Maharashtrian Thali", mr: "शनिवार वाडा · अस्सल पुणेरी थाळी" }
+    landmark: { en: "Raj Empire · Afternoon Thali Service", gu: "રાજ એમ્પાયર · બપોરની થાળી સેવા" }
   },
   {
-    at: 17.7,
-    name: "Chai & Snacks",
-    mr: "चहा आणि चाट",
-    time: "5:00 pm",
-    tag: { en: "Pune Golden Sunset Hour", mr: "पुणेरी सोनेरी संध्याकाळ" },
+    at: 18.5,
+    name: "Starters & Soups",
+    gu: "સાંજના સ્ટાર્ટર અને સુપ",
+    time: "6:30 pm",
+    tag: { en: "Evening Tandoori & Chinese", gu: "સાંજની શરૂઆત સુપ અને સ્ટાર્ટરથી" },
     copy: {
-      en: "Crispy hot vada pav, kothimbir vadi and cutting chai as IT employees pack up for the day.",
-      mr: "कुरकुरीत वडापाव, कोथिंबीर वडी आणि गरमागरम कटिंग चहा – आयटी कर्मचाऱ्यांची आवडती संध्याकाळ."
+      en: "Kick off the evening with steaming Manchow Soup, smoky Paneer Tikka Dry, Paneer Chilly Dry or crispy Veg. Manchurian straight from the wok.",
+      gu: "સાંજે ૬:૩૦ વાગ્યે ગરમાગરમ મન્ચાઉ સુપ, તંદુરી પનીર ટિક્કા, પનીર ચીલ્લી ડ્રાય અથવા ક્રિસ્પી વેજ. મન્ચુરીયનનો સ્વાદ માણો."
     },
-    dishes: ["Mumbai Vada Pav", "Street Food", "Kothimbir Vadi", "Special Tea"],
+    dishes: ["Manchow Soup ₹99", "Paneer Tikka Dry ₹250", "Paneer Chilly Dry ₹210", "Veg Manchurian ₹145"],
     image: "/images/daypart/daypart-snacks.jpg",
-    landmark: { en: "Parvati Hill Sunset · Vada Pav & Chai", mr: "पार्वती टेकडी · गरमागरम वडापाव व चहा" }
+    landmark: { en: "Godadara Naher Rd · Fresh Tandoor & Wok", gu: "ગોડાદરા નહેર રોડ · તાજું તંદુર અને ચાઈનીઝ" }
   },
   {
-    at: 21.6,
-    name: "Feast Dinner",
-    mr: "रात्रीचे जेवण",
-    time: "9:00 pm",
-    tag: { en: "Hinjawadi IT Park City Lights", mr: "हिंजवडी नाईट सिटी लाईट्स" },
+    at: 20.5,
+    name: "Punjabi & Kaju Feast",
+    gu: "પંજાબી અને કાજુ ખજાના ડિનર",
+    time: "8:30 pm",
+    tag: { en: "Signature Family Dinner", gu: "ફેમિલી ડિનર સ્પેશિયલ" },
     copy: {
-      en: "Royal Maharashtrian feast, paneer gravies, veg Chinese and sweet gulab jamun under festive lights.",
-      mr: "शाही महाराष्ट्रीयन मेजवानी, पनीर ग्रेव्हीज, व्हेज चायनीज आणि गरमागरम गुलाबजाम."
+      en: "Gather the family for Sp. Paneer Sarvottam, Sp. Kaju Cheese Masala, Kaju Curry, Garlic Naan and Dum Handi Biryani with Red, Brown or Green gravies.",
+      gu: "પરિવાર સાથે સ્પે. પનીર સર્વોત્તમ, સ્પે. કાજુ ચીઝ મસાલા, કાજુ કરી, ગાર્લિક નાન અને દમ હાંડી બિરયાનીની શાહી મહેફિલ."
     },
-    dishes: ["Veg Chinese", "Special Thali", "Paneer Delights", "Gulab Jamun"],
+    dishes: ["Sp. Paneer Sarvottam ₹250", "Sp. Kaju Cheese Masala ₹280", "Butter Naan ₹40", "Veg Dum Handi Biryani ₹170"],
     image: "/images/daypart/daypart-dinner.jpg",
-    landmark: { en: "Dagdusheth Ganpati Night · Royal Feast", mr: "दगडूशेठ गणपती · महा मेजवानी व गुलाबजाम" }
+    landmark: { en: "Maharana Pratap Chowk · Family Dining", gu: "મહારાણા પ્રતાપ ચોક · ફેમિલી ડાઈનિંગ" }
+  },
+  {
+    at: 22.2,
+    name: "Sweets & Celebrations",
+    gu: "મીઠાઈ અને પાર્ટી ઉજવણી",
+    time: "10:00 pm – 11:00 pm",
+    tag: { en: "Desserts & Banquet Hall", gu: "મીઠાઈ, આઈસ્ક્રીમ અને પાર્ટી હોલ" },
+    copy: {
+      en: "End dinner sweet with warm Gulab Jamun, Kesar Pista or American Nuts ice cream — or celebrate birthdays and anniversaries in our 40+ guest party space.",
+      gu: "ભોજનના અંતે ગરમ ગુલાબ જાંબુ, કેસર પિસ્તા આઈસ્ક્રીમ માણો — અને ૪૦+ વ્યક્તિઓ માટે બર્થડે-એનિવર્સરી પાર્ટીનું આયોજન કરો."
+    },
+    dishes: ["Gulab Jamun ₹30", "Kesar Pista ₹65", "American Nuts ₹65", "Party Booking (40+ Guests)"],
+    image: "/images/daypart/daypart-breakfast.jpg",
+    landmark: { en: "The Sarvottam Party Hall · Surat", gu: "ધ સર્વોત્તમ પાર્ટી હોલ · સુરત" }
   }
 ];
 
-const HMIN = 7.5;
-const HMAX = 23.5;
+const HMIN = 11.0;
+const HMAX = 23.0;
 
 function periodAt(h) {
-  if (h < 11) return 0;
-  if (h < 16.2) return 1;
-  if (h < 19.6) return 2;
+  if (h < 15.0) return 0;
+  if (h < 19.5) return 1;
+  if (h < 21.5) return 2;
   return 3;
 }
 
@@ -83,10 +83,7 @@ export default function SunDaypartScroll() {
   const stageRef = useRef(null);
 
   const [activePeriod, setActivePeriod] = useState(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [currentHour, setCurrentHour] = useState(HMIN);
 
-  // Scroll to a specific time period
   const scrollToPeriod = useCallback((index) => {
     const sec = sectionRef.current;
     if (!sec) return;
@@ -102,7 +99,6 @@ export default function SunDaypartScroll() {
     });
   }, []);
 
-  // Smooth Scroll-Driven Time Progression
   useEffect(() => {
     const sec = sectionRef.current;
     if (!sec) return;
@@ -115,9 +111,7 @@ export default function SunDaypartScroll() {
         const total = r.height - window.innerHeight;
         if (total <= 0) return;
         const prog = clamp(-r.top / total);
-        setScrollProgress(prog);
         const h = HMIN + prog * (HMAX - HMIN);
-        setCurrentHour(h);
         setActivePeriod(periodAt(h));
       });
     };
@@ -138,10 +132,9 @@ export default function SunDaypartScroll() {
       className="sun-3d-section"
       id="day"
       ref={sectionRef}
-      aria-label="A Day at Bhandara, from sunrise to night across Pune"
+      aria-label="Through the dining hours at The Sarvottam Restaurant in Surat"
     >
       <div className="sun-3d-sticky-stage" ref={stageRef}>
-        {/* Full-Bleed Photographic Backgrounds (Seamless Crossfade with Dayparts) */}
         <div className="sun-3d-bg-layers" aria-hidden="true">
           {PERIODS.map((period, index) => {
             const isCurrent = activePeriod === index;
@@ -162,31 +155,30 @@ export default function SunDaypartScroll() {
           <div className="sun-3d-bg-scrim" />
         </div>
 
-        {/* Unified Editorial & Timeline Panel */}
         <div className="sun-3d-ui-panel" aria-live="polite">
           <div className="sun-3d-tag">
             <span className="sun-3d-dot" />
             <span>
-              {currentPeriod.time} · {lang === "mr" ? currentPeriod.tag.mr : currentPeriod.tag.en}
+              {currentPeriod.time} · {lang === "gu" ? currentPeriod.tag.gu : currentPeriod.tag.en}
             </span>
           </div>
 
           <h2 className="sun-3d-heading">
             <span>{currentPeriod.name}</span>
-            <small lang="mr">{currentPeriod.mr}</small>
+            <small lang="gu">{currentPeriod.gu}</small>
           </h2>
 
           <div className="sun-3d-landmark-pill">
-            📍 {lang === "mr" ? currentPeriod.landmark.mr : currentPeriod.landmark.en}
+            📍 {lang === "gu" ? currentPeriod.landmark.gu : currentPeriod.landmark.en}
           </div>
 
           <p className="sun-3d-desc">
-            {lang === "mr" ? currentPeriod.copy.mr : currentPeriod.copy.en}
+            {lang === "gu" ? currentPeriod.copy.gu : currentPeriod.copy.en}
           </p>
 
           <div className="sun-3d-dishes-wrap">
             <div className="sun-3d-dishes-header">
-              {lang === "mr" ? "या वेळेचे खास पदार्थ:" : "Featured at this hour:"}
+              {lang === "gu" ? "આ સમયની ખાસ વાનગીઓ:" : "Featured at this hour:"}
             </div>
 
             <ul className="sun-3d-dishes-list">
@@ -201,7 +193,6 @@ export default function SunDaypartScroll() {
 
           <div className="sun-3d-nav-divider" />
 
-          {/* Timeline Stops - Aligned with Content */}
           <nav className="sun-3d-nav-track" aria-label="Time of day">
             <div className="sun-3d-stops">
               {PERIODS.map((period, index) => {
@@ -224,9 +215,8 @@ export default function SunDaypartScroll() {
           </nav>
         </div>
 
-        {/* Scroll Prompt Badge */}
         <div className="sun-3d-scroll-hint">
-          <span>↓ {lang === "mr" ? "वेळ बदलण्यासाठी स्क्रोल करा" : "Scroll to move time"}</span>
+          <span>↓ {lang === "gu" ? "સમય બદલવા સ્ક્રોલ કરો" : "Scroll to move time"}</span>
         </div>
       </div>
     </section>

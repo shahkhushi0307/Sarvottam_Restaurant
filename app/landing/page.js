@@ -1,10 +1,10 @@
-import BhandaraLanding from "@/components/BhandaraLanding";
+import SarvottamLanding from "@/components/SarvottamLanding";
 
 export const metadata = {
-  title: "Bhandara Landing Experience | 3D Thali & Motion Pack",
-  description: "Experience the interactive 3D steel thali and motion effects at Bhandara Restaurant."
+  title: "The Sarvottam Restaurant | 3D Thali & Dining Experience",
+  description: "Experience the interactive 3D thali and menu at The Sarvottam Restaurant, Godadara, Surat."
 };
 
 export default function LandingPage() {
-  return <BhandaraLanding />;
+  return <SarvottamLanding />;
 }

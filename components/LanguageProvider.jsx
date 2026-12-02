@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import data from "@/lib/data";
 
 const LanguageContext = createContext(null);
-const STORAGE_KEY = "bhandara.lang";
+const STORAGE_KEY = "sarvottam.lang";
 
 export default function LanguageProvider({ children }) {
   const [lang, setLangState] = useState("en");
@@ -13,7 +13,7 @@ export default function LanguageProvider({ children }) {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "mr") setLangState(saved);
+      if (saved === "en" || saved === "gu") setLangState(saved);
     } catch {
       /* storage unavailable — keep English */
     }
@@ -24,7 +24,7 @@ export default function LanguageProvider({ children }) {
   }, [lang]);
 
   const setLang = useCallback((next) => {
-    if (next !== "en" && next !== "mr") return;
+    if (next !== "en" && next !== "gu") return;
     setLangState(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
@@ -35,7 +35,7 @@ export default function LanguageProvider({ children }) {
 
   const toggle = useCallback(() => {
     setLangState((current) => {
-      const next = current === "en" ? "mr" : "en";
+      const next = current === "en" ? "gu" : "en";
       try {
         window.localStorage.setItem(STORAGE_KEY, next);
       } catch {

@@ -96,7 +96,7 @@ export default function InteractiveThali() {
         <div className="thali-spin-wheel">
           <img
             src="/images/thali-royal-gold.png?v=2"
-            alt="Authentic Maharashtrian Pure Veg Thali"
+            alt="The Sarvottam Restaurant Pure Veg Feast Thali"
             className="thali-brass-img"
             draggable="false"
           />

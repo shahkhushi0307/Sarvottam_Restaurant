@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
-import { pricing } from "./BhandaraAdmin";
+import { pricing } from "./SarvottamAdmin";
 
 // Highly detailed 3D Locomotive Engine SVG with metallic brass, emerald boiler & volumetric headlight beam
-function LocomotiveEngine({ lang = "en" }) {
+function LocomotiveEngine() {
   return (
     <svg className="engine" viewBox="0 0 280 140" aria-hidden="true" focusable="false">
       <defs>
-        {/* 3D Cylindrical Emerald Boiler Gradient */}
         <linearGradient id="boilerGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#34a853" />
           <stop offset="20%" stopColor="#1e5f1f" />
@@ -16,13 +15,11 @@ function LocomotiveEngine({ lang = "en" }) {
           <stop offset="100%" stopColor="#09200c" />
         </linearGradient>
 
-        {/* Specular Highlight on Boiler */}
         <linearGradient id="boilerHighlight" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="rgba(255,255,255,0.4)" />
           <stop offset="100%" stopColor="rgba(255,255,255,0)" />
         </linearGradient>
 
-        {/* 3D Polished Brass / Gold Gradient */}
         <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fef08a" />
           <stop offset="30%" stopColor="#f59e0b" />
@@ -30,7 +27,6 @@ function LocomotiveEngine({ lang = "en" }) {
           <stop offset="100%" stopColor="#78350f" />
         </linearGradient>
 
-        {/* Horizontal Metallic Brass Highlight */}
         <linearGradient id="brassHGrad" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#92400e" />
           <stop offset="25%" stopColor="#fef08a" />
@@ -38,15 +34,13 @@ function LocomotiveEngine({ lang = "en" }) {
           <stop offset="100%" stopColor="#78350f" />
         </linearGradient>
 
-        {/* Royal Heritage Maroon / Deep Saffron-Ruby Cab */}
         <linearGradient id="cabGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#991b1b" />
-          <stop offset="30%" stopColor="#7f1d1d" />
-          <stop offset="75%" stopColor="#450a0a" />
-          <stop offset="100%" stopColor="#200505" />
+          <stop offset="0%" stopColor="#6b2b85" />
+          <stop offset="30%" stopColor="#5b2c6f" />
+          <stop offset="75%" stopColor="#3b1649" />
+          <stop offset="100%" stopColor="#1e0a26" />
         </linearGradient>
 
-        {/* Volumetric Headlight Light Beam Cone */}
         <linearGradient id="lightBeam" x1="1" y1="0" x2="0" y2="0">
           <stop offset="0%" stopColor="rgba(254, 240, 138, 0)" />
           <stop offset="40%" stopColor="rgba(254, 240, 138, 0.18)" />
@@ -54,79 +48,65 @@ function LocomotiveEngine({ lang = "en" }) {
           <stop offset="100%" stopColor="rgba(255, 255, 255, 0.95)" />
         </linearGradient>
 
-        {/* Soft Golden Glow Filter */}
         <filter id="headlightGlow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
         </filter>
       </defs>
 
-      {/* Headlight 3D Volumetric Light Cone projecting across track */}
       <polygon points="26,64 0,36 0,94" fill="url(#lightBeam)" opacity="0.9" />
 
-      {/* Multi-layered Animated Steam Puffs */}
       <circle className="puff p1" cx="64" cy="20" r="8" fill="#f8fafc" opacity="0.85" />
       <circle className="puff p2" cx="64" cy="20" r="11" fill="#e2e8f0" opacity="0.65" />
       <circle className="puff p3" cx="64" cy="20" r="15" fill="#cbd5e1" opacity="0.45" />
 
-      {/* Chimney / Funnel with 3D Brass Ring */}
       <path d="M50 50L54 26h22l4 24z" fill="#18181b" />
       <rect x="49" y="22" width="32" height="6" rx="2" fill="url(#brassGrad)" />
       <rect x="52" y="27" width="26" height="2" fill="#fef08a" opacity="0.75" />
 
-      {/* Brass Steam Dome & Sand Box */}
       <path d="M92 50a16 16 0 0 1 32 0z" fill="url(#brassGrad)" />
       <ellipse cx="108" cy="42" rx="9" ry="3.5" fill="#fef08a" opacity="0.65" />
       <path d="M138 50a11 11 0 0 1 22 0z" fill="url(#brassGrad)" />
 
-      {/* Main Cylindrical Emerald Boiler */}
       <rect x="30" y="50" width="148" height="52" rx="12" fill="url(#boilerGrad)" />
-      {/* 3D Cylindrical Highlight */}
       <rect x="30" y="52" width="148" height="8" fill="url(#boilerHighlight)" />
 
-      {/* 3D Metallic Brass Boiler Bands with Specular Sheen */}
       <rect x="34" y="50" width="8" height="52" fill="url(#brassHGrad)" />
       <rect x="84" y="50" width="7" height="52" fill="url(#brassHGrad)" />
       <rect x="132" y="50" width="7" height="52" fill="url(#brassHGrad)" />
       <rect x="170" y="50" width="8" height="52" fill="url(#brassHGrad)" />
 
-      {/* 3D Embossed Golden Nameplate on Boiler */}
-      <rect x="56" y="66" width="68" height="24" rx="4" fill="#0c260d" stroke="url(#brassGrad)" strokeWidth="2" />
+      {/* Embossed Golden Nameplate for Sarvottam */}
+      <rect x="50" y="66" width="80" height="24" rx="4" fill="#0c260d" stroke="url(#brassGrad)" strokeWidth="2" />
       <text
-        x="64"
+        x="90"
         y="83"
-        fontFamily='"Yatra One", serif'
-        fontSize="15"
+        textAnchor="middle"
+        fontFamily="Georgia, serif"
+        fontSize="13"
         fill="#fef08a"
         letterSpacing="1"
         fontWeight="bold"
       >
-        भंडारा
+        સર્વોત્તમ
       </text>
 
-      {/* Driver Cab in Royal Maroon */}
       <rect x="176" y="28" width="68" height="84" rx="4" fill="url(#cabGrad)" />
-      {/* Cab Roof with 3D Overhang */}
       <rect x="170" y="20" width="80" height="10" rx="3" fill="#18181b" />
       <rect x="172" y="22" width="76" height="2" fill="#52525b" />
-      {/* Glowing Cab Window with Warm Amber Light */}
       <rect x="188" y="40" width="38" height="28" rx="4" fill="#fef08a" opacity="0.95" />
-      <line x1="207" y1="40" x2="207" y2="68" stroke="#7f1d1d" strokeWidth="2" />
-      <line x1="188" y1="54" x2="226" y2="54" stroke="#7f1d1d" strokeWidth="1.5" />
+      <line x1="207" y1="40" x2="207" y2="68" stroke="#4a1d5e" strokeWidth="2" />
+      <line x1="188" y1="54" x2="226" y2="54" stroke="#4a1d5e" strokeWidth="1.5" />
 
-      {/* Chassis & Heavy Running Board */}
       <rect x="24" y="100" width="226" height="14" fill="#09090b" />
       <rect x="24" y="100" width="226" height="2.5" fill="url(#brassGrad)" />
-      {/* 3D Heavy-Duty Cowcatcher / Wedge Pilot */}
       <path d="M26 102L2 128h26z" fill="#1c1917" stroke="#292524" strokeWidth="1" />
       <line x1="8" y1="126" x2="24" y2="108" stroke="#44403c" strokeWidth="2" />
       <line x1="16" y1="126" x2="25" y2="114" stroke="#44403c" strokeWidth="2" />
 
-      {/* Front Lantern with Golden Headlight and Glow Halo */}
       <circle cx="26" cy="64" r="18" fill="#fef08a" opacity="0.35" filter="url(#headlightGlow)" />
       <circle cx="26" cy="64" r="8" fill="#ffffff" />
       <rect x="22" y="58" width="4" height="12" fill="url(#brassGrad)" />
 
-      {/* 3D Spoked Wheels with Steel Rims, Hub Caps and Counterweights */}
       <g className="ew">
         <circle cx="58" cy="126" r="12" fill="#18181b" stroke="#cbd5e1" strokeWidth="3" />
         <path d="M58 114v24M46 126h24" stroke="#94a3b8" strokeWidth="2.5" />
@@ -151,7 +131,6 @@ function LocomotiveEngine({ lang = "en" }) {
   );
 }
 
-// Web Audio API Synthesized Steam Train Whistle (0 external dependencies)
 function playSteamWhistle() {
   if (typeof window === "undefined") return;
   try {
@@ -166,22 +145,16 @@ function playSteamWhistle() {
 
     osc1.type = "sawtooth";
     osc2.type = "triangle";
-
-    // Traditional Indian steam train two-tone chime chord (D5 & F#5)
     osc1.frequency.setValueAtTime(587.33, now);
     osc2.frequency.setValueAtTime(739.99, now);
-
-    // Subtle pitch bend at the end
     osc1.frequency.exponentialRampToValueAtTime(560, now + 0.85);
     osc2.frequency.exponentialRampToValueAtTime(710, now + 0.85);
 
-    // Whistle envelope
     gainNode.gain.setValueAtTime(0.001, now);
     gainNode.gain.exponentialRampToValueAtTime(0.2, now + 0.08);
     gainNode.gain.setValueAtTime(0.2, now + 0.55);
     gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
 
-    // Filter to warm the whistle
     const filter = ctx.createBiquadFilter();
     filter.type = "bandpass";
     filter.frequency.setValueAtTime(650, now);
@@ -200,12 +173,10 @@ function playSteamWhistle() {
     setTimeout(() => {
       try { ctx.close(); } catch (_) {}
     }, 1200);
-  } catch (_) {
-    /* AudioContext not allowed or disabled */
-  }
+  } catch (_) {}
 }
 
-export default function BhandaraExpress({
+export default function SarvottamExpress({
   categories = [],
   offer = null,
   lang = "en",
@@ -221,10 +192,7 @@ export default function BhandaraExpress({
   const set2Ref = useRef(null);
   const panelRef = useRef(null);
 
-  // 3D Tilt State
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  // Animation & Physics Refs
   const offRef = useRef(0);
   const targetRef = useRef(null);
   const LRef = useRef(0);
@@ -236,9 +204,8 @@ export default function BhandaraExpress({
   const activeIndexRef = useRef(null);
   activeIndexRef.current = activeIndex;
 
-  const SPEED = 44; // px per second cruising speed
+  const SPEED = 44;
 
-  // Measure the width of one full loop set
   const measure = useCallback(() => {
     if (set2Ref.current) {
       LRef.current = set2Ref.current.offsetLeft;
@@ -256,7 +223,6 @@ export default function BhandaraExpress({
     };
   }, [measure, categories]);
 
-  // Expand panel and smooth scroll if on mobile
   const openPlatformPanel = useCallback(() => {
     setPanelOpen(true);
     setTimeout(() => {
@@ -278,7 +244,6 @@ export default function BhandaraExpress({
     targetRef.current = null;
   }, []);
 
-  // Center a clicked coach on the platform
   const selectCoach = useCallback(
     (index, coachEl) => {
       if (activeIndexRef.current === index && panelOpen) {
@@ -300,7 +265,6 @@ export default function BhandaraExpress({
     [panelOpen, closePlatformPanel]
   );
 
-  // Jump directly to a coach via pills
   const jumpToCategory = useCallback(
     (index) => {
       if (!trainRef.current) return;
@@ -312,15 +276,14 @@ export default function BhandaraExpress({
     [selectCoach]
   );
 
-  // Interactive 3D Mouse Parallax Tilt
   const handleMouseMove = useCallback((e) => {
     if (!stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      x: +(x * 5).toFixed(2), // deg rotateY
-      y: +(-y * 4).toFixed(2)  // deg rotateX
+      x: +(x * 5).toFixed(2),
+      y: +(-y * 4).toFixed(2)
     });
   }, []);
 
@@ -329,7 +292,6 @@ export default function BhandaraExpress({
     setTilt({ x: 0, y: 0 });
   }, []);
 
-  // Main Animation Frame loop
   useEffect(() => {
     let animId;
     const reduceMotion =
@@ -394,7 +356,6 @@ export default function BhandaraExpress({
     return () => cancelAnimationFrame(animId);
   }, [openPlatformPanel, isPaused]);
 
-  // Pointer drag events for stage
   const onPointerDown = useCallback((e) => {
     dragRef.current = {
       x: e.clientX,
@@ -432,7 +393,6 @@ export default function BhandaraExpress({
     dragRef.current = null;
   }, []);
 
-  // Keyboard controls
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === "Escape" && activeIndexRef.current !== null) {
@@ -448,18 +408,17 @@ export default function BhandaraExpress({
     return categories[activeIndex];
   }, [activeIndex, categories]);
 
-  // Render a full train set (Locomotive + All Coaches + Stop Signal Gap)
   const renderSet = (setIdx, isSet2 = false) => (
     <div
       className="bx-set"
       key={`train-set-${setIdx}`}
       ref={isSet2 ? set2Ref : null}
     >
-      <LocomotiveEngine lang={lang} />
+      <LocomotiveEngine />
       {categories.map((cat, i) => {
         const catName =
-          lang === "mr"
-            ? cat.name?.mr || cat.name
+          lang === "gu"
+            ? cat.name?.gu || cat.name?.en || cat.name
             : cat.name?.en || cat.name;
         const isCurrentActive = activeIndex === i;
         const isEven = i % 2 === 0;
@@ -472,55 +431,43 @@ export default function BhandaraExpress({
             data-index={i}
             data-id={cat.id}
             aria-expanded={isCurrentActive}
-            aria-label={`${catName}, ${cat.items?.length || 0} ${lang === "mr" ? "पदार्थ" : "dishes"}`}
+            aria-label={`${catName}, ${cat.items?.length || 0} ${lang === "gu" ? "વાનગીઓ" : "dishes"}`}
             onClick={(e) => {
               if (suppressClickRef.current) return;
               selectCoach(i, e.currentTarget);
             }}
           >
-            {/* 3D Curved Carriage Roof with Ventilators */}
             <span className="bx-roof">
               <span className="bx-roof-vent v1" />
               <span className="bx-roof-vent v2" />
             </span>
 
-            {/* 3D Carriage Body with Double Brass Trim */}
             <span className="bx-body">
-              {/* Top metallic pinstripe */}
               <span className="bx-brass-stripe top" />
-
-              {/* 4 Arched Passenger Windows with Warm Dining Glow */}
               <span className="bx-wins">
                 <i className="w1"><span className="bx-diner-shadow" /></i>
                 <i className="w2"><span className="bx-diner-shadow" /></i>
                 <i className="w3"><span className="bx-diner-shadow" /></i>
                 <i className="w4"><span className="bx-diner-shadow" /></i>
               </span>
-
-              {/* Embossed Golden Nameplate */}
               <span className="bx-name" title={catName}>
                 {catName}
               </span>
               <span className="bx-count">
-                {cat.items?.length || 0} {lang === "mr" ? "पदार्थ" : "dishes"}
+                {cat.items?.length || 0} {lang === "gu" ? "વાનગી" : "dishes"}
               </span>
-
-              {/* Bottom metallic pinstripe */}
               <span className="bx-brass-stripe bottom" />
             </span>
 
-            {/* Dual Bogie Assembly with 3D Wheels & Under-Chassis Shadows */}
             <span className="bx-bogies">
               <b className="wheel w-left" />
               <b className="wheel w-right" />
             </span>
 
-            {/* Platform Underglow beam when selected */}
             <span className="bx-coach-glow" aria-hidden="true" />
           </button>
         );
       })}
-      {/* Gap with railway signal light between loop sets */}
       <div className="bx-gap" aria-hidden="true">
         <div className="bx-signal-head" />
       </div>
@@ -528,32 +475,30 @@ export default function BhandaraExpress({
   );
 
   return (
-    <div className={`bhandara-express ${className}`} id="bhandara-express">
-      {/* Atmospheric Scenic Background Header */}
+    <div className={`sarvottam-express ${className}`} id="sarvottam-express">
       <div className="bx-intro">
         <div className="bx-eyebrow-pill">
           <span className="bx-pulse-dot" />
-          <span>{lang === "mr" ? "प्लॅटफॉर्म १ · भंडारा एक्सप्रेस" : "Platform 1 · Bhandara Express"}</span>
+          <span>{lang === "gu" ? "પ્લેટફોર્મ ૧ · સર્વોત્તમ એક્સપ્રેસ" : "Platform 1 · Sarvottam Express"}</span>
         </div>
         <h3 className="bx-title">
-          {lang === "mr" ? "भंडारा एक्सप्रेस मेनू" : "Bhandara Express Menu"}
+          {lang === "gu" ? "સર્વોત્તમ એક્સપ્રેસ મેનુ" : "Sarvottam Express Menu"}
         </h3>
         <p className="bx-desc">
-          {lang === "mr"
-            ? "आमच्या मेनूच्या प्रत्येक विभागासाठी स्वतंत्र डबा. डब्यावर टॅप करा आणि गाडी थेट प्लॅटफॉर्मवर थांबेल!"
-            : "Twenty-two coaches, one for every part of our menu. Tap any coach to stop the train at the platform."}
+          {lang === "gu"
+            ? `${categories.length} કોચ — અમારા મેનુના દરેક વિભાગ માટે એક અલગ ડબ્બો. કોઈપણ ડબ્બા પર ક્લિક કરો અને વાનગીઓ જુઓ!`
+            : `${categories.length} coaches, one for every section of The Sarvottam Restaurant menu. Tap any coach to stop the train at the platform.`}
         </p>
 
-        {/* Quick controls: Whistle, Pause/Cruise */}
         <div className="bx-controls-bar">
           <button
             type="button"
             className="bx-action-btn bx-action-btn--whistle"
             onClick={playSteamWhistle}
-            title={lang === "mr" ? "शिट्टी वाजवा!" : "Blow Whistle!"}
+            title={lang === "gu" ? "સીટી વગાડો!" : "Blow Whistle!"}
             aria-label="Blow steam whistle"
           >
-            🚂 {lang === "mr" ? "शिट्टी वाजवा" : "Blow Whistle"}
+            🚂 {lang === "gu" ? "સીટી વગાડો" : "Blow Whistle"}
           </button>
           <button
             type="button"
@@ -561,12 +506,11 @@ export default function BhandaraExpress({
             onClick={() => setIsPaused((p) => !p)}
             title={isPaused ? "Resume train cruise" : "Pause train cruise"}
           >
-            {isPaused ? "▶️ " + (lang === "mr" ? "चालू करा" : "Resume") : "⏸️ " + (lang === "mr" ? "थांबवा" : "Pause")}
+            {isPaused ? "▶️ " + (lang === "gu" ? "ચાલુ કરો" : "Resume") : "⏸️ " + (lang === "gu" ? "રોકો" : "Pause")}
           </button>
         </div>
       </div>
 
-      {/* 3D Train Railway Stage with Scenic Silhouette & Interactive Tilt */}
       <div
         className="bx-stage"
         ref={stageRef}
@@ -586,10 +530,9 @@ export default function BhandaraExpress({
           isFocusedRef.current = false;
         }}
         role="region"
-        aria-label={lang === "mr" ? "भंडारा एक्सप्रेस रेल्वे ट्रॅक" : "Bhandara Express Train Track"}
+        aria-label={lang === "gu" ? "સર્વોત્તમ એક્સપ્રેસ ટ્રેન ટ્રેક" : "Sarvottam Express Train Track"}
         tabIndex={0}
       >
-        {/* Parallax Sahyadri Mountain Backdrop & Platform Lanterns */}
         <div className="bx-scenery-backdrop" aria-hidden="true">
           <div className="bx-mountains" />
           <div className="bx-mist" />
@@ -601,7 +544,6 @@ export default function BhandaraExpress({
           </div>
         </div>
 
-        {/* 3D Perspective Stage Container */}
         <div
           className="bx-3d-scene"
           style={{
@@ -611,24 +553,22 @@ export default function BhandaraExpress({
           <div
             className="bx-train"
             ref={trainRef}
-            aria-label={lang === "mr" ? "मेनू श्रेणी" : "Menu categories"}
+            aria-label={lang === "gu" ? "મેનુ વિભાગો" : "Menu categories"}
           >
             {renderSet(0)}
             {renderSet(1, true)}
           </div>
-          {/* 3D Metallic Steel Rail & Wood Sleepers */}
           <div className="bx-rail" />
           <div className="bx-rail-bed" />
         </div>
       </div>
 
-      {/* Interactive Station Arrival Platform Drawer */}
       <div
         className={`bx-panel ${panelOpen ? "bx-panel--open" : ""}`}
         ref={panelRef}
         role="region"
         aria-live="polite"
-        aria-label={lang === "mr" ? "डब्यातील पदार्थ" : "Category dishes"}
+        aria-label={lang === "gu" ? "ડબ્બાની વાનગીઓ" : "Category dishes"}
       >
         <div className="bx-panel-content">
           {activeCategory && (
@@ -636,16 +576,16 @@ export default function BhandaraExpress({
               <div className="bx-card-head">
                 <div>
                   <span className="bx-badge">
-                    ● {lang === "mr" ? "प्लॅटफॉर्मवर दाखल" : "Platform 1 Arrival"}
+                    ● {lang === "gu" ? "પ્લેટફોર્મ ૧ પર આગમન" : "Platform 1 Arrival · Rate + GST"}
                   </span>
                   <h4 className="bx-card-title">
-                    {lang === "mr"
-                      ? activeCategory.name?.mr || activeCategory.name
+                    {lang === "gu"
+                      ? activeCategory.name?.gu || activeCategory.name?.en || activeCategory.name
                       : activeCategory.name?.en || activeCategory.name}
                     <span className="bx-card-count">
                       {" · "}
                       {activeCategory.items?.length || 0}{" "}
-                      {lang === "mr" ? "स्वादिष्ट पदार्थ" : "dishes"}
+                      {lang === "gu" ? "વાનગીઓ" : "dishes"}
                     </span>
                   </h4>
                 </div>
@@ -655,37 +595,36 @@ export default function BhandaraExpress({
                       type="button"
                       className="bx-grid-btn"
                       onClick={() => onSwitchToGrid(activeCategory)}
-                      title={lang === "mr" ? "फोटो ग्रिडमध्ये पहा" : "View photos in grid"}
+                      title={lang === "gu" ? "મેનુ કાર્ડમાં જુઓ" : "View in Menu Card"}
                     >
-                      🍱 {lang === "mr" ? "फोटो पहा" : "View Photos"}
+                      📋 {lang === "gu" ? "મેનુ કાર્ડમાં જુઓ" : "Open Menu Card"}
                     </button>
                   )}
                   <button
                     type="button"
                     className="bx-close-btn"
                     onClick={closePlatformPanel}
-                    aria-label={lang === "mr" ? "बंद करा" : "Close category panel"}
+                    aria-label={lang === "gu" ? "બંધ કરો" : "Close category panel"}
                   >
-                    ✕ {lang === "mr" ? "बंद करा" : "Close"}
+                    ✕ {lang === "gu" ? "બંધ કરો" : "Close"}
                   </button>
                 </div>
               </div>
 
-              {/* Dish List with Pure Veg indicator and 3D hover lift */}
               <ul className="bx-dish-list">
                 {activeCategory.items?.map((item, idx) => {
                   const priceInfo = pricing(item, offer);
                   const namePrimary =
-                    lang === "mr"
-                      ? item.marathiName || item.name?.mr || item.name_mr || item.name?.en || item.name
+                    lang === "gu"
+                      ? item.gujaratiName || item.name?.gu || item.name?.en || item.name
                       : item.name?.en || item.name;
                   const nameSecondary =
-                    lang === "mr"
+                    lang === "gu"
                       ? item.name?.en || item.name
-                      : item.marathiName || item.name?.mr;
+                      : item.gujaratiName || item.name?.gu;
                   const desc =
-                    lang === "mr"
-                      ? item.desc?.mr ?? item.description_mr ?? ""
+                    lang === "gu"
+                      ? item.desc?.gu ?? item.description_gu ?? item.description_mr ?? ""
                       : item.desc?.en ?? item.description ?? "";
 
                   return (
@@ -696,6 +635,11 @@ export default function BhandaraExpress({
                       <div className="bx-dish-info">
                         <div className="bx-dish-header">
                           <span className="bx-dish-name">{namePrimary}</span>
+                          {item.gravy && (
+                            <span className={`sr-gravy-pill sr-gravy-pill--${item.gravy.toLowerCase()}`}>
+                              ({item.gravy})
+                            </span>
+                          )}
                           {nameSecondary && nameSecondary !== namePrimary && (
                             <span className="bx-dish-sub">({nameSecondary})</span>
                           )}
@@ -705,7 +649,7 @@ export default function BhandaraExpress({
                       <div className="bx-dish-price">
                         {priceInfo.isNull ? (
                           <span className="bx-price-counter">
-                            {lang === "mr" ? "काउंटीवर किंमत" : "At counter"}
+                            {lang === "gu" ? "કાઉન્ટર પર પૂછો" : "At counter"}
                           </span>
                         ) : priceInfo.hasDiscount ? (
                           <div className="bx-price-discount-wrap">
@@ -723,7 +667,9 @@ export default function BhandaraExpress({
 
               <div className="bx-card-foot">
                 <p>
-                  ⭐ {lang === "mr" ? "१००% शुद्ध शाकाहारी · ताजे मसाले · अस्सल महाराष्ट्रीयन व भारतीय चव" : "100% Pure Vegetarian · Fresh In-house Spices · Authentic Culinary Journey"}
+                  ⭐ {lang === "gu"
+                    ? "૧૦૦% શુદ્ધ શાકાહારી · જૈન વાનગીઓ ઉપલબ્ધ · બધા ભાવ + GST"
+                    : "100% Pure Vegetarian · Jain Options Available · Rates + GST"}
                 </p>
               </div>
             </div>
@@ -731,10 +677,9 @@ export default function BhandaraExpress({
         </div>
       </div>
 
-      {/* Category Fast-Jump Chips */}
       <div className="bx-station-pills">
         <span className="bx-pills-label">
-          {lang === "mr" ? "डबा निवडा:" : "Quick Coach Select:"}
+          {lang === "gu" ? "વિભાગ પસંદ કરો:" : "Quick Coach Select:"}
         </span>
         <div className="bx-pills-scroll">
           {categories.map((c, i) => (
@@ -744,14 +689,14 @@ export default function BhandaraExpress({
               className={`bx-pill ${activeIndex === i ? "bx-pill--active" : ""}`}
               onClick={() => jumpToCategory(i)}
             >
-              {lang === "mr" ? c.name?.mr || c.name : c.name?.en || c.name}
+              {lang === "gu" ? c.name?.gu || c.name?.en || c.name : c.name?.en || c.name}
             </button>
           ))}
         </div>
       </div>
 
       <p className="bx-note">
-        ↔️ {lang === "mr" ? "गाडी स्वतः पुढे-मागे फिरवण्यासाठी ओढा. कोणत्याही डब्यावर क्लिक करून मेनू पहा." : "Drag the train horizontally to move it yourself. Tap any coach to open dishes."}
+        ↔️ {lang === "gu" ? "ટ્રેનને આગળ-પાછળ ફેરવવા ખેંચો અથવા કોઈપણ ડબ્બા પર ક્લિક કરો." : "Drag the train horizontally to move it yourself. Tap any coach to open dishes."}
       </p>
     </div>
   );

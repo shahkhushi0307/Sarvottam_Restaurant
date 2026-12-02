@@ -9,14 +9,14 @@ export default function Page() {
     "@type": "Restaurant",
     "@id": `${siteUrl}/#restaurant`,
     name: data.business.name,
-    alternateName: data.business.nameMr,
+    alternateName: data.business.nameGu,
     description: data.copy.en.metaDescription,
     url: siteUrl,
-    logo: `${siteUrl}/images/logo.png`,
-    image: `${siteUrl}/images/logo.png`,
+    logo: `${siteUrl}/images/sarvottam-logo.svg`,
+    image: `${siteUrl}/images/sarvottam-storefront.jpg`,
     telephone: data.contact.phone.e164,
     hasMap: data.location.googleMapsUrl,
-    servesCuisine: ["Maharashtrian", "Pure Vegetarian", "Indian", "South Indian", "Chinese"],
+    servesCuisine: ["Punjabi", "Chinese", "Pure Vegetarian", "Kaju Khajana", "Indian"],
     priceRange: data.business.priceRangeSchema,
     address: {
       "@type": "PostalAddress",
@@ -26,14 +26,17 @@ export default function Page() {
       postalCode: data.location.postalCode,
       addressCountry: data.location.countryCode
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: data.hours.days.map((day) => day.schema),
-        opens: data.hours.opens,
-        closes: data.hours.closes
-      }
-    ],
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: data.location.coordinates.lat,
+      longitude: data.location.coordinates.lng
+    },
+    openingHoursSpecification: data.hours.sessions.map((session) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: data.hours.days.map((day) => day.schema),
+      opens: session.opens,
+      closes: session.closes
+    })),
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: String(data.business.rating.google),

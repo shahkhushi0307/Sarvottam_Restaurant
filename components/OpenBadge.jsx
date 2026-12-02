@@ -5,11 +5,11 @@ import { useLang } from "./LanguageProvider";
 import { openState } from "@/lib/hours";
 
 /**
- * Live opening status calculated in Asia/Kolkata, refreshed every minute.
+ * Live opening status calculated in Asia/Kolkata across Lunch & Dinner sessions.
  * suppressHydrationWarning covers the rare minute-boundary mismatch.
  */
 export default function OpenBadge({ showMeta = true }) {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const [state, setState] = useState(() => openState());
 
   useEffect(() => {
@@ -20,9 +20,12 @@ export default function OpenBadge({ showMeta = true }) {
   }, []);
 
   const open = state.open;
+  const targetTime = open
+    ? state.closesLabel?.[lang] || t.open.closeTime
+    : state.opensLabel?.[lang] || t.open.openTime;
   const meta = open
-    ? t.open.closesAt.replace("{time}", t.open.closeTime)
-    : t.open.opensAt.replace("{time}", t.open.openTime);
+    ? t.open.closesAt.replace("{time}", targetTime)
+    : t.open.opensAt.replace("{time}", targetTime);
 
   return (
     <span

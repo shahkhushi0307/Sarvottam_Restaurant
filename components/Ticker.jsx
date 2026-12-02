@@ -3,14 +3,18 @@
 import data from "@/lib/data";
 import { useLang } from "./LanguageProvider";
 
-/** Decorative marquee of the signature dishes. Duplicated tracks are hidden from AT. */
+/** Decorative marquee of the signature menu categories. Duplicated tracks are hidden from AT. */
 export default function Ticker() {
   const { lang } = useLang();
   const items = [
     ...data.menu.categories.map((category) => category.name[lang]),
-    data.business.pureVeg ? (lang === "mr" ? "100% शुद्ध शाकाहारी" : "100% pure veg") : "Bhandara",
-    lang === "mr" ? "हिंजवडी फेज १" : "Hinjawadi Phase 1",
-    lang === "mr" ? "रोज खुले" : "Open every day"
+    data.business.pureVeg
+      ? lang === "gu"
+        ? "૧૦૦% શુદ્ધ શાકાહારી"
+        : "100% pure veg"
+      : data.business.name,
+    lang === "gu" ? "રાજ એમ્પાયર, ગોડાદરા, સુરત" : "Raj Empire, Godadara, Surat",
+    lang === "gu" ? "જૈન વાનગીઓ ઉપલબ્ધ" : "Jain options available"
   ];
 
   const group = (key) => (

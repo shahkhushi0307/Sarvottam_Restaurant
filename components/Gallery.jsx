@@ -105,7 +105,7 @@ export default function Gallery() {
         <Reveal className="section__head">
           <p className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            {lang === "mr" ? "फोटो" : "Gallery"}
+            {lang === "gu" ? "ફોટો ગેલેરી" : "Gallery"}
           </p>
           <h2 className="title" id="gallery-title">
             {t.gallery.title}

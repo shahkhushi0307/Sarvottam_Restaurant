@@ -15,7 +15,7 @@ export default function OrderSection() {
           <div className="section__head" style={{ marginBottom: 0 }}>
             <p className="eyebrow">
               <span className="eyebrow__dot" aria-hidden="true" />
-              {lang === "mr" ? "ऑर्डर व बुकिंग" : "Order & book"}
+              {lang === "gu" ? "ઓર્ડર અને બુકિંગ" : "Order & book"}
             </p>
             <h2 className="title" id="order-title">
               {t.order.title}
@@ -29,30 +29,32 @@ export default function OrderSection() {
             const logoMap = {
               zomato: "/images/zomato-logo.svg",
               swiggy: "/images/swiggy-logo.svg",
-              district: "/images/district-logo.svg"
+              justdial: "/images/district-logo.svg"
             };
             const iconMap = {
               zomato: "/images/zomato-icon.svg",
               swiggy: "/images/swiggy-icon.svg",
-              district: "/images/district-icon.svg"
+              justdial: "/images/sarvottam-logo.svg"
             };
 
             return (
               <Reveal as="article" className="order__card" key={platform.id} delay={index * 70}>
                 <div className="order__brand-badge">
                   <img
-                    src={iconMap[platform.id] || "/images/logo.png"}
+                    src={iconMap[platform.id] || "/images/sarvottam-logo.svg"}
                     alt={`${platform.name} icon`}
                     className="order__platform-icon"
                     width={44}
                     height={44}
                   />
-                  <img
-                    src={logoMap[platform.id]}
-                    alt={`${platform.name} official logo`}
-                    className="order__platform-logo"
-                    height={28}
-                  />
+                  {platform.id !== "justdial" && logoMap[platform.id] && (
+                    <img
+                      src={logoMap[platform.id]}
+                      alt={`${platform.name} official logo`}
+                      className="order__platform-logo"
+                      height={28}
+                    />
+                  )}
                 </div>
                 <span className="order__meta">{t.order[`${platform.id}Meta`]}</span>
                 <h3 className="order__name">{platform.name}</h3>

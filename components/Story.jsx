@@ -7,11 +7,11 @@ import { ArrowRight } from "./Icons";
 
 export default function Story() {
   const { lang, t } = useLang();
-  const visual = data.gallery.find((item) => item.src.includes("dining")) ?? data.gallery[0];
+  const visual = data.gallery[0];
 
   const stats = [
     { value: `${data.business.rating.google} ★`, label: t.facts.rating.label },
-    { value: lang === "mr" ? "100% शाकाहारी" : "100% veg", label: t.facts.pureVeg.label },
+    { value: lang === "gu" ? "૧૦૦% શુદ્ધ વેજ" : "100% Pure Veg", label: t.facts.pureVeg.label },
     { value: data.business.priceRange, label: t.facts.price.label }
   ];
 
@@ -21,21 +21,21 @@ export default function Story() {
         <Reveal className="story__visual">
           <div className="story__frame">
             <img
-              src="/images/bhandara-storefront-hd.png"
+              src="/images/sarvottam-storefront.jpg"
               alt={visual.alt[lang]}
               width={visual.width}
               height={visual.height}
               loading="lazy"
               decoding="async"
+              style={{ objectFit: "cover", width: "100%", height: "auto" }}
             />
           </div>
-          
         </Reveal>
 
         <Reveal className="story__copy" delay={80}>
           <p className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            {lang === "mr" ? "आमची गोष्ट" : "Our story"}
+            {lang === "gu" ? "અમારી વાત" : "Our story"}
           </p>
           <h2 className="title" id="story-title">
             {t.story.title}

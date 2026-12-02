@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
-  <rect width="180" height="180" rx="38" fill="#2f5d3a"/>
-  <circle cx="90" cy="90" r="58" fill="none" stroke="#e8a317" stroke-width="5"/>
-  <circle cx="90" cy="90" r="35" fill="#e8a317" opacity=".18"/>
-  <circle cx="90" cy="64" r="11" fill="#fffaf0"/>
-  <circle cx="116" cy="90" r="11" fill="#e8a317"/>
-  <circle cx="64" cy="90" r="11" fill="#e8a317"/>
-  <circle cx="90" cy="116" r="11" fill="#fffaf0"/>
+  <rect width="180" height="180" rx="38" fill="#1b3a24"/>
+  <circle cx="90" cy="90" r="62" fill="none" stroke="#f59e0b" stroke-width="5"/>
+  <circle cx="90" cy="90" r="52" fill="#5b2c6f" opacity="0.45"/>
+  <text x="90" y="96" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, serif" font-weight="700" font-size="60" fill="#fef08a">SR</text>
 </svg>

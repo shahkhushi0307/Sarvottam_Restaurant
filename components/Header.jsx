@@ -73,12 +73,12 @@ export default function Header() {
           className="brand"
           href="#top"
           onClick={close}
-          aria-label={lang === "mr" ? data.business.nameMr : data.business.name}
+          aria-label={lang === "gu" ? data.business.nameGu : data.business.name}
         >
           <div className="brand__logo-frame">
             <img
-              src="/images/logo.png"
-              alt="Bhandara Pure Veg Logo"
+              src="/images/sarvottam-logo.svg"
+              alt="The Sarvottam Restaurant Pure Veg Logo"
               className="brand__logo-img"
               width={46}
               height={46}
@@ -86,13 +86,13 @@ export default function Header() {
           </div>
           <span className="brand__text">
             <span className="brand__name">
-              {lang === "mr" ? data.business.nameMr : data.business.name}
+              {lang === "gu" ? data.business.nameGu : data.business.name}
             </span>
             <span className="brand__sub">
               <span className="veg-indicator-tiny" aria-hidden="true">
                 <span className="veg-indicator-dot" />
               </span>
-              100% Pure Veg · Hinjawadi
+              {lang === "gu" ? "૧૦૦% શુદ્ધ શાકાહારી · ગોડાદરા, સુરત" : "100% Pure Veg · Godadara, Surat"}
             </span>
           </span>
         </a>
@@ -119,10 +119,10 @@ export default function Header() {
             <button
               type="button"
               className="lang__btn"
-              aria-pressed={lang === "mr"}
-              onClick={() => changeLang("mr")}
+              aria-pressed={lang === "gu"}
+              onClick={() => changeLang("gu")}
             >
-              {t.header.marathi}
+              {t.header.gujarati}
             </button>
           </div>
           <a
@@ -167,10 +167,10 @@ export default function Header() {
             <button
               type="button"
               className="lang__btn"
-              aria-pressed={lang === "mr"}
-              onClick={() => changeLang("mr")}
+              aria-pressed={lang === "gu"}
+              onClick={() => changeLang("gu")}
             >
-              {t.header.marathi}
+              {t.header.gujarati}
             </button>
           </div>
         </div>

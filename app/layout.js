@@ -1,4 +1,4 @@
-import { Fraunces, Mukta } from "next/font/google";
+import { Fraunces, Mukta, Noto_Sans_Gujarati } from "next/font/google";
 import data from "@/lib/data";
 import "./globals.css";
 
@@ -10,12 +10,18 @@ const fraunces = Fraunces({
 });
 
 const mukta = Mukta({
-  subsets: ["latin", "devanagari"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-mukta",
   display: "swap",
-  // 8 preloads would compete with the critical CSS/JS on slow connections.
-  // The font still loads from CSS on first use, with a metric-matched fallback.
+  preload: false
+});
+
+const gujarati = Noto_Sans_Gujarati({
+  subsets: ["gujarati"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-gujarati",
+  display: "swap",
   preload: false
 });
 
@@ -28,23 +34,24 @@ export const metadata = {
   applicationName: data.business.name,
   authors: [{ name: data.business.name }],
   keywords: [
-    "pure veg restaurant in Hinjewadi Pune",
-    "pure veg restaurant in Hinjawadi Pune",
-    "Maharashtrian thali Hinjawadi",
-    "Bhandara Restaurant",
-    "veg restaurant Pune"
+    "The Sarvottam Restaurant",
+    "pure veg restaurant in Godadara Surat",
+    "Punjabi restaurant Godadara Surat",
+    "Chinese restaurant Surat",
+    "Fix Lunch Godadara Surat",
+    "Kaju Khajana Surat"
   ],
   alternates: {
     canonical: "/",
     languages: {
       "en-IN": "/",
-      "mr-IN": "/"
+      "gu-IN": "/"
     }
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    alternateLocale: ["mr_IN"],
+    alternateLocale: ["gu_IN"],
     url: "/",
     siteName: data.business.name,
     title: data.seo.title.en,
@@ -54,7 +61,7 @@ export const metadata = {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: `${data.business.name} — pure veg Maharashtrian thali in Hinjawadi, Pune`
+        alt: `${data.business.name} — Pure Veg Punjabi & Chinese in Godadara, Surat`
       }
     ]
   },
@@ -74,13 +81,13 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#070b08",
-  colorScheme: "dark"
+  themeColor: "#ffffff",
+  colorScheme: "light"
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${mukta.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${mukta.variable} ${gujarati.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

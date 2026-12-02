@@ -13,7 +13,7 @@ const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${enc
 )}`;
 
 const whatsappHref = `https://wa.me/${data.contact.whatsapp.number}?text=${encodeURIComponent(
-  "Namaskar Bhandara Restaurant! I would like to ask about a table."
+  "Namaste The Sarvottam Restaurant! I would like to ask about a table / order."
 )}`;
 
 export default function Visit() {
@@ -30,7 +30,7 @@ export default function Visit() {
         <Reveal className="section__head">
           <p className="eyebrow">
             <span className="eyebrow__dot" aria-hidden="true" />
-            {lang === "mr" ? "भेट द्या" : "Visit"}
+            {lang === "gu" ? "મુલાકાત લો" : "Visit"}
           </p>
           <h2 className="title" id="visit-title">
             {t.visit.title}
@@ -49,6 +49,19 @@ export default function Visit() {
             </h3>
             <div className="visit__address">
               <p>{data.location.full}</p>
+              {data.contact.alternatePhones?.length > 0 && (
+                <p style={{ fontSize: "0.86rem", color: "var(--muted)", marginTop: "0.45rem" }}>
+                  {lang === "gu" ? "મેનેજમેન્ટ સંપર્ક: " : "Management: "}
+                  {data.contact.alternatePhones.map((p, idx) => (
+                    <span key={p.e164}>
+                      {idx > 0 ? " · " : ""}
+                      <a href={`tel:${p.e164}`} style={{ color: "inherit", textDecoration: "underline" }}>
+                        {p.name} ({p.display})
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              )}
               <div className="visit__actions">
                 <a
                   className="btn btn--primary btn--sm"

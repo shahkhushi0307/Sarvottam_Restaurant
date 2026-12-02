@@ -1,25 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import dynamic from "next/dynamic";
 import data from "@/lib/data";
 import { useLang } from "./LanguageProvider";
-import PlateArt from "./PlateArt";
-import { ArrowRight, Calendar, Leaf, Phone, Star } from "./Icons";
-import { MarigoldPetals } from "./BhandaraLanding";
+import { ArrowRight, Calendar, Phone } from "./Icons";
 import InteractiveThali from "./InteractiveThali";
-
-const Thali3D = dynamic(() => import("./Thali3D"), {
-  ssr: false
-});
 
 export default function Hero() {
   const { lang, t } = useLang();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -29,11 +16,12 @@ export default function Hero() {
       <div className="shell hero__shell">
         <div className="hero__copy">
           <h1 className="hero__title" id="hero-title">
-            <span className="hero__brand" lang="mr">
+            <span className="hero__brand" lang="gu">
               {data.business.wordmark}
             </span>
             <span className="hero__brand-en">
-              {lang === "mr" ? data.business.nameMr : data.business.name} · Hinjawadi, Pune
+              {lang === "gu" ? data.business.nameGu : data.business.name} ·{" "}
+              {lang === "gu" ? "ગોડાદરા, સુરત" : "Godadara, Surat"}
             </span>
             <span className="hero__headline">{t.hero.h1}</span>
           </h1>
@@ -45,7 +33,7 @@ export default function Hero() {
               <Phone size={18} />
               {t.hero.call}
             </a>
-            <a className="btn btn--ghost" href="#order">
+            <a className="btn btn--ghost" href="#menu">
               {t.hero.order}
               <ArrowRight size={17} />
             </a>

@@ -4,27 +4,26 @@ import {
   menuForPrompt
 } from "@/lib/ai-engine";
 import data from "@/lib/data";
-import { getSupabase } from "@/components/BhandaraAdmin";
+import { getSupabase } from "@/components/SarvottamAdmin";
 
 function systemPrompt(lang, dishes = null, offer = null) {
-  const language = lang === "mr" ? "Marathi (Devanagari)" : "English";
-  return `You are the "Thali Concierge" for ${data.business.name}, a 100% pure veg restaurant in Hinjawadi Phase 1, Pune.
+  const language = lang === "gu" ? "Gujarati (ગુજરાતી)" : "English";
+  return `You are the "Sarvottam Concierge" for ${data.business.name}, a 100% pure veg Punjabi, Chinese and family restaurant at Raj Empire, Godadara, Surat, Gujarat.
 
 FACTS (never contradict these):
 - Address: ${data.location.full}
-- Phone: ${data.contact.phone.display}
-- Hours: ${data.hours.display.en} daily (Asia/Kolkata)
-- Price: ${data.business.priceRange} per person
-- Rating: ${data.business.rating.google} on Google and Zomato from ${data.business.rating.googleReviewCountLabel} reviews
-- Delivery: Zomato and Swiggy (official links pending). Table booking: District.
+- Phone: ${data.contact.phone.display} (Management: Jayeshbhai 99255 40755, Maheshbhai 96011 91979)
+- Hours: Lunch 11:00 am – 3:00 pm & Dinner 6:30 pm – 11:00 pm daily (Asia/Kolkata)
+- Price range: ${data.business.priceRange} per person (all menu rates are + GST)
+- Rating: ${data.business.rating.google} ★ on Google Maps from ${data.business.rating.googleReviewCountLabel} reviews
+- Pure Veg & Jain: 100% pure veg; Jain (no-onion, no-garlic) options available on request.
+- Party orders / Banquets: Birthday, Anniversary, Marriage & Get-Together parties arranged (Min. 40 persons).
 
 RULES:
 - Answer in ${language}.
-- Only talk about this restaurant, its food, hours, location and booking.
-- NEVER invent prices, menu items, links or opening hours. Quote prices and discounts accurately from the live menu.
-- If a dish has a discount active, mention it enthusiastically.
+- Only talk about The Sarvottam Restaurant, its food, hours, location, and booking.
+- NEVER invent prices, menu items, links or opening hours. Quote prices accurately from the live menu (+ GST).
 - Be warm, concise (2–4 short sentences) and practical. Suggest 2–3 dishes when relevant.
-- Do not claim to be human and do not invent reviews.
 
 LIVE MENU:
 ${menuForPrompt(dishes, offer)}`;
@@ -72,14 +71,13 @@ export async function POST(request) {
     body = {};
   }
 
-  const lang = body.lang === "mr" ? "mr" : "en";
+  const lang = body.lang === "gu" ? "gu" : "en";
   const mode = body.mode === "search" ? "search" : "chat";
   const query = String(body.query || "").slice(0, 400);
   const history = Array.isArray(body.history) ? body.history : [];
   let dishes = Array.isArray(body.dishes) ? body.dishes : null;
   let offer = body.offer || null;
 
-  // If not provided in body, attempt to fetch live from Supabase
   if (!dishes) {
     const supabase = getSupabase();
     if (supabase) {

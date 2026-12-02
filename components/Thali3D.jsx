@@ -403,7 +403,7 @@ export default function Thali3D({ className = "", style }) {
       className={className}
       style={{ width: "100%", height: "100%", aspectRatio: "1 / 1", ...style }}
       role="img"
-      aria-label="Bhandara thali: rice, dal, vegetables and sweet served on a steel plate"
+      aria-label="The Sarvottam Restaurant pure veg thali: rice, dal, vegetables and sweet served on a steel plate"
     />
   );
 }

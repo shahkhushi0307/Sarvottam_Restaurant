@@ -14,7 +14,7 @@ import OrderSection from "./OrderSection";
 import Footer from "./Footer";
 import MobileBar from "./MobileBar";
 import AiConcierge from "./AiConcierge";
-import { Preloader, MotionStyles, ThaliBuilder } from "./BhandaraLanding";
+import { Preloader, MotionStyles, ThaliBuilder } from "./SarvottamLanding";
 import SunDaypartScroll from "./SunDaypartScroll";
 
 const ThreeParallaxBackground = dynamic(

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "./LanguageProvider";
 import { Close, Send, Sparkle } from "./Icons";
-import { usePublicMenu } from "./BhandaraAdmin";
+import { usePublicMenu } from "./SarvottamAdmin";
 
 function Bubble({ message, labels }) {
   const isUser = message.role === "user";
@@ -152,8 +152,8 @@ export default function AiConcierge() {
       >
         <div className="ai-panel__head">
           <img
-            src="/images/logo.png"
-            alt="Bhandara"
+            src="/images/sarvottam-logo.svg"
+            alt="The Sarvottam Restaurant"
             width={36}
             height={36}
             style={{ borderRadius: "8px", objectFit: "cover", flex: "none", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }}

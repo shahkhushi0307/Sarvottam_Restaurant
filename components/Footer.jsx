@@ -6,6 +6,7 @@ import OpenBadge from "./OpenBadge";
 import {
   ArrowUp,
   Facebook,
+  Google,
   Instagram,
   MapPin,
   Phone,
@@ -21,7 +22,11 @@ const LINKS = [
   ["order", "#order"]
 ];
 
-const SOCIAL_ICONS = { instagram: Instagram, facebook: Facebook };
+const SOCIAL_ICONS = {
+  instagram: Instagram,
+  facebook: Facebook,
+  googleMaps: Google
+};
 
 export default function Footer() {
   const { lang, t } = useLang();
@@ -37,21 +42,23 @@ export default function Footer() {
           <div className="footer__brand">
             <div className="footer__brand-head">
               <img
-                src="/images/logo.png"
-                alt="Bhandara Pure Veg Logo"
+                src="/images/sarvottam-logo.svg"
+                alt="The Sarvottam Restaurant Pure Veg Logo"
                 className="footer__logo-img"
                 width={56}
                 height={56}
               />
               <div>
-                <p className="footer__wordmark" lang="mr">
-                  {data.business.nameMr}
+                <p className="footer__wordmark" lang={lang === "gu" ? "gu" : "en"}>
+                  {lang === "gu" ? data.business.nameGu : data.business.name}
                 </p>
                 <div className="footer__badge-row">
                   <span className="veg-indicator-tiny" aria-hidden="true">
                     <span className="veg-indicator-dot" />
                   </span>
-                  <span className="footer__pureveg-text">100% Pure Veg · Hinjawadi</span>
+                  <span className="footer__pureveg-text">
+                    {lang === "gu" ? "૧૦૦% શુદ્ધ શાકાહારી · ગોડાદરા, સુરત" : "100% Pure Veg · Godadara, Surat"}
+                  </span>
                 </div>
               </div>
             </div>
@@ -90,7 +97,7 @@ export default function Footer() {
           <div className="footer__col footer__col--follow">
             <h2 className="footer__heading">{t.footer.follow}</h2>
             {data.socials.map((social) => {
-              const Icon = SOCIAL_ICONS[social.id] ?? Instagram;
+              const Icon = SOCIAL_ICONS[social.id] ?? Google;
               return (
                 <a
                   className="footer__link"

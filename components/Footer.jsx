@@ -42,7 +42,7 @@ export default function Footer() {
           <div className="footer__brand">
             <div className="footer__brand-head">
               <img
-                src="/images/sarvottam-logo.svg"
+                src="/images/logo.png"
                 alt="The Sarvottam Restaurant Pure Veg Logo"
                 className="footer__logo-img"
                 width={56}

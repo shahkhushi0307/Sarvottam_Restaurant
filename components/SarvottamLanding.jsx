@@ -633,7 +633,7 @@ export function Preloader({ stepMs = 420 }) {
       <div className="sr-pre__center">
         <div className="sr-pre__logo-wrap">
           <img
-            src="/images/sarvottam-logo.svg"
+            src="/images/logo.png"
             alt="The Sarvottam Restaurant Pure Veg"
             className="sr-pre__logo-img"
             width={80}

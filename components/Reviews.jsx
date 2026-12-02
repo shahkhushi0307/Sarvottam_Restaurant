@@ -51,31 +51,6 @@ export default function Reviews() {
               </div>
               <ArrowUpRight size={16} className="rating-card__arrow" />
             </a>
-
-            <a
-              className="rating-card rating-card--interactive"
-              href={data.ordering[0].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="View on Zomato"
-            >
-              <div className="rating-card__content">
-                <div className="rating-card__top">
-                  <span className="rating-card__score">{data.business.rating.zomato}</span>
-                  <span className="stars" role="img" aria-label="4.1 on Zomato">
-                    {[0, 1, 2, 3].map((index) => (
-                      <Star key={index} size={13} />
-                    ))}
-                    <Star size={13} filled={false} />
-                  </span>
-                </div>
-                <span className="rating-card__meta">
-                  <b>{t.reviews.zomato}</b>
-                  <span>{t.reviews.zomatoMeta}</span>
-                </span>
-              </div>
-              <ArrowUpRight size={16} className="rating-card__arrow" />
-            </a>
           </div>
         </Reveal>
 

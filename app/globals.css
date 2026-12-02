@@ -24,24 +24,28 @@
   --panel-2: #f3f8f4;
   --panel-3: #eaf3ec;
 
-  /* Clean High-Contrast Dark Text */
-  --cream: #142a17;
-  --cream-dim: #26432b;
-  --muted: #4e6b53;
-  --muted-2: #6c8a71;
+  /* Warm Cream/Ivory Text & Surfaces */
+  --cream: #1a1610;
+  --cream-dim: #3d3428;
+  --muted: #6b5e4d;
+  --muted-2: #8a7d68;
 
-  /* Fresh Pure Veg Botanical Accents */
-  --saffron: #1e5f1f;
-  --saffron-2: #144215;
-  --marigold: #166534;
+  /* Warm Gold / Saffron / Marigold Accents */
+  --gold: #d4a843;
+  --gold-light: #e8c56d;
+  --gold-dark: #b89236;
+  --saffron: #f59e0b;
+  --saffron-2: #d97706;
+  --marigold: #fbbf24;
+  --marigold-2: #f59e0b;
   --leaf: #16a34a;
   --leaf-deep: #15803d;
   --chilli: #dc2626;
 
-  --line: rgba(30, 95, 31, 0.12);
-  --line-strong: rgba(30, 95, 31, 0.22);
-  --line-gold: rgba(30, 95, 31, 0.35);
-  --line-green: rgba(30, 95, 31, 0.45);
+  --line: rgba(26, 22, 16, 0.1);
+  --line-strong: rgba(26, 22, 16, 0.18);
+  --line-gold: rgba(212, 168, 67, 0.35);
+  --line-green: rgba(30, 95, 31, 0.35);
 
   --radius-xs: 10px;
   --radius-sm: 14px;

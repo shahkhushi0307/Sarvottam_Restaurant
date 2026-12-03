@@ -12,7 +12,7 @@ export default function Page() {
     alternateName: data.business.nameGu,
     description: data.copy.en.metaDescription,
     url: siteUrl,
-    logo: `${siteUrl}/images/sarvottam-logo.svg`,
+    logo: `${siteUrl}/images/logo.png`,
     image: `${siteUrl}/images/sarvottam-storefront.jpg`,
     telephone: data.contact.phone.e164,
     hasMap: data.location.googleMapsUrl,

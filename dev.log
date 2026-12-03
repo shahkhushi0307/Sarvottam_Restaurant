@@ -1,0 +1,41 @@
+
+> sarvottam-restaurant@2.0.0 dev
+> next dev -p 4173
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:4173
+- Network:       http://192.168.1.35:4173
+✓ Ready in 284ms
+⚠ Warning: Next.js ignored package-lock.json in /Users/tiwarisumitmanoj because it is outside the current Git repository (/Users/tiwarisumitmanoj/Sarvottam_Restaurant).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.mjs took 15ms
+
+ GET / 200 in 517ms (next.js: 170ms, application-code: 346ms)
+ GET / 200 in 48ms (next.js: 0.9ms, application-code: 47ms)
+ GET / 200 in 44ms (next.js: 0.7ms, application-code: 43ms)
+ GET / 200 in 40ms (next.js: 0.8ms, application-code: 40ms)
+ GET / 200 in 40ms (next.js: 0.7ms, application-code: 39ms)
+ GET / 200 in 39ms (next.js: 0.7ms, application-code: 38ms)
+ GET / 200 in 42ms (next.js: 0.6ms, application-code: 41ms)
+ GET / 200 in 75ms (next.js: 7ms, application-code: 68ms)
+✓ Compiled in 113ms
+ GET / 200 in 34ms (next.js: 5ms, application-code: 29ms)
+✓ Compiled in 141ms
+ GET / 200 in 22ms (next.js: 1.7ms, application-code: 20ms)
+⨯ The directory at "/Users/tiwarisumitmanoj/Sarvottam_Restaurant/.next/dev" was deleted.
+
+Deleting this directory removes caches and will cause slower performance.
+
+Deleting this directory while Next.js is running can lead to undefined behavior. Restarting the server to recover...
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:4173
+- Network:       http://10.12.112.134:4173
+✓ Ready in 338ms
+⚠ Warning: Next.js ignored package-lock.json in /Users/tiwarisumitmanoj because it is outside the current Git repository (/Users/tiwarisumitmanoj/Sarvottam_Restaurant).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.mjs took 18ms
+
+○ Compiling / ...
+ GET / 200 in 1864ms (next.js: 877ms, application-code: 987ms)

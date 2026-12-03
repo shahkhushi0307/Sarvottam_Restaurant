@@ -9,10 +9,10 @@ function LocomotiveEngine() {
     <svg className="engine" viewBox="0 0 280 140" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="boilerGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#34a853" />
-          <stop offset="20%" stopColor="#1e5f1f" />
-          <stop offset="65%" stopColor="#144215" />
-          <stop offset="100%" stopColor="#09200c" />
+          <stop offset="0%" stopColor="#e08020" />
+          <stop offset="20%" stopColor="#e06000" />
+          <stop offset="65%" stopColor="#e04000" />
+          <stop offset="100%" stopColor="#b00000" />
         </linearGradient>
 
         <linearGradient id="boilerHighlight" x1="0" y1="0" x2="0" y2="1">

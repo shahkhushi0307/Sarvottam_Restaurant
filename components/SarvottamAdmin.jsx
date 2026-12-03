@@ -1213,7 +1213,7 @@ export function AdminStyles() {
         --admin-cream: #fff3dc;
         --admin-muted: rgba(255, 243, 220, 0.65);
         --admin-danger: #ef4444;
-        --admin-success: #22c55e;
+        --admin-success: #00a040;
 
         background-color: var(--admin-bg);
         color: var(--admin-cream);
@@ -1429,7 +1429,7 @@ export function AdminStyles() {
       .sr-admin-toggle-field small { color: var(--admin-muted); }
 
       .sr-admin-toast {
-        position: fixed; bottom: 1.5rem; right: 1.5rem; background: #166534; color: #dcfce7;
+        position: fixed; bottom: 1.5rem; right: 1.5rem; background: #00a040; color: #dcfce7;
         padding: 0.85rem 1.25rem; border-radius: 8px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
         z-index: 999; font-weight: 600; animation: srFadeIn 0.3s ease;
       }

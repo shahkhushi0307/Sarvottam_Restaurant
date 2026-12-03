@@ -11,8 +11,8 @@ const MOTION_CSS = `
 /* Sarvottam motion pack. */
 :root {
   --sr-bg: #ffffff;
-  --sr-green: #1e5f1f;
-  --sr-gold: #d4a843;
+  --sr-green: #00a040;
+  --sr-gold: #e06000;
   --sr-cream: #fefce8;
   --sr-ease: cubic-bezier(0.7, 0, 0.2, 1);
   --sr-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

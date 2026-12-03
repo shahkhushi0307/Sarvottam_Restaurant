@@ -10,42 +10,43 @@
 :root {
   color-scheme: light;
 
-  /* Brand Signature Greens */
-  --brand-green: #1e5f1f;
-  --brand-green-light: #287a2a;
-  --brand-green-glow: #22c55e;
-  --brand-green-dark: #144215;
-  --brand-green-deep: #0c260d;
+  /* Logo-derived Brand Colors */
+  --brand-orange: #e06000;
+  --brand-orange-light: #e08020;
+  --brand-orange-dark: #e04000;
+  --brand-red: #e00000;
+  --brand-red-dark: #b00000;
+  --brand-green: #00a040;
+  --brand-green-light: #00c050;
+  --brand-green-dark: #008040;
+  --brand-green-deep: #006030;
 
-  /* Clean Crisp White & Light Mint/Sage Backgrounds */
+  /* Clean Crisp White & Light Backgrounds */
   --bg: #ffffff;
-  --bg-2: #f6faf6;
+  --bg-2: #fafafa;
   --panel: #ffffff;
-  --panel-2: #f3f8f4;
-  --panel-3: #eaf3ec;
+  --panel-2: #f5f5f5;
+  --panel-3: #eeeeee;
 
-  /* Warm Cream/Ivory Text & Surfaces */
-  --cream: #1a1610;
-  --cream-dim: #3d3428;
-  --muted: #6b5e4d;
-  --muted-2: #8a7d68;
+  /* Dark Text & Surfaces */
+  --cream: #1a1a1a;
+  --cream-dim: #333333;
+  --muted: #666666;
+  --muted-2: #999999;
 
-  /* Warm Gold / Saffron / Marigold Accents */
-  --gold: #d4a843;
-  --gold-light: #e8c56d;
-  --gold-dark: #b89236;
-  --saffron: #f59e0b;
-  --saffron-2: #d97706;
-  --marigold: #fbbf24;
-  --marigold-2: #f59e0b;
-  --leaf: #16a34a;
-  --leaf-deep: #15803d;
-  --chilli: #dc2626;
+  /* Accent Colors from Logo */
+  --saffron: #e06000;
+  --saffron-2: #e08020;
+  --marigold: #e0a040;
+  --marigold-2: #e08020;
+  --leaf: #00a040;
+  --leaf-deep: #008040;
+  --chilli: #e00000;
 
-  --line: rgba(26, 22, 16, 0.1);
-  --line-strong: rgba(26, 22, 16, 0.18);
-  --line-gold: rgba(212, 168, 67, 0.35);
-  --line-green: rgba(30, 95, 31, 0.35);
+  --line: rgba(26, 26, 26, 0.1);
+  --line-strong: rgba(26, 26, 26, 0.18);
+  --line-gold: rgba(224, 160, 64, 0.35);
+  --line-green: rgba(0, 160, 64, 0.35);
 
   --radius-xs: 10px;
   --radius-sm: 14px;
@@ -165,7 +166,7 @@ p {
   border-radius: 4px;
 }
 
-::selection { background: #22c55e; color: #ffffff; }
+::selection { background: var(--brand-orange); color: #ffffff; }
 
 /* thin, dark scrollbars */
 * {
@@ -350,27 +351,27 @@ h2.title {
 .btn--primary {
   --btn-fg: #ffffff;
   border-color: rgba(255, 255, 255, 0.2);
-  background: linear-gradient(135deg, #2ea344 0%, #1e5f1f 55%, #154616 100%);
-  box-shadow: 0 10px 28px -8px rgba(30, 95, 31, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  background: linear-gradient(135deg, #e08020 0%, #e06000 55%, #e04000 100%);
+  box-shadow: 0 10px 28px -8px rgba(224, 96, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
   font-weight: 600;
 }
 
 .btn--primary:hover {
-  background: linear-gradient(135deg, #36b54e 0%, #247225 55%, #1a561c 100%);
-  box-shadow: 0 14px 34px -8px rgba(34, 197, 94, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  background: linear-gradient(135deg, #f09030 0%, #f07010 55%, #f05000 100%);
+  box-shadow: 0 14px 34px -8px rgba(224, 96, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
   border-color: rgba(255, 255, 255, 0.35);
   color: #ffffff;
 }
 
 .btn--ghost {
   border-color: rgba(255, 255, 255, 0.16);
-  background: rgba(18, 43, 21, 0.45);
+  background: rgba(26, 26, 26, 0.45);
   color: var(--cream);
 }
 
 .btn--ghost:hover {
-  background: rgba(30, 95, 31, 0.4);
-  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(224, 96, 0, 0.4);
+  border-color: rgba(224, 160, 64, 0.45);
   color: #ffffff;
 }
 
@@ -490,7 +491,7 @@ h2.title {
   justify-content: center;
   width: 13px;
   height: 13px;
-  border: 1.5px solid #22c55e;
+  border: 1.5px solid var(--brand-orange);
   border-radius: 3px;
   background: #ffffff;
   flex: none;
@@ -501,7 +502,7 @@ h2.title {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--brand-orange);
   display: block;
 }
 
@@ -816,7 +817,7 @@ h2.title {
      so the wordmark stays exactly where it was. */
   padding-top: 0.12em;
   margin-top: -0.12em;
-  background: linear-gradient(102deg, #155724 0%, #1e5f1f 45%, #2ea344 85%);
+  background: linear-gradient(102deg, var(--brand-orange-dark) 0%, var(--brand-orange) 45%, var(--brand-orange-light) 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1335,7 +1336,7 @@ h2.title {
 
 .tab[aria-selected="true"] {
   border-color: transparent;
-  background: linear-gradient(115deg, #4a1d5e, #5b2c6f);
+  background: linear-gradient(115deg, var(--brand-red-dark), var(--brand-red));
   color: #fef08a;
   box-shadow: 0 8px 22px -12px rgba(91, 44, 111, 0.75);
 }
@@ -1775,7 +1776,7 @@ h2.title {
   align-items: center;
   gap: 0.25rem;
   font-size: 0.72rem;
-  color: #16a34a;
+  color: var(--brand-green);
   font-weight: 600;
   margin-top: 0.1rem;
 }
@@ -1786,7 +1787,7 @@ h2.title {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(140deg, #1e5f1f, #2ea344);
+  background: linear-gradient(140deg, var(--brand-orange), var(--brand-orange-light));
   border: 1px solid rgba(255, 255, 255, 0.25);
   font-family: var(--font-display);
   font-size: 0.95rem;
@@ -2234,7 +2235,7 @@ h2.title {
   /* Same anusvara clearance as the hero wordmark. */
   padding-top: 0.12em;
   margin-top: -0.12em;
-  background: linear-gradient(100deg, #155724, #1e5f1f 60%, #2ea344);
+  background: linear-gradient(100deg, var(--brand-orange-dark), var(--brand-orange) 60%, var(--brand-orange-light));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2383,7 +2384,7 @@ h2.title {
   padding: 0.55rem 1rem 0.55rem 0.7rem;
   border: 1px solid rgba(34, 197, 94, 0.35);
   border-radius: var(--radius-pill);
-  background: linear-gradient(120deg, #1e5f1f, #144215);
+  background: linear-gradient(120deg, var(--brand-orange), var(--brand-orange-dark));
   color: var(--cream);
   font-size: 0.86rem;
   font-weight: 700;
@@ -3583,7 +3584,7 @@ h2.title {
   left: 0.75rem;
   width: 20px;
   height: 20px;
-  border: 1.5px solid #22c55e;
+  border: 1.5px solid var(--brand-orange);
   border-radius: 4px;
   background: rgba(6, 12, 8, 0.85);
   backdrop-filter: blur(4px);
@@ -3597,7 +3598,7 @@ h2.title {
 .dish__veg-dot {
   width: 8px;
   height: 8px;
-  background: #22c55e;
+  background: var(--brand-orange);
   border-radius: 50%;
   box-shadow: 0 0 6px rgba(34, 197, 94, 0.8);
 }
@@ -3772,7 +3773,7 @@ h2.title {
 .chip--active {
   color: #161005;
   border-color: transparent;
-  background: linear-gradient(115deg, #22843b, #155724); color: #ffffff;
+  background: linear-gradient(115deg, #22843b, var(--brand-orange-dark)); color: #ffffff;
   box-shadow: 0 8px 22px -12px rgba(255, 178, 63, 0.8);
 }
 
@@ -3947,7 +3948,7 @@ h2.title {
 }
 
 .sr-offer-banner__copy strong {
-  color: #5b2c6f;
+  color: var(--brand-red);
 }
 
 /* Discount pricing styles for dish cards */
@@ -4412,7 +4413,7 @@ p, span, li {
 
 .sr-day__ctrl input[type="range"] {
   width: 100%;
-  accent-color: #22c55e;
+  accent-color: var(--brand-orange);
   height: 6px;
   cursor: pointer;
 }
@@ -4446,7 +4447,7 @@ p, span, li {
 .sr-day__ticks button[aria-pressed="true"] {
   opacity: 1;
   color: #ffffff;
-  background: #16a34a;
+  background: var(--brand-green);
   box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45);
 }
 
@@ -4557,8 +4558,8 @@ p, span, li {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e, 0 0 18px #22c55e;
+  background: var(--brand-orange);
+  box-shadow: 0 0 10px var(--brand-orange), 0 0 18px var(--brand-orange);
 }
 
 .sun-3d-heading {
@@ -4637,10 +4638,10 @@ p, span, li {
 .sun-3d-veg-dot {
   width: 12px;
   height: 12px;
-  border: 2px solid #22c55e;
+  border: 2px solid var(--brand-orange);
   border-radius: 3px;
-  background: radial-gradient(circle, #22c55e 0 2.5px, transparent 3px);
-  box-shadow: 0 0 6px #22c55e;
+  background: radial-gradient(circle, var(--brand-orange) 0 2.5px, transparent 3px);
+  box-shadow: 0 0 6px var(--brand-orange);
 }
 
 .sun-3d-nav-divider {
@@ -4714,8 +4715,8 @@ p, span, li {
 }
 
 .sun-3d-stop-btn.is-active .sun-3d-stop-bar {
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
+  background: var(--brand-orange);
+  box-shadow: 0 0 10px var(--brand-orange);
 }
 
 /* Scroll Prompt Hint */
@@ -4957,7 +4958,7 @@ p, span, li {
   --bx-panel: rgba(14, 38, 22, 0.96);
   --bx-panel-light: rgba(22, 56, 32, 0.8);
   --bx-line: rgba(245, 158, 11, 0.25);
-  --bx-forest: #1e5f1f;
+  --bx-forest: var(--brand-orange);
   --bx-maroon: #991b1b;
   --bx-brass: #f59e0b;
   --bx-gold-light: #fef08a;
@@ -5012,8 +5013,8 @@ p, span, li {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e;
+  background: var(--brand-orange);
+  box-shadow: 0 0 10px var(--brand-orange), 0 0 20px var(--brand-orange);
   animation: bxPulseDot 1.8s ease-in-out infinite;
 }
 
@@ -5364,7 +5365,7 @@ p, span, li {
 
 /* Emerald Coach */
 .bx-coach--emerald .bx-body {
-  background: linear-gradient(180deg, #2d8a4e 0%, #1e5f1f 40%, #144215 80%, #09200c 100%);
+  background: linear-gradient(180deg, var(--brand-green) 0%, var(--brand-orange) 40%, var(--brand-orange-dark) 80%, var(--brand-green-deep) 100%);
   border: 2px solid #06190a;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
@@ -5679,9 +5680,9 @@ p, span, li {
   display: block;
   width: 15px;
   height: 15px;
-  border: 2px solid #22c55e;
+  border: 2px solid var(--brand-orange);
   border-radius: 3px;
-  background: radial-gradient(circle, #22c55e 0 3px, transparent 3.5px);
+  background: radial-gradient(circle, var(--brand-orange) 0 3px, transparent 3.5px);
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
 }
 
@@ -5752,7 +5753,7 @@ p, span, li {
 
 .bx-price-current {
   font-weight: 700;
-  color: #22c55e;
+  color: var(--brand-orange);
   font-size: 15px;
 }
 
@@ -5888,11 +5889,11 @@ p, span, li {
 }
 
 .menu__view-btn:hover {
-  color: var(--brand-green, #1e5f1f);
+  color: var(--brand-green, var(--brand-orange));
 }
 
 .menu__view-btn.is-active {
-  background: var(--brand-green, #1e5f1f);
+  background: var(--brand-green, var(--brand-orange));
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(30, 95, 31, 0.35);
 }
@@ -5977,14 +5978,14 @@ p, span, li {
 
 .sr-gravy-filter:hover,
 .menu__sort-btn:hover {
-  border-color: #5b2c6f;
-  color: #4a1d5e;
+  border-color: var(--brand-red);
+  color: var(--brand-red-dark);
 }
 
 .sr-gravy-filter.is-active,
 .menu__sort-btn.is-active {
-  background: #5b2c6f;
-  border-color: #5b2c6f;
+  background: var(--brand-red);
+  border-color: var(--brand-red);
   color: #fef08a;
   box-shadow: 0 6px 16px -8px rgba(91, 44, 111, 0.6);
 }
@@ -5997,7 +5998,7 @@ p, span, li {
 
 .sr-gravy-filter--r .sr-gravy-dot { background: #dc2626; }
 .sr-gravy-filter--b .sr-gravy-dot { background: #92400e; }
-.sr-gravy-filter--g .sr-gravy-dot { background: #16a34a; }
+.sr-gravy-filter--g .sr-gravy-dot { background: var(--brand-green); }
 
 .sr-gravy-pill {
   display: inline-flex;
@@ -6026,7 +6027,7 @@ p, span, li {
 
 .sr-gravy-pill--g {
   background: rgba(22, 163, 74, 0.12);
-  color: #15803d;
+  color: var(--brand-green-dark);
   border: 1px solid rgba(22, 163, 74, 0.35);
 }
 
@@ -6098,12 +6099,12 @@ p, span, li {
 
 .sr-menu-badge--veg {
   background: #eaf7ee;
-  color: #15803d;
+  color: var(--brand-green-dark);
   border: 1px solid rgba(22, 163, 74, 0.35);
 }
 
 .sr-menu-badge--gst {
-  background: #4a1d5e;
+  background: var(--brand-red-dark);
   color: #fef08a;
   border: 1px solid rgba(245, 158, 11, 0.45);
 }
@@ -6128,7 +6129,7 @@ p, span, li {
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 1.25rem;
-  background: linear-gradient(105deg, #3b154b 0%, #5b2c6f 55%, #73388d 100%);
+  background: linear-gradient(105deg, #3b154b 0%, var(--brand-red) 55%, #73388d 100%);
   color: #ffffff;
   border-bottom: 2px solid #f59e0b;
 }
@@ -6226,7 +6227,7 @@ p, span, li {
 .sr-menu-veg-box {
   width: 13px;
   height: 13px;
-  border: 1.5px solid #16a34a;
+  border: 1.5px solid var(--brand-green);
   border-radius: 3px;
   display: inline-grid;
   place-items: center;
@@ -6237,7 +6238,7 @@ p, span, li {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #16a34a;
+  background: var(--brand-green);
 }
 
 .sr-menu-row__name {
@@ -6288,7 +6289,7 @@ p, span, li {
 .sr-menu-row__sub {
   font-size: 0.84rem;
   font-weight: 600;
-  color: #5b2c6f;
+  color: var(--brand-red);
 }
 
 .sr-menu-row__desc {
@@ -6310,7 +6311,7 @@ p, span, li {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  color: #4a1d5e;
+  color: var(--brand-red-dark);
   font-size: 0.9rem;
   margin-bottom: 0.45rem;
 }
